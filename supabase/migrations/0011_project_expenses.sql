@@ -54,4 +54,6 @@ create policy "admins void project expenses"
     and voided_at is not null
     and void_reason is not null
   );
-grant select, insert, update on public.project_expenses to authenticated;
+revoke update, delete on public.project_expenses from authenticated;
+grant select, insert on public.project_expenses to authenticated;
+grant update (status, voided_by, voided_at, void_reason) on public.project_expenses to authenticated;
