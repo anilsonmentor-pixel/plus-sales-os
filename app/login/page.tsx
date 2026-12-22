@@ -39,12 +39,12 @@ export default function LoginPage() {
           options: { emailRedirectTo: window.location.origin + "/auth/callback" },
         });
         if (error) throw error;
-        if (data.session) { window.location.assign("/"); return; }
+        if (data.session) { window.location.assign("/dashboard"); return; }
         setMessage("Conta criada. Verifica a tua caixa de email para confirmares o endereço antes de entrar.");
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
         if (error) throw error;
-        window.location.assign("/");
+        window.location.assign("/dashboard");
         return;
       }
     } catch (error) {
