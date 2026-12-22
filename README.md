@@ -23,14 +23,14 @@ Plataforma SaaS modular de marketing, vendas e operações empresariais.
 - Tarefas: criação e atualização de estado.
 - Pagamentos: registo manual e revisão administrativa; não processa cobranças.
 - Dashboard com contagens reais do CRM e pagamentos confirmados.
-- Calendário editorial: rascunhos, canal, campanha, texto, link de criativo, data planeada e estado.
+- Calendário editorial: rascunhos, canal, campanha, texto, link de criativo, data planeada, estado e filtros por texto/canal/estado.
 - Middleware de sessão e proteção das páginas privadas.
 - RLS por organização, com bloqueio de sessões anónimas nas políticas de dados.
 
 ## Limites da versão atual
-- O calendário editorial organiza conteúdos; ainda não publica automaticamente nas redes sociais.
+- O calendário editorial organiza e filtra conteúdos; ainda não publica automaticamente nas redes sociais.
 - Google Sheets, integrações sociais, gateways de pagamento, Analytics avançado e automações ainda dependem de configuração e desenvolvimento.
-- Pagamentos são apenas registos manuais até existir gateway e reconciliação.
+- Pagamentos são apenas registos manuais até existir gateway e reconciliação; ações de registo/validação verificam o papel de proprietário ou administrador no servidor.
 
 ## Desenvolvimento
 ```bash
