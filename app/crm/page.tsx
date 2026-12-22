@@ -81,7 +81,7 @@ export default async function CRMPage({ searchParams }: { searchParams: Promise<
         </section>
       </div>
 
-      <section className="crm-panel crm-list-panel"><div className="crm-panel-head"><div><h2>Registo de pagamentos</h2><p>Controlo manual de pagamentos e validação administrativa. Não processa cobranças.</p></div></div>
+      <section id="payments" className="crm-panel crm-list-panel"><div className="crm-panel-head"><div><h2>Registo de pagamentos</h2><p>Controlo manual de pagamentos e validação administrativa. Não processa cobranças.</p></div></div>
         {(membership.role === "owner" || membership.role === "admin") ? <form action={createPayment} className="crm-form crm-payment-form">
           <label>Valor *<input name="amount" type="number" min="0.01" step="0.01" required placeholder="0" /></label>
           <label>Moeda<select name="currency" defaultValue="AOA"><option value="AOA">Kz (AOA)</option><option value="USD">USD</option><option value="EUR">EUR</option></select></label>
