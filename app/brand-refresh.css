@@ -208,7 +208,7 @@ html{scroll-behavior:smooth}
 /* Services pages */
 .sales-services{--s-red:var(--v-coral);background:var(--v-paper)}
 .ss-nav{background:#111426;padding:20px max(6vw,24px)}
-.ss-nav .ss-logo{display:flex;align-items:center;font-size:23px}
+.ss-nav .ss-logo{display:flex;align-items:center;gap:8px;font-size:23px}
 .ss-logo span{color:var(--v-orange)}
 .ss-hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 5%,#8067ff28,transparent 35%),radial-gradient(ellipse at 10% 85%,#ff70451e,transparent 35%),linear-gradient(125deg,#fff,#f2f0ff)}
 .ss-hero h1{letter-spacing:-.07em}
@@ -226,7 +226,7 @@ html{scroll-behavior:smooth}
 /* Existing dashboard and CRM surfaces: same visual language, no data or flow changes */
 body{background:var(--v-paper);color:var(--v-ink)}
 .sidebar{background:linear-gradient(155deg,#101426,#1b1c3b 68%,#27204c);box-shadow:12px 0 45px #15172b18}
-.brand{display:flex;align-items:center;letter-spacing:.04em}
+.brand{display:inline-grid;grid-template-columns:29px auto;column-gap:8px;align-items:center;letter-spacing:.04em}\n.brand .brand-symbol{grid-column:1;grid-row:1 / span 2;margin:0}\n.brand>small{grid-column:2;grid-row:2;margin:3px 0 0}
 .brand>span:not(.brand-symbol){color:var(--v-orange)}
 .sidebar nav a.active{background:linear-gradient(105deg,var(--v-coral),var(--v-orange));box-shadow:0 9px 22px #ff70452b}
 .sidebar nav a:hover{background:#ffffff14}
@@ -246,7 +246,7 @@ body{background:var(--v-paper);color:var(--v-ink)}
 .metric:nth-child(3) .metric-icon{background:#e7f8f1;color:#159b80}
 .metric:nth-child(4) .metric-icon{background:#fff5df;color:#c58a20}
 .crm-top{background:linear-gradient(110deg,#101426,#262047)}
-.crm-brand{display:inline-flex;align-items:center;color:#fff}
+.crm-brand{display:inline-flex;align-items:center;gap:7px;color:#fff}\n.crm-brand .brand-symbol{flex:none}\n.crm-brand small{font-size:9px;color:#aeb2c8;letter-spacing:.14em}
 .crm-brand>span:not(.brand-symbol){color:var(--v-orange)}
 .crm-top nav .selected{border-color:var(--v-coral)}
 .crm-form input:focus,.crm-form select:focus,.crm-table select:focus{outline:3px solid #8067ff20;border-color:var(--v-violet)}
