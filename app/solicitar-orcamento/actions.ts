@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
-const PLUS_SALES_ORG = "fad0446d-89c5-4d6d-8070-7df427ed614c";
+const PLUS_VENDAS_ORG = "fad0446d-89c5-4d6d-8070-7df427ed614c";
 const reasonLabels: Record<string,string> = {
   launch: "Quero lançar uma ideia ou negócio",
   grow: "Quero atrair clientes e vender mais",
@@ -33,7 +33,7 @@ export async function submitInquiry(formData: FormData) {
 
   const supabase = await createClient();
   const { error } = await supabase.from("public_inquiries").insert({
-    organization_id: PLUS_SALES_ORG,
+    organization_id: PLUS_VENDAS_ORG,
     full_name: fullName,
     email,
     phone: phone || null,
