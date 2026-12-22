@@ -20,5 +20,5 @@ export async function createWorkspace(formData: FormData) {
     workspace_slug: slug,
   });
   if (error) redirect("/onboarding?error=workspace");
-  redirect("/");
+  redirect("/dashboard");
 }
