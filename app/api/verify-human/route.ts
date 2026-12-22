@@ -18,7 +18,11 @@ export async function POST(request: Request) {
   }
 
   const success = await verifyTurnstile(payload.token, "login");
-  return NextResponse.json({ success }, { status: success ? 200 : 403 }, {
-    headers: { "Cache-Control": "no-store" },
-  });
+  return NextResponse.json(
+    { success },
+    {
+      status: success ? 200 : 403,
+      headers: { "Cache-Control": "no-store" },
+    },
+  );
 }
