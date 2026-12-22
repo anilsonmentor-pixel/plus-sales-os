@@ -11,7 +11,7 @@ export default async function LeadPage(){
  const {data:membership,error}=await supabase.from("organization_members").select("organization_id").eq("user_id",user.id).limit(1).maybeSingle();
  if(error) throw new Error("Não foi possível carregar o espaço de trabalho.");
  if(!membership) redirect("/onboarding");
- return <main className="sales-services"><header className="ss-nav"><Link href="/dashboard" className="ss-logo"><span>+</span>SALES</Link><Link href="/crm">← CRM</Link></header>
+ return <main className="sales-services"><header className="ss-nav"><Link href="/dashboard" className="ss-logo"><span className="brand-symbol" aria-hidden="true"><i/><b/><em/></span>+VENDAS</Link><Link href="/crm">← CRM</Link></header>
  <section className="ss-content"><p className="ss-kicker">COMERCIAL / CAPTAÇÃO</p><h2>Registar potencial cliente</h2><p>Registo interno de um contacto recebido. Após guardar, o contacto aparece no CRM da organização.</p>
  <form className="ss-form" action={createContact}>
  <label>Nome *<input name="first_name" required minLength={2} maxLength={80}/></label>
