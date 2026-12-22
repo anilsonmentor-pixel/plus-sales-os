@@ -1,105 +1,36 @@
 "use client";
-
 import Link from "next/link";
 import { useState } from "react";
 
-const goals = [
-  { id: "leads", label: "Conquistar mais clientes", icon: "↗", reply: "Vamos começar pela captação. O +SALES OS permite centralizar os contactos e acompanhar cada oportunidade no CRM, para não perderes o fio à conversa.", next: "Regista cada potencial cliente, acompanha o estado do contacto e define o próximo passo." },
-  { id: "sales", label: "Organizar as minhas vendas", icon: "◫", reply: "O primeiro passo é dar visibilidade ao processo comercial. O CRM e o pipeline ajudam-te a perceber quem está em contacto, quem precisa de proposta e o que exige seguimento.", next: "Organiza as oportunidades por etapa e mantém as tarefas de seguimento visíveis." },
-  { id: "marketing", label: "Planear o marketing", icon: "✳", reply: "Boa escolha. O calendário de marketing ajuda-te a organizar ideias, campanhas, canais e datas num só lugar. Podes preparar o trabalho antes de publicar.", next: "Planeia os conteúdos, define o canal e acompanha o estado de cada peça." },
-  { id: "overview", label: "Ter controlo do negócio", icon: "▥", reply: "Ter informação dispersa torna as decisões mais difíceis. O painel reúne os indicadores disponíveis e ajuda-te a acompanhar contactos, oportunidades, tarefas e registos.", next: "Mantém os dados atualizados e consulta o painel para decidir o próximo movimento." },
+const panels = [
+ {id:"overview",name:"Visão geral",title:"O negócio, sem pontos cegos.",desc:"Uma leitura rápida do que está a acontecer na tua operação.",stats:[["Contactos","128"],["Oportunidades","24"],["Tarefas abertas","08"],["Registos","16"]],rows:[["Clínica Horizonte","Proposta enviada","12 500 Kz","Em curso"],["Studio Nómada","Novo contacto","—","Novo"],["Grupo Atlântico","Em negociação","45 000 Kz","Prioridade"]]},
+ {id:"crm",name:"Contactos",title:"Relações organizadas. Seguimento consistente.",desc:"Consulta contactos e mantém o contexto comercial acessível.",stats:[["Total contactos","128"],["Novos","12"],["A acompanhar","34"],["Sem seguimento","09"]],rows:[["Clínica Horizonte","Empresa","972 000 000","Activo"],["Studio Nómada","Empresa","923 000 000","Novo"],["Grupo Atlântico","Empresa","934 000 000","Activo"]]},
+ {id:"pipeline",name:"Oportunidades",title:"Cada oportunidade tem uma próxima etapa.",desc:"Acompanha o progresso comercial e identifica o que precisa de atenção.",stats:[["Novas","08"],["Em contacto","07"],["Propostas","05"],["Em negociação","04"]],rows:[["Clínica Horizonte","Proposta enviada","12 500 Kz","A aguardar"],["Grupo Atlântico","Negociação","45 000 Kz","Prioridade"],["Studio Nómada","Qualificação","—","Novo"]]},
+ {id:"marketing",name:"Marketing",title:"Planeamento visível. Execução organizada.",desc:"Mantém campanhas e conteúdos alinhados no calendário de marketing.",stats:[["Planeados","06"],["Em preparação","03"],["Agendados","02"],["Concluídos","11"]],rows:[["Campanha de marca","Instagram","23 Dez","Planeado"],["Dica da semana","Facebook","26 Dez","Preparação"],["Caso de cliente","LinkedIn","29 Dez","Rascunho"]]},
+ {id:"tasks",name:"Tarefas",title:"O próximo passo deixa de ficar esquecido.",desc:"Centraliza responsabilidades e acompanha o trabalho pendente.",stats:[["Por iniciar","03"],["Em curso","02"],["Concluídas","14"],["Atrasadas","01"]],rows:[["Contactar novo lead","Comercial","Hoje","Alta"],["Preparar proposta","Vendas","Amanhã","Média"],["Rever campanha","Marketing","26 Dez","Normal"]]}
 ];
-
-const modules = [
-  { id: "crm", label: "CRM", number: "01", title: "Cada contacto tem contexto.", desc: "Centraliza os dados essenciais, acompanha o estado dos contactos e mantém o histórico comercial organizado.", detail: "Contactos · Estado · Informação do cliente", color: "coral", icon: "◈" },
-  { id: "pipeline", label: "Pipeline", number: "02", title: "Vê o negócio a avançar.", desc: "Organiza oportunidades por etapa e identifica o que precisa de atenção em cada momento.", detail: "Oportunidades · Etapas · Seguimento", color: "violet", icon: "▤" },
-  { id: "marketing", label: "Marketing", number: "03", title: "Sai da ideia para o plano.", desc: "Prepara campanhas e conteúdos, escolhe canais e acompanha o calendário editorial.", detail: "Campanhas · Canais · Calendário", color: "mint", icon: "✳" },
-  { id: "tasks", label: "Tarefas", number: "04", title: "Transforma intenção em ação.", desc: "Regista próximos passos e acompanha tarefas para manter a operação em movimento.", detail: "Prioridades · Prazos · Acompanhamento", color: "amber", icon: "✓" },
+const goals=[
+ {title:"Quero conquistar clientes",body:"Regista potenciais clientes no CRM e acompanha cada contacto com um próximo passo definido.",tab:"crm"},
+ {title:"Quero organizar as vendas",body:"Acompanha cada negociação por etapa e identifica as oportunidades que precisam de seguimento.",tab:"pipeline"},
+ {title:"Quero planear o marketing",body:"Organiza campanhas e conteúdos no calendário para saberes o que está planeado.",tab:"marketing"}
 ];
-
-export default function LandingClient() {
-  const [goal, setGoal] = useState<string | null>(null);
-  const [custom, setCustom] = useState("");
-  const [customReply, setCustomReply] = useState("");
-  const [activeModule, setActiveModule] = useState("crm");
-  const active = modules.find((item) => item.id === activeModule) ?? modules[0];
-  const selectedGoal = goals.find((item) => item.id === goal);
-
-  function sendCustom() {
-    if (!custom.trim()) return;
-    setCustomReply("Obrigado por partilhares. O +SALES OS é um espaço de organização comercial e marketing. Podes começar por registar essa necessidade como tarefa e estruturar os contactos ou campanhas relacionados. Explora as áreas abaixo para veres o que já está disponível.");
-    setGoal(null);
-  }
-
-  return <main className="experience">
-    <header className="xp-nav">
-      <Link href="/" className="xp-logo"><span>+</span>SALES<small>OS</small></Link>
-      <nav aria-label="Navegação principal"><a href="#plataforma">Plataforma</a><a href="#experiencia">Experimentar</a><a href="#funcionalidades">Funcionalidades</a></nav>
-      <div className="xp-nav-actions"><Link href="/login" className="xp-login">Entrar</Link><Link href="/login" className="xp-nav-cta">Aceder à plataforma <span>↗</span></Link></div>
-    </header>
-
-    <section className="xp-hero" id="plataforma">
-      <div className="xp-noise"/>
-      <div className="xp-hero-copy">
-        <div className="xp-eyebrow"><i/> UMA NOVA FORMA DE GERIR MARKETING E VENDAS</div>
-        <h1>O teu negócio.<br/><em>Em movimento.</em></h1>
-        <p className="xp-lead">Menos ferramentas dispersas. Mais clareza sobre clientes, oportunidades e o trabalho que faz o negócio avançar.</p>
-        <div className="xp-hero-actions"><a href="#experiencia" className="xp-button-primary">Experimentar agora <span>↓</span></a><Link href="/login" className="xp-button-quiet">Entrar na plataforma <span>↗</span></Link></div>
-        <div className="xp-trust-line"><span className="xp-pulse"/> CRM <b>·</b> VENDAS <b>·</b> MARKETING <b>·</b> OPERAÇÃO</div>
-      </div>
-
-      <div className="xp-guide-wrap" id="experiencia">
-        <div className="xp-guide-glow"/>
-        <div className="xp-guide">
-          <div className="xp-guide-head">
-            <div className="xp-guide-avatar"><span>+</span></div>
-            <div className="xp-guide-name"><b>Guia +SALES</b><small><i/> Assistente interativo</small></div>
-            <span className="xp-guide-tag">EXPERIÊNCIA</span>
-          </div>
-          <div className="xp-chat">
-            <div className="xp-chat-date">A TUA PRÓXIMA ETAPA COMEÇA AQUI</div>
-            <div className="xp-message assistant"><span className="xp-mini-avatar">+</span><div><small>GUIA +SALES</small><p>Olá! 👋 Vamos descobrir como podes organizar melhor o teu negócio. O que gostarias de melhorar primeiro?</p></div></div>
-            {!goal && !customReply && <div className="xp-choices">{goals.map((item) => <button key={item.id} onClick={() => setGoal(item.id)}><span>{item.icon}</span>{item.label}<b>↗</b></button>)}</div>}
-            {selectedGoal && <><div className="xp-message user"><p>{selectedGoal.label}</p></div><div className="xp-message assistant"><span className="xp-mini-avatar">+</span><div><small>GUIA +SALES</small><p>{selectedGoal.reply}</p><div className="xp-next-step"><b>UM BOM PRÓXIMO PASSO</b><span>{selectedGoal.next}</span></div></div></div><div className="xp-chat-actions"><a href="#funcionalidades">Explorar esta área <span>↗</span></a><button onClick={() => setGoal(null)}>Começar de novo ↺</button></div></>}
-            {customReply && <><div className="xp-message user"><p>{custom}</p></div><div className="xp-message assistant"><span className="xp-mini-avatar">+</span><div><small>GUIA +SALES</small><p>{customReply}</p></div></div><div className="xp-chat-actions"><button onClick={() => {setCustom("");setCustomReply("");}}>Nova conversa ↺</button></div></>}
-          </div>
-          {!selectedGoal && !customReply && <form className="xp-chat-input" onSubmit={(event) => {event.preventDefault();sendCustom();}}><input value={custom} onChange={(event) => setCustom(event.target.value)} placeholder="Ou escreve o teu desafio..." aria-label="Escreve o teu desafio"/><button type="submit" aria-label="Enviar mensagem" disabled={!custom.trim()}>↑</button></form>}
-          <div className="xp-guide-foot"><span>✦</span> Demonstração interativa · Sem ligação a IA externa</div>
-        </div>
-        <div className="xp-float xp-float-top"><span>↗</span><div><small>FOCO</small><b>Próximo passo claro</b></div></div>
-        <div className="xp-float xp-float-bottom"><span>✳</span><div><small>ORGANIZAÇÃO</small><b>Tudo no mesmo espaço</b></div></div>
-      </div>
-      <div className="xp-hero-bottom"><span>01 — CONHECE O TEU NOVO ESPAÇO DE TRABALHO</span><span>FEITO PARA FAZER ACONTECER <b>✳</b></span></div>
-    </section>
-
-    <section className="xp-manifesto">
-      <div><p className="xp-section-label">NÃO É SÓ MAIS UM PAINEL</p><h2>É onde a tua<br/><em>operação ganha ritmo.</em></h2></div>
-      <p>O +SALES OS junta as peças essenciais da rotina comercial e de marketing. Regista o que acontece, organiza o que vem a seguir e acompanha o trabalho sem saltar entre ferramentas.</p>
-      <div className="xp-manifesto-mark">+</div>
-    </section>
-
-    <section className="xp-product" id="funcionalidades">
-      <div className="xp-product-heading"><div><p className="xp-section-label">UM SISTEMA. VÁRIAS FRENTES.</p><h2>Explora o que podes<br/><em>pôr em movimento.</em></h2></div><p>Seleciona uma área e descobre como ela encaixa na tua operação.</p></div>
-      <div className="xp-product-layout">
-        <div className="xp-module-tabs">{modules.map((item) => <button key={item.id} className={activeModule===item.id?"active":""} onClick={() => setActiveModule(item.id)}><span>{item.number}</span><b>{item.label}</b><i>↗</i></button>)}</div>
-        <div className={"xp-module-showcase "+active.color}>
-          <div className="xp-module-orb"/>
-          <div className="xp-module-top"><span>+SALES OS / {active.label.toUpperCase()}</span><b>ÁREA {active.number}</b></div>
-          <div className="xp-module-icon">{active.icon}</div>
-          <h3>{active.title}</h3><p>{active.desc}</p>
-          <div className="xp-module-detail"><span>INCLUI</span><b>{active.detail}</b></div>
-          <div className="xp-module-watermark">{active.number}</div>
-        </div>
-      </div>
-      <p className="xp-honesty-note">As funcionalidades apresentadas correspondem às áreas atualmente disponíveis no produto. Algumas integrações e automatizações poderão ser adicionadas em versões futuras.</p>
-    </section>
-
-    <section className="xp-flow">
-      <div className="xp-flow-copy"><p className="xp-section-label">UMA ROTINA MAIS CLARA</p><h2>Da primeira conversa<br/>à próxima <em>conquista.</em></h2><p>Não precisas de transformar tudo num dia. Começa pelo essencial e constrói uma operação mais organizada, passo a passo.</p><Link href="/login">Entrar no meu espaço <span>↗</span></Link></div>
-      <div className="xp-flow-list"><article><span>01</span><div><b>Regista</b><p>Guarda contactos e oportunidades com a informação importante.</p></div><i>◈</i></article><article><span>02</span><div><b>Organiza</b><p>Define etapas, tarefas e o plano das tuas campanhas.</p></div><i>▤</i></article><article><span>03</span><div><b>Acompanha</b><p>Consulta os registos e decide onde concentrar a atenção.</p></div><i>↗</i></article></div>
-    </section>
-
-    <section className="xp-final-cta"><div className="xp-cta-orbit"/><p className="xp-section-label">O PRÓXIMO PASSO É TEU</p><h2>Menos dispersão.<br/><em>Mais negócio em movimento.</em></h2><p>Entra no +SALES OS e dá estrutura à tua rotina comercial.</p><Link href="/login">Aceder ao +SALES OS <span>↗</span></Link></section>
-    <footer className="xp-footer"><Link href="/" className="xp-logo"><span>+</span>SALES<small>OS</small></Link><p>Marketing, vendas e crescimento empresarial.</p><div><Link href="/login">Entrar</Link><a href="#plataforma">Voltar ao topo ↑</a></div><small>© {new Date().getFullYear()} +SALES OS. Todos os direitos reservados.</small></footer>
-  </main>;
+export default function LandingClient(){
+ const [tab,setTab]=useState("overview"),[goal,setGoal]=useState<number|null>(null);
+ const panel=panels.find(p=>p.id===tab)??panels[0],selected=goal===null?null:goals[goal];
+ const glyph:Record<string,string>={overview:"▦",crm:"◉",pipeline:"⇢",marketing:"✳",tasks:"✓"};
+ return <main className="site-home">
+  <header className="home-nav"><Link href="/" className="home-brand"><span>+</span>SALES<small>OPERATING SYSTEM</small></Link><nav><a href="#produto">Produto</a><a href="#guia">Como funciona</a><a href="#comecar">Começar</a></nav><div className="home-nav-right"><Link href="/login" className="home-signin">Iniciar sessão</Link><Link href="/login" className="home-nav-cta">Abrir plataforma <span>↗</span></Link></div></header>
+  <section className="home-hero"><div className="home-copy"><div className="home-kicker"><i/> O CENTRO DE OPERAÇÕES DO TEU NEGÓCIO</div><h1>Vende com método.<br/><em>Gere com clareza.</em></h1><p className="home-lead">CRM, oportunidades, tarefas e planeamento de marketing num único espaço de trabalho. Menos dispersão. Mais controlo sobre o que faz o negócio avançar.</p><div className="home-actions"><Link href="/login" className="home-primary">Entrar na plataforma <span>↗</span></Link><a href="#produto" className="home-secondary">Explorar o produto ↓</a></div><div className="home-proof"><b>01</b><span>UM SISTEMA DE TRABALHO PARA<br/><strong>MARKETING E VENDAS</strong></span><i/></div></div>
+   <div className="home-preview"><div className="home-preview-label"><i/> PRÉ-VISUALIZAÇÃO DO PRODUTO <b>DEMONSTRAÇÃO</b></div><div className="demo-window"><aside className="demo-side"><div className="demo-logo"><b>+</b>SALES</div><div className="demo-workspace"><span>AS</span><div><b>Meu negócio</b><small>Área de trabalho</small></div></div><small className="demo-label">ESPAÇO DE TRABALHO</small>{panels.map(p=><button key={p.id} onClick={()=>setTab(p.id)} className={tab===p.id?"chosen":""}><span>{glyph[p.id]}</span>{p.name}</button>)}<div className="demo-bottom">● Dados ilustrativos</div></aside><div className="demo-main"><div className="demo-top"><span>Workspace <b>/ {panel.name}</b></span><span>⌕　◷　<b className="demo-avatar">AS</b></span></div><div className="demo-body"><small className="demo-eyebrow">ESPAÇO DE TRABALHO</small><div className="demo-heading"><div><h2>{panel.title}</h2><p>{panel.desc}</p></div><button onClick={()=>setTab("overview")}>Visão geral ↗</button></div><div className="demo-stats">{panel.stats.map(s=><div key={s[0]}><small>{s[0]}</small><b>{s[1]}</b><i>Dados de exemplo</i></div>)}</div><div className="demo-table"><div className="demo-table-title"><b>{tab==="marketing"?"Calendário de conteúdos":tab==="tasks"?"Tarefas recentes":tab==="pipeline"?"Oportunidades recentes":tab==="crm"?"Contactos recentes":"Actividade recente"}</b><span>EXEMPLO DE REGISTOS</span></div><div className="demo-table-head"><span>NOME</span><span>DETALHE</span><span>VALOR / DATA</span><span>ESTADO</span></div>{panel.rows.map(r=><div className="demo-row" key={r[0]}><b>{r[0]}</b><span>{r[1]}</span><span>{r[2]}</span><i>{r[3]}</i></div>)}</div><div className="demo-disclaimer">Números e registos fictícios, apenas para demonstração.</div></div></div></div><div className="home-preview-caption"><span>01 / 05</span><b>SELECCIONA UMA ÁREA NO MENU PARA EXPLORAR</b><span>↗</span></div></div>
+  </section>
+  <div className="home-strip"><b>UM SÓ ESPAÇO</b><i/> CRM <i/> VENDAS <i/> MARKETING <i/> TAREFAS <i/> REGISTOS DE PAGAMENTO</div>
+  <section className="home-product" id="produto"><div className="home-section-head"><div><div className="home-kicker"><i/> O ESSENCIAL, LIGADO</div><h2>O trabalho não está em falta.<br/><em>Está disperso.</em></h2></div><p>O +SALES OS reúne as ferramentas centrais da operação para acompanhares contactos, oportunidades e tarefas com mais contexto.</p></div><div className="home-cards">
+   <article className="home-card dark"><small>01 / RELACIONAMENTO</small><div className="art-contacts">{[["JM","Joana Martins","Potencial cliente"],["AC","André Costa","Cliente activo"],["ML","Marina Lopes","Novo contacto"]].map(x=><div key={x[0]}><b>{x[0]}</b><span><strong>{x[1]}</strong><small>{x[2]}</small></span><i>●</i></div>)}</div><h3>CRM que mantém<br/>o contexto.</h3><p>Organiza contactos, consulta informação e acompanha o relacionamento com cada potencial cliente.</p><button onClick={()=>setTab("crm")}>Explorar CRM ↗</button></article>
+   <article className="home-card"><small>02 / CONVERSÃO</small><div className="art-pipeline">{[["NOVO","08"],["CONTACTO","05"],["PROPOSTA","03"],["FECHO","02"]].map(x=><div key={x[0]}><span>{x[0]}</span><b>{x[1]}</b><i/></div>)}</div><h3>Oportunidades<br/>com direcção.</h3><p>Visualiza as etapas comerciais e percebe quais oportunidades precisam de seguimento.</p><button onClick={()=>setTab("pipeline")}>Explorar vendas ↗</button></article>
+   <article className="home-card"><small>03 / EXECUÇÃO</small><div className="art-calendar"><b>DEZEMBRO 2026</b><div>{Array.from({length:14},(_,i)=><span key={i} className={i===8?"marked":""}>{i+1}</span>)}</div></div><h3>Marketing com<br/>plano e ritmo.</h3><p>Planeia campanhas e conteúdos, organiza datas e acompanha o estado do trabalho.</p><button onClick={()=>setTab("marketing")}>Explorar marketing ↗</button></article>
+  </div></section>
+  <section className="home-guide" id="guia"><div><div className="home-kicker"><i/> COMEÇA PELO TEU DESAFIO</div><h2>O que precisas de resolver <em>agora?</em></h2><p>Escolhe um objectivo e recebe uma orientação inicial para começares dentro da plataforma.</p><div className="home-goals">{goals.map((g,i)=><button key={g.title} className={goal===i?"active":""} onClick={()=>setGoal(i)}><span>0{i+1}</span><b>{g.title}</b><i>↗</i></button>)}</div></div><div className="home-answer">{selected?<><small>ORIENTAÇÃO INICIAL</small><h3>{selected.title}</h3><p>{selected.body}</p><button onClick={()=>setTab(selected.tab)}>Ver esta área no produto ↗</button></>:<><small>GUIA DE INÍCIO</small><b className="answer-plus">+</b><h3>Vamos pôr ordem<br/>no próximo passo.</h3><p>Selecciona um desafio para receberes uma orientação inicial e veres a área correspondente do produto.</p></>}</div></section>
+  <section className="home-cta" id="comecar"><div><div className="home-kicker"><i/> PRONTO PARA COMEÇAR?</div><h2>Menos ferramentas soltas.<br/><em>Mais controlo do negócio.</em></h2><p>Entra no teu espaço de trabalho e organiza a próxima etapa.</p></div><Link href="/login">Aceder ao +SALES OS ↗</Link></section>
+  <footer className="home-footer"><Link href="/" className="home-brand"><span>+</span>SALES<small>OPERATING SYSTEM</small></Link><p>Marketing, vendas e operação num só espaço.</p><div><Link href="/login">Iniciar sessão</Link><a href="#produto">Produto</a><a href="#guia">Como funciona</a></div><small>© {new Date().getFullYear()} +SALES OS</small></footer>
+ </main>
 }
