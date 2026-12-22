@@ -9,13 +9,10 @@ export default async function PaymentReviewPage({searchParams}:{searchParams:Pro
   const supabase=await createClient();
   const {data:{user}}=await supabase.auth.getUser();
   if(!user) redirect("/login");
-  const {data:membership}=await supabase.from("organization_members")
-    .select("organization_id,role").eq("user_id",user.id).limit(1).maybeSingle();
-  if(!membership) redirect("/onboarding");
-  if(!["owner","admin"].includes(membership.role)) redirect("/dashboard?error=permission");
+  if(user.app_metadata?.platform_role!=="admin") redirect("/dashboard?error=permission");
   const {data:requests}=await supabase.from("subscription_payment_requests")
     .select("id,plan_key,amount,currency,method,payer_reference,proof_path,status,created_at,review_note")
-    .eq("organization_id",membership.organization_id).order("created_at",{ascending:false}).limit(100);
+    .order("created_at",{ascending:false}).limit(100);
   const rows=await Promise.all((requests??[]).map(async request=>{
     const {data}=await supabase.storage.from("subscription-proofs").createSignedUrl(request.proof_path,300);
     return {...request,proofUrl:data?.signedUrl??null};
