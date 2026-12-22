@@ -23,7 +23,7 @@ begin
   select m.role into member_role
   from public.organization_members m
   where m.organization_id = target_organization_id and m.user_id = (select auth.uid());
-  if member_role not in ('owner','admin') then raise exception 'Payment permission denied'; end if;
+  if member_role is null or member_role not in ('owner','admin') then raise exception 'Payment permission denied'; end if;
 
   if payment_amount is null or payment_amount <= 0 or payment_amount <> round(payment_amount,2) then
     raise exception 'Invalid payment amount';
@@ -85,7 +85,7 @@ begin
   select m.role into member_role
   from public.organization_members m
   where m.organization_id = target_organization_id and m.user_id = (select auth.uid());
-  if member_role not in ('owner','admin') then raise exception 'Payment permission denied'; end if;
+  if member_role is null or member_role not in ('owner','admin') then raise exception 'Payment permission denied'; end if;
 
   select p.* into payment_row
   from public.payments p
