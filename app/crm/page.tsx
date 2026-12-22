@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
-import { createContact, createDeal, deleteContact, updateDealStage } from "./actions";
+import { createContact, createDeal, deleteContact, updateDealStage, createTask, updateTaskStatus } from "./actions";
 
 const stages = [
   { value: "new", label: "Novo" },
@@ -30,16 +30,17 @@ export default async function CRMPage({ searchParams }: { searchParams: Promise<
   if (!membership) redirect("/onboarding");
 
   const orgId = membership.organization_id;
-  const [{ data: contacts }, { data: deals }] = await Promise.all([
+  const [{ data: contacts }, { data: deals }, { data: tasks }] = await Promise.all([
     supabase.from("contacts").select("id, first_name, last_name, email, phone, company, source, status, created_at").eq("organization_id", orgId).order("created_at", { ascending: false }).limit(100),
     supabase.from("deals").select("id, title, amount, currency, stage, created_at, contacts(first_name,last_name)").eq("organization_id", orgId).order("created_at", { ascending: false }).limit(100),
+    supabase.from("tasks").select("id,title,description,due_at,status").eq("organization_id", orgId).order("due_at", { ascending: true }).limit(100),
   ]);
 
   return <main className="crm-shell">
     <header className="crm-top"><Link href="/" className="crm-brand"><span>+</span>SALES <small>OS</small></Link><nav><Link href="/">Visão geral</Link><Link className="selected" href="/crm">CRM</Link><form action="/auth/signout" method="post"><button type="submit">Sair</button></form></nav></header>
     <section className="crm-content">
       <div className="crm-heading"><div><p className="eyebrow">GESTÃO COMERCIAL</p><h1>CRM<span>.</span></h1><p className="sub">Contactos, oportunidades e evolução das vendas num só lugar.</p></div><Link className="crm-back" href="/">← Painel</Link></div>
-      {params.success && <p className="crm-alert success">{params.success === "contact" ? "Contacto criado." : "Oportunidade criada."}</p>}
+      {params.success && <p className="crm-alert success">{params.success === "contact" ? "Contacto criado." : params.success === "task" ? "Tarefa criada." : "Oportunidade criada."}</p>}
       {params.error && <p className="crm-alert error">{params.error === "save" ? "Não foi possível guardar. Verifica os dados e tenta novamente." : params.error === "delete" ? "Não foi possível eliminar este contacto." : "Os dados introduzidos não são válidos."}</p>}
       <div className="crm-stats"><article><small>Contactos</small><strong>{contacts?.length ?? 0}</strong></article><article><small>Oportunidades</small><strong>{deals?.length ?? 0}</strong></article><article><small>Em aberto</small><strong>{deals?.filter(d => !["won","lost"].includes(d.stage)).length ?? 0}</strong></article><article><small>Negócios ganhos</small><strong>{deals?.filter(d => d.stage === "won").length ?? 0}</strong></article></div>
       <div className="crm-grid">
@@ -62,6 +63,20 @@ export default async function CRMPage({ searchParams }: { searchParams: Promise<
             <label>Etapa<select name="stage" defaultValue="new">{stages.map(s=><option key={s.value} value={s.value}>{s.label}</option>)}</select></label>
             <button className="primary" type="submit">＋ Criar oportunidade</button>
           </form>
+        </section>
+      </div>
+
+      <div className="crm-grid crm-task-grid">
+        <section className="crm-panel"><div className="crm-panel-head"><div><h2>Nova tarefa</h2><p>Organiza o próximo passo comercial.</p></div></div>
+          <form action={createTask} className="crm-form">
+            <label>Título da tarefa *<input name="title" required minLength={2} maxLength={160} placeholder="Ex.: Contactar novo lead" /></label>
+            <label>Prazo<input name="due_at" type="datetime-local" /></label>
+            <label className="crm-wide">Descrição<input name="description" maxLength={500} placeholder="Detalhes e contexto da tarefa" /></label>
+            <button className="primary" type="submit">＋ Criar tarefa</button>
+          </form>
+        </section>
+        <section className="crm-panel"><div className="crm-panel-head"><div><h2>Tarefas</h2><p>{tasks?.length ?? 0} tarefas registadas</p></div></div>
+          {tasks?.length ? <div className="crm-task-list">{tasks.map(t=><div className="crm-task" key={t.id}><div><b>{t.title}</b><small>{t.due_at ? new Date(t.due_at).toLocaleString("pt-PT") : "Sem prazo definido"}</small>{t.description ? <p>{t.description}</p> : null}</div><form action={updateTaskStatus}><input type="hidden" name="id" value={t.id}/><select name="status" defaultValue={t.status}><option value="open">Aberta</option><option value="in_progress">Em curso</option><option value="done">Concluída</option><option value="cancelled">Cancelada</option></select><button className="stage-save" type="submit">Guardar</button></form></div>)}</div> : <div className="crm-empty"><span>✓</span><b>Sem tarefas registadas.</b><p>Cria uma tarefa para organizar o seguimento dos leads.</p></div>}
         </section>
       </div>
       <section className="crm-panel crm-list-panel"><div className="crm-panel-head"><div><h2>Contactos</h2><p>{contacts?.length ?? 0} registos recentes</p></div></div>
