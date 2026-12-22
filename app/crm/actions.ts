@@ -189,16 +189,74 @@ export async function createPayment(formData: FormData) {
 export async function updatePaymentStatus(formData: FormData) {
   const id = String(formData.get("id") ?? "");
   const status = String(formData.get("status") ?? "");
-  if (!id || !["pending", "under_review", "confirmed", "rejected", "refunded"].includes(status)) redirect("/crm?error=payment");
+  if (!/^[0-9a-f-]{36}$/i.test(id) ||
+      !["pending", "under_review", "confirmed", "rejected", "refunded"].includes(status)) {
+    redirect("/finance?error=payment");
+  }
+
   const { supabase, organizationId, role } = await getWorkspace();
-  if (role !== "owner" && role !== "admin") redirect("/crm?error=payment_permission");
-  const { error } = await supabase.from("payments").update({
-    status,
-    paid_at: status === "confirmed" ? new Date().toISOString() : null,
-  }).eq("id", id).eq("organization_id", organizationId);
-  if (error) redirect("/crm?error=payment_permission");
+  if (role !== "owner" && role !== "admin") redirect("/finance?error=payment_permission");
+
+  const { data: payment, error: paymentError } = await supabase
+    .from("payments")
+    .select("id,amount,currency,status,proposal_id")
+    .eq("id", id)
+    .eq("organization_id", organizationId)
+    .maybeSingle();
+  if (paymentError || !payment) redirect("/finance?error=payment");
+
+  const allowedTransitions: Record<string, string[]> = {
+    pending: ["under_review", "confirmed", "rejected"],
+    under_review: ["confirmed", "rejected"],
+    confirmed: ["refunded"],
+    rejected: [],
+    refunded: [],
+  };
+  if (payment.status === status) redirect("/finance?success=payment");
+  if (!allowedTransitions[payment.status]?.includes(status)) redirect("/finance?error=payment_transition");
+
+  if (status === "confirmed") {
+    const { data: proposal, error: proposalError } = await supabase
+      .from("proposals")
+      .select("id,amount,currency,status")
+      .eq("id", payment.proposal_id)
+      .eq("organization_id", organizationId)
+      .maybeSingle();
+    if (proposalError || !proposal || proposal.status !== "accepted" ||
+        proposal.currency !== payment.currency || Number(payment.amount) <= 0) {
+      redirect("/finance?error=payment_proposal");
+    }
+
+    const { data: allocations, error: allocationError } = await supabase
+      .from("payments")
+      .select("amount,status,currency")
+      .eq("proposal_id", payment.proposal_id)
+      .eq("organization_id", organizationId);
+    if (allocationError) redirect("/finance?error=payment");
+
+    const activeAllocation = (allocations ?? [])
+      .filter((item) => item.currency === proposal.currency && !["rejected", "refunded"].includes(item.status))
+      .reduce((sum, item) => sum + Math.round(Number(item.amount) * 100), 0);
+    const contractValue = Math.round(Number(proposal.amount) * 100);
+    if (!Number.isFinite(contractValue) || activeAllocation > contractValue) {
+      redirect("/finance?error=payment_exceeds");
+    }
+  }
+
+  const update: { status: string; paid_at?: string } = { status };
+  if (status === "confirmed") update.paid_at = new Date().toISOString();
+  const { error } = await supabase
+    .from("payments")
+    .update(update)
+    .eq("id", id)
+    .eq("organization_id", organizationId);
+  if (error) redirect("/finance?error=payment");
+
+  revalidatePath("/finance");
   revalidatePath("/crm");
+  revalidatePath("/dashboard");
   revalidatePath("/");
+  redirect("/finance?success=payment");
 }
 
 export async function convertInquiry(formData: FormData) {
