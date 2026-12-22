@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { submitInquiry } from "./actions";
+import HumanCheck from "@/app/components/human-check";
 import "./form.css";
 
 export const metadata = {
-  title: "Falar com a +VENDAS | Começar uma conversa",
+  title: "+VENDAS | Começar uma conversa",
   description: "Conta-nos o que procuras e envia os ficheiros necessários para analisarmos o teu projecto.",
 };
 
@@ -23,7 +24,7 @@ export default async function RequestQuote({ searchParams }: { searchParams: Pro
       <div className="quote-intro"><p className="quote-kicker">+VENDAS / PONTO DE PARTIDA</p><h1>Vamos descobrir<br/><em>o que vem a seguir.</em></h1><p>Não é só um pedido de orçamento. É o início de uma conversa para percebermos o teu momento, os teus objectivos e o que faz sentido construir.</p><div className="quote-note"><b>Sem compromisso. Sem respostas erradas.</b><span>Partilha o contexto e, se já tiveres materiais, envia-os para a equipa compreender melhor o projecto.</span></div><div className="quote-steps"><span className="active">01 <b>CONTEXTO</b></span><i/><span>02 <b>NECESSIDADE</b></span><i/><span>03 <b>PRÓXIMO PASSO</b></span></div></div>
       <div className="quote-card">
         {params.success && <p className="quote-alert success" role="status">Recebemos o teu pedido e os ficheiros anexados. A equipa vai analisar o material e preparar o seguimento.</p>}
-        {params.error && <p className="quote-alert error" role="alert">{params.error === "upload" ? "Não foi possível carregar um dos ficheiros. Confirma o formato e tenta novamente." : "Não foi possível enviar o pedido. Confirma os campos e os anexos e tenta novamente."}</p>}
+        {params.error && <p className="quote-alert error" role="alert">{params.error === "upload" ? "Não foi possível carregar um dos ficheiros. Confirma o formato e tenta novamente." : params.error === "human" ? "Confirma que és humano antes de enviar o pedido." : "Não foi possível enviar o pedido. Confirma os campos e os anexos e tenta novamente."}</p>}
         <form action={submitInquiry} className="quote-form" encType="multipart/form-data">
           <p className="quote-form-kicker">PASSO 01 / CONHECER-TE</p>
           <label>Como te podemos chamar? *<input name="full_name" required minLength={2} maxLength={120} placeholder="O teu nome" /></label>
@@ -37,6 +38,7 @@ export default async function RequestQuote({ searchParams }: { searchParams: Pro
             <span className="quote-upload-help">Até 5 ficheiros · 3 MB no total · PDF, imagens, Word, Excel, TXT ou ZIP.</span>
           </label>
           <div className="quote-trap" aria-hidden="true"><label>Não preencher<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
+          <HumanCheck action="inquiry" theme="dark" name="turnstileToken" />
           <button type="submit">Enviar pedido e ficheiros <span>↗</span></button>
           <small>Os anexos ficam num espaço privado e só a equipa autorizada da +VENDAS pode consultá-los.</small>
         </form>
