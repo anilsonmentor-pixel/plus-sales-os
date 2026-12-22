@@ -1,23 +1,43 @@
-# Validação manual — +SALES OS
-Estado: checklist proposta; não executada.
+# Validação manual — +VENDAS OS
 
-## Ambiente
-Usar a pré-visualização da branch sales/servicos-mvp, não a produção. Confirmar que o ambiente de teste usa dados de teste antes de criar registos.
+Estado: checklist de validação preparada; a versão mais recente ainda não foi publicada nem testada num preview actualizado. Não registar dados reais durante os testes.
 
-## Serviços e propostas
-- Abrir /servicos e verificar os quatro serviços e os preços indicativos.
-- Abrir Criar proposta; preencher cliente, âmbito, prazo e valor.
-- Gerar, editar e voltar a gerar. Imprimir/guardar PDF e verificar o resultado.
-- Verificar que campos obrigatórios impedem uma proposta incompleta.
-- A proposta não é guardada no servidor; os dados perdem-se ao recarregar.
+## Identidade e navegação
+- Abrir a homepage e confirmar a marca +VENDAS, o símbolo Prism Pulse, paleta e responsividade.
+- Verificar a animação decorativa em desktop e telemóvel.
+- Activar a preferência do sistema para movimento reduzido e confirmar que as animações são atenuadas.
+- Seguir os links para serviços, pacotes, formulário, login e área interna.
 
-## Captação interna
-- Abrir /servicos/novo-contacto sem sessão: deve encaminhar para login.
-- Entrar com uma conta de teste com organização e abrir a página novamente.
-- Registar um contacto fictício e confirmar que aparece no CRM da organização.
-- Criar uma oportunidade associada ao contacto e verificar o pipeline.
-- Confirmar que uma conta de outra organização não vê o registo.
-- Verificar mensagens de erro se o registo falhar.
+## Descoberta e captação
+- Na homepage, seleccionar cada opção de “O que te trouxe até aqui?”.
+- Confirmar que o motivo correspondente fica pré-seleccionado no formulário.
+- Enviar um pedido de teste com email controlado e confirmar que motivo, serviço e contexto aparecem no CRM.
+- Confirmar que pedidos inválidos não são guardados e que o honeypot não cria registos.
 
-## Limites
-Não existe ainda formulário público de captação, envio automático de propostas ou sincronização de redes sociais neste fluxo. Não foram executados testes de compilação ou de integração nesta etapa.
+## Login e onboarding
+- Testar login por email e Google (Google depende da configuração OAuth).
+- Com uma conta sem organização, confirmar o redireccionamento para onboarding.
+- Criar um espaço de teste e escolher um objectivo.
+- Confirmar que a preferência de onboarding fica no perfil do utilizador e que o dashboard abre.
+- Confirmar que uma conta existente mantém o acesso à organização correcta.
+
+## CRM, propostas e finanças
+- Criar contacto e oportunidade de teste.
+- Criar uma proposta com cliente, âmbito, prazo e valor.
+- Confirmar que a proposta fica guardada após recarregar.
+- Marcar uma proposta como aceite e confirmar a criação de um projecto associado.
+- Registar um pagamento pendente e confirmar que não conta como recebido.
+- Confirmar o pagamento e verificar contratado, recebido e saldo por cliente.
+- Verificar que permissões de pagamento continuam limitadas aos perfis autorizados.
+
+## Projectos e marketing
+- Criar projecto e entregáveis; actualizar estados e prazos.
+- Confirmar que os dados ficam limitados à organização.
+- Criar conteúdo no calendário, filtrar por texto/canal/estado e verificar a indicação de que ainda não publica automaticamente.
+
+## Critérios de aprovação
+- Sem erros de compilação.
+- Sem falhas de autenticação, RLS ou permissões.
+- Formulários funcionam em desktop e telemóvel.
+- Contratos, pagamentos e saldos mantêm coerência.
+- Nenhuma alteração é publicada em produção antes da aprovação explícita.
