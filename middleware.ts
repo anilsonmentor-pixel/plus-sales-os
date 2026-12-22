@@ -7,7 +7,7 @@ export async function middleware(request: NextRequest) {
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!supabaseUrl || !supabaseKey) {
-    if (request.nextUrl.pathname === "/login") return response;
+    if (request.nextUrl.pathname === "/login" || request.nextUrl.pathname === "/") return response;
     return NextResponse.redirect(new URL("/login?error=configuration", request.url));
   }
 
@@ -24,15 +24,16 @@ export async function middleware(request: NextRequest) {
 
   const { data, error } = await supabase.auth.getClaims();
   const isLogin = request.nextUrl.pathname.startsWith("/login");
+  const isPublicHome = request.nextUrl.pathname === "/";
   const isAuthRoute = request.nextUrl.pathname.startsWith("/auth/");
-  if ((!data?.claims || error) && !isLogin && !isAuthRoute) {
+  if ((!data?.claims || error) && !isLogin && !isAuthRoute && !isPublicHome) {
     const url = new URL("/login", request.url);
     url.searchParams.set("next", request.nextUrl.pathname + request.nextUrl.search);
     return NextResponse.redirect(url);
   }
   if (data?.claims && isLogin) {
     const next = request.nextUrl.searchParams.get("next");
-    const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
+    const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
     return NextResponse.redirect(new URL(safeNext, request.url));
   }
   return response;
