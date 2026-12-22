@@ -3,7 +3,19 @@ import { redirect } from "next/navigation";
 
 const navigation = ["Visão geral", "CRM", "Pipeline", "Marketing", "Redes sociais", "Conteúdos IA", "Automações", "Analytics", "Clientes & pagamentos", "Definições"];
 const metrics = [{label:"Leads",value:"—",note:"A ligar ao CRM"},{label:"Clientes",value:"—",note:"A ligar ao CRM"},{label:"Oportunidades",value:"—",note:"Pipeline comercial"},{label:"Receita",value:"—",note:"Pagamentos por validar"}];
-export default function Home() {
+export default async function Home() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/login");
+  const { data: memberships, error } = await supabase
+    .from("organization_members")
+    .select("organization_id, role, organizations(name)")
+    .eq("user_id", user.id)
+    .limit(1);
+  if (error) throw new Error("Não foi possível carregar o espaço de trabalho.");
+  if (!memberships?.length) redirect("/onboarding");
+  const membership = memberships[0];
+  const organization = Array.isArray(membership.organizations) ? membership.organizations[0] : membership.organizations;
   return <main className="shell">
     <aside className="sidebar"><a className="brand" href="#"><span>+</span>SALES<small>OS · WORKSPACE</small></a><div className="workspace"><span className="avatar">S</span><div><b>{organization?.name ?? "Minha empresa"}</b><small>Espaço de trabalho</small></div><span className="chevron">⌄</span></div><p className="nav-label">WORKSPACE</p><nav>{navigation.map((item,i)=><a className={i===0?"active":""} href="#" key={item}><span className="nav-icon">{["⌂","▦","◫","✳","◎","✎","↗","▥","◷","⚙"][i]}</span>{item}{i===4||i===6?<i className="soon">breve</i>:null}</a>)}</nav><div className="sidebar-bottom"><div className="help">Precisas de ajuda?<small>Centro de suporte +SALES</small></div><div className="profile"><span className="avatar red">A</span><div><b>{user.user_metadata?.full_name ?? user.email ?? "Utilizador"}</b><small>Plano de demonstração</small></div><span>•••</span></div></div></aside>
     <section className="main"><header><div className="crumb">Workspace <span>/</span> Visão geral</div><div className="header-actions"><form action="/auth/signout" method="post"><button type="submit" aria-label="Terminar sessão">Sair</button></form><button aria-label="Pesquisar">⌕</button><button aria-label="Notificações">♧</button><span className="avatar red">A</span></div></header>
