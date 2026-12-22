@@ -97,3 +97,35 @@ export async function deleteContact(formData: FormData) {
   revalidatePath("/crm");
   revalidatePath("/");
 }
+
+export async function createTask(formData: FormData) {
+  const title = String(formData.get("title") ?? "").trim();
+  const description = String(formData.get("description") ?? "").trim();
+  const dueValue = String(formData.get("due_at") ?? "").trim();
+  if (title.length < 2 || title.length > 160) redirect("/crm?error=task");
+
+  const { supabase, user, organizationId } = await getWorkspace();
+  const { error } = await supabase.from("tasks").insert({
+    organization_id: organizationId,
+    title,
+    description: description || null,
+    due_at: dueValue ? new Date(dueValue).toISOString() : null,
+    assigned_to: user.id,
+    created_by: user.id,
+  });
+  if (error) redirect("/crm?error=save");
+  revalidatePath("/crm");
+  revalidatePath("/");
+  redirect("/crm?success=task");
+}
+
+export async function updateTaskStatus(formData: FormData) {
+  const id = String(formData.get("id") ?? "");
+  const status = String(formData.get("status") ?? "");
+  if (!id || !["open", "in_progress", "done", "cancelled"].includes(status)) redirect("/crm?error=task");
+  const { supabase, organizationId } = await getWorkspace();
+  const { error } = await supabase.from("tasks").update({ status }).eq("id", id).eq("organization_id", organizationId);
+  if (error) redirect("/crm?error=save");
+  revalidatePath("/crm");
+  revalidatePath("/");
+}
