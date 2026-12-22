@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PublicFooter, PublicNavigation } from "./components/public-navigation";
 
 const services = [
   { number: "01", title: "Web Studio", tag: "PRESENÇA DIGITAL", description: "Websites empresariais, landing pages e páginas comerciais responsivas.", deliverable: "Uma presença digital que trabalha pela tua marca." },
@@ -18,11 +19,7 @@ const packages = [
 
 export default function LandingClient() {
   return <main className="agency-home">
-    <header className="agency-nav">
-      <Link href="/" className="agency-brand"><span className="brand-symbol" aria-hidden="true"><i/><b/><em/></span>+VENDAS<small>BUSINESS · CREATIVITY · TECHNOLOGY</small></Link>
-      <nav><a href="#servicos">O que fazemos</a><a href="#pacotes">Soluções</a><a href="#metodo">A experiência</a></nav>
-      <div className="agency-nav-actions"><Link href="/login" className="agency-login">Entrar <span>↗</span></Link><Link href="/solicitar-orcamento" className="agency-nav-cta">Começar uma conversa <span>↗</span></Link></div>
-    </header>
+    <PublicNavigation />
 
     <section className="agency-hero">
       <div className="agency-hero-copy">
@@ -72,6 +69,6 @@ export default function LandingClient() {
     <section className="agency-case"><div><p className="agency-kicker"><i/> PROJECTO-PILOTO</p><h2>AFA Languages</h2><p>Um projecto do ecossistema +VENDAS em desenvolvimento. Os resultados só serão comunicados depois de medidos e com autorização.</p></div><span>EM DESENVOLVIMENTO</span></section>
 
     <section className="agency-final"><div><p className="agency-kicker"><i/> A TUA PRÓXIMA IDEIA COMEÇA AQUI</p><h2>O que podemos<br/><em>construir juntos?</em></h2><p>Conta-nos onde estás. A próxima etapa começa com uma boa pergunta.</p></div><Link href="/solicitar-orcamento">Solicitar proposta ↗</Link></section>
-    <footer className="agency-footer"><Link href="/" className="agency-brand"><span className="brand-symbol" aria-hidden="true"><i/><b/><em/></span>+VENDAS<small>BUSINESS · CREATIVITY · TECHNOLOGY</small></Link><p>Estratégia, criatividade e tecnologia para empresas.</p><div><Link href="/servicos">Soluções</Link><Link href="/login">Área interna</Link></div><small>© {new Date().getFullYear()} +VENDAS · Luanda, Angola</small></footer>
+    <PublicFooter />
   </main>;
 }
