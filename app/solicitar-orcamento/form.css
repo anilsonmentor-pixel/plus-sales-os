@@ -26,3 +26,6 @@
 .quote-footer{border-color:#ffffff20}
 .quote-footer span{font-size:8px;letter-spacing:.12em}
 @media(max-width:700px){.quote-wrap{padding:48px 0}.quote-intro h1{font-size:46px}.quote-card{padding:20px;border-radius:17px}.quote-steps{gap:6px}.quote-steps i{width:13px}}
+
+.quote-upload input{padding:11px!important;background:#101827!important;border:1px dashed #8292a7!important;cursor:pointer}
+.quote-upload-help{font-size:10px;font-weight:450;color:#aab8cd;line-height:1.5}
