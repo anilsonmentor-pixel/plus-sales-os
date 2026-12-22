@@ -2,7 +2,7 @@ import Link from "next/link";
 import "./servicos.css";
 
 export const metadata = {
-  title: "Serviços | +VENDAS Business & Technology Solutions",
+  title: "Soluções | +VENDAS Business, Creativity & Technology",
   description: "Websites, branding, marketing, CRM e business intelligence para pequenas empresas.",
 };
 
