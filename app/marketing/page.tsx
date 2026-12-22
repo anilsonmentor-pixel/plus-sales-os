@@ -25,7 +25,7 @@ function dateLabel(value: string | null) {
   return new Intl.DateTimeFormat("pt-AO", { dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Luanda" }).format(new Date(value));
 }
 
-export default async function MarketingPage({ searchParams }: { searchParams: Promise<{ success?: string; error?: string }> }) {
+export default async function MarketingPage({ searchParams }: { searchParams: Promise<{ success?: string; error?: string; platform?: string; status?: string; q?: string }> }) {
   const params = await searchParams;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -51,8 +51,19 @@ export default async function MarketingPage({ searchParams }: { searchParams: Pr
 
   if (error) throw new Error("Não foi possível carregar o calendário editorial.");
 
-  const rows = posts ?? [];
-  const count = (status: string) => rows.filter(post => post.status === status).length;
+  const allowedPlatforms = ["facebook", "instagram", "linkedin", "tiktok", "youtube", "other"];
+  const allowedStatuses = ["draft", "ready", "scheduled", "published", "archived"];
+  const selectedPlatform = allowedPlatforms.includes(params.platform ?? "") ? params.platform! : "";
+  const selectedStatus = allowedStatuses.includes(params.status ?? "") ? params.status! : "";
+  const query = (params.q ?? "").trim().slice(0, 100).toLocaleLowerCase("pt");
+  const allRows = posts ?? [];
+  const rows = allRows.filter(post => {
+    const matchesPlatform = !selectedPlatform || post.platform === selectedPlatform;
+    const matchesStatus = !selectedStatus || post.status === selectedStatus;
+    const searchable = [post.title, post.caption, post.campaign].filter(Boolean).join(" ").toLocaleLowerCase("pt");
+    return matchesPlatform && matchesStatus && (!query || searchable.includes(query));
+  });
+  const count = (status: string) => allRows.filter(post => post.status === status).length;
 
   return <main className="crm-shell">
     <header className="crm-top">
@@ -71,7 +82,7 @@ export default async function MarketingPage({ searchParams }: { searchParams: Pr
       <div className="notice"><span>✦</span><div><b>Planeamento de conteúdos ativo.</b><p>Esta primeira versão guarda rascunhos e datas no teu espaço de trabalho. Ainda não publica automaticamente nas redes sociais; isso exige ligar e autorizar cada canal através das respetivas APIs oficiais.</p></div><span className="notice-tag">FASE 1</span></div>
 
       <div className="crm-stats">
-        <article><small>Total de conteúdos</small><strong>{rows.length}</strong></article>
+        <article><small>Total de conteúdos</small><strong>{allRows.length}</strong></article>
         <article><small>Rascunhos</small><strong>{count("draft")}</strong></article>
         <article><small>Agendados</small><strong>{count("scheduled")}</strong></article>
         <article><small>Publicados</small><strong>{count("published")}</strong></article>
