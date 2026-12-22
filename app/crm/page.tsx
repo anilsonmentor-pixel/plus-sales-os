@@ -30,17 +30,6 @@ export default async function CRMPage({ searchParams }: { searchParams: Promise<
   if (!membership) redirect("/onboarding");
 
   const orgId = membership.organization_id;
-  const acceptedRows = acceptedProposals ?? [];
-  const paymentRows = payments ?? [];
-  const financeMap = new Map<string,{name:string;currency:string;contracted:number;received:number}>();
-  for (const proposal of acceptedRows) {
-    const key = (proposal.contact_id ?? proposal.client_name.toLowerCase()) + "|" + proposal.currency;
-    const row = financeMap.get(key) ?? {name:proposal.client_name,currency:proposal.currency,contracted:0,received:0};
-    row.contracted += Number(proposal.amount);
-    row.received += paymentRows.filter(p=>p.status==="confirmed" && acceptedRows.some(ap=>ap.id===p.proposal_id && ap.currency===proposal.currency && (ap.contact_id??ap.client_name.toLowerCase())===(proposal.contact_id??proposal.client_name.toLowerCase()))).reduce((sum,p)=>sum+Number(p.amount),0);
-    financeMap.set(key,row);
-  }
-  const financeRows = Array.from(financeMap.values());
   const [{ data: contacts }, { data: deals }, { data: tasks }, { data: payments }, { data: inquiries }, { data: acceptedProposals }] = await Promise.all([
     supabase.from("contacts").select("id, first_name, last_name, email, phone, company, source, status, created_at").eq("organization_id", orgId).order("created_at", { ascending: false }).limit(100),
     supabase.from("deals").select("id, title, amount, currency, stage, created_at, contacts(first_name,last_name)").eq("organization_id", orgId).order("created_at", { ascending: false }).limit(100),
@@ -49,7 +38,25 @@ export default async function CRMPage({ searchParams }: { searchParams: Promise<
     supabase.from("public_inquiries").select("id,full_name,email,phone,service,message,status,created_at").eq("organization_id", orgId).order("created_at", { ascending: false }).limit(100),
     supabase.from("proposals").select("id,title,client_name,contact_id,amount,currency").eq("organization_id", orgId).eq("status","accepted").order("created_at",{ascending:false}).limit(200),
   ]);
-
+  const acceptedRows = acceptedProposals ?? [];
+  const paymentRows = payments ?? [];
+  const financeMap = new Map<string,{name:string;currency:string;contracted:number;received:number;proposalIds:string[]}>();
+  for (const proposal of acceptedRows) {
+    const key = (proposal.contact_id ?? proposal.client_name.toLowerCase()) + "|" + proposal.currency;
+    const row = financeMap.get(key) ?? {name:proposal.client_name,currency:proposal.currency,contracted:0,received:0,proposalIds:[]};
+    row.contracted += Number(proposal.amount);
+    row.proposalIds.push(proposal.id);
+    financeMap.set(key,row);
+  }
+  for (const payment of paymentRows) {
+    if (payment.status !== "confirmed" || !payment.proposal_id) continue;
+    const proposal = acceptedRows.find(p=>p.id===payment.proposal_id);
+    if (!proposal) continue;
+    const key = (proposal.contact_id ?? proposal.client_name.toLowerCase()) + "|" + proposal.currency;
+    const row = financeMap.get(key);
+    if (row) row.received += Number(payment.amount);
+  }
+  const financeRows = Array.from(financeMap.values());
   return <main className="crm-shell">
     <header className="crm-top"><Link href="/" className="crm-brand"><span>+</span>SALES <small>OS</small></Link><nav><Link href="/dashboard">Visão geral</Link><Link className="selected" href="/crm">CRM</Link><form action="/auth/signout" method="post"><button type="submit">Sair</button></form></nav></header>
     <section className="crm-content">
