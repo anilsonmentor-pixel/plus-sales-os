@@ -38,7 +38,7 @@ export async function createMarketingPost(formData: FormData) {
 
   let scheduledAt: string | null = null;
   if (scheduledValue) {
-    const date = new Date(scheduledValue);
+    const date = new Date(`${scheduledValue}:00+01:00`);
     if (Number.isNaN(date.getTime())) redirect("/marketing?error=date");
     scheduledAt = date.toISOString();
   }
