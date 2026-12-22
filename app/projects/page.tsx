@@ -62,15 +62,17 @@ export default async function ProjectsPage({searchParams}:{searchParams:Promise<
     const contact=Array.isArray(p.contacts)?p.contacts[0]:p.contacts;
     const deal=Array.isArray(p.deals)?p.deals[0]:p.deals;
     const contract=p.proposal_id?proposalById.get(p.proposal_id):undefined;
+    const projectPayments=p.proposal_id?paymentRows.filter(x=>x.proposal_id===p.proposal_id):[];
     const currencies=new Set<string>();
     if(contract)currencies.add(contract.currency);
-    for(const payment of paymentRows.filter(x=>x.proposal_id===p.proposal_id))currencies.add(payment.currency);
+    for(const payment of projectPayments)currencies.add(payment.currency);
     for(const expense of activeExpenses)currencies.add(expense.currency);
     const financeRows=Array.from(currencies).map(currency=>{
-      const contracted=contract?.currency===currency?Number(contract.amount):0;
-      const received=paymentRows.filter(x=>x.proposal_id===p.proposal_id&&x.currency===currency).reduce((sum,x)=>sum+Number(x.amount),0);
+      const hasContract=contract?.currency===currency;
+      const contracted=hasContract?Number(contract.amount):null;
+      const received=projectPayments.filter(x=>x.currency===currency).reduce((sum,x)=>sum+Number(x.amount),0);
       const cost=activeExpenses.filter(x=>x.currency===currency).reduce((sum,x)=>sum+Number(x.amount),0);
-      return {currency,contracted,received,cost,balance:Math.max(0,contracted-received),estimatedMargin:contracted-cost,cashMargin:received-cost};
+      return {currency,contracted,received,cost,balance:hasContract?Math.max(0,Number(contracted)-received):null,estimatedMargin:hasContract?Number(contracted)-cost:null,cashMargin:received-cost};
     });
     return <article className="project-card" key={p.id}>
      <div className="project-card-top"><div><span className={"project-status status-"+p.status}>{projectStatus[p.status]??p.status}</span><h3>{p.title}</h3><p>{p.service}{contact?" · "+contact.first_name+" "+(contact.last_name??""):""}{deal?" · "+deal.title:""}</p></div>
@@ -78,7 +80,7 @@ export default async function ProjectsPage({searchParams}:{searchParams:Promise<
      </div>
      <div className="project-meta"><span>Início: {dateLabel(p.start_date)}</span><span>Prazo: {dateLabel(p.due_date)}</span><span>{done}/{ds.length} entregáveis concluídos</span></div>
      {contract&&<section className="project-contract"><div><small>CONTRATO ASSOCIADO</small><b>{money(Number(contract.amount),contract.currency)}</b><span>{contract.title} · Prazo acordado: {contract.delivery_deadline}</span></div><details><summary>Ver escopo contratado</summary><p>{contract.scope}</p></details></section>}
-     {financeRows.length>0&&<section className="project-finance"><div className="project-finance-heading"><b>Rentabilidade · por moeda</b><small>Não converte nem mistura moedas.</small></div><div className="project-finance-grid">{financeRows.map(row=><div className="project-finance-currency" key={row.currency}><strong>{row.currency}</strong><span>Contratado <b>{money(row.contracted,row.currency)}</b></span><span>Recebido <b>{money(row.received,row.currency)}</b></span><span>Por receber <b>{money(row.balance,row.currency)}</b></span><span>Custos registados <b>{money(row.cost,row.currency)}</b></span><span>Margem estimada <b>{money(row.estimatedMargin,row.currency)}</b></span><span>Margem de caixa <b>{money(row.cashMargin,row.currency)}</b></span></div>)}</div></section>}
+     {financeRows.length>0&&<section className="project-finance"><div className="project-finance-heading"><b>Rentabilidade · por moeda</b><small>Não converte nem mistura moedas.</small></div><div className="project-finance-grid">{financeRows.map(row=><div className="project-finance-currency" key={row.currency}><strong>{row.currency}</strong><span>Contratado <b>{row.contracted===null?"—":money(row.contracted,row.currency)}</b></span><span>Recebido <b>{money(row.received,row.currency)}</b></span><span>Por receber <b>{row.balance===null?"—":money(row.balance,row.currency)}</b></span><span>Custos registados <b>{money(row.cost,row.currency)}</b></span><span>Margem estimada <b>{row.estimatedMargin===null?"—":money(row.estimatedMargin,row.currency)}</b></span><span>Margem de caixa <b>{money(row.cashMargin,row.currency)}</b></span></div>)}</div></section>}
      {ds.length>0&&<div className="project-progress"><span style={{width:(Math.round(done/ds.length*100))+"%"}}/></div>}
      {p.notes&&<p className="project-notes">{p.notes}</p>}
      <div className="deliverables-head"><b>Entregáveis</b><small>{ds.length} itens</small></div>
