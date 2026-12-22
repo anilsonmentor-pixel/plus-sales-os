@@ -21,7 +21,7 @@ export async function POST(request: Request) {
 
   const { data: apiKey, error: keyError } = await admin
     .from("integration_api_keys")
-    .select("id,organization_id,scopes,expires_at,revoked_at")
+    .select("id,organization_id,scopes,expires_at,revoked_at,request_count")
     .eq("key_hash", hashToken(match[1]))
     .maybeSingle();
 
@@ -72,7 +72,7 @@ export async function POST(request: Request) {
   const status = error || !inquiry ? 500 : 201;
   await Promise.all([
     admin.from("integration_api_logs").insert({ api_key_id: apiKey.id, organization_id: apiKey.organization_id, method: "POST", path: "/api/v1/inquiries", status_code: status }),
-    admin.from("integration_api_keys").update({ last_used_at: new Date().toISOString() }).eq("id", apiKey.id),
+    admin.from("integration_api_keys").update({ last_used_at: new Date().toISOString(), request_count: Number(apiKey.request_count ?? 0) + 1 }).eq("id", apiKey.id),
   ]);
 
   if (error || !inquiry) return jsonError("Could not create inquiry.", 500);
