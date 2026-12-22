@@ -26,11 +26,11 @@ export default function LandingClient() {
 
     <section className="agency-hero">
       <div className="agency-hero-copy">
-        <p className="agency-kicker"><i/> IDEIAS EM MOVIMENTO. NEGÓCIOS EM EVOLUÇÃO.</p>
-        <h1>O futuro do teu negócio começa <span>em movimento.</span></h1>
-        <p className="agency-lead">Transformamos desafios empresariais em experiências digitais, marcas memoráveis e operações comerciais mais inteligentes.</p>
-        <div className="agency-actions"><Link href="#descobrir" className="agency-primary">Descobrir o meu próximo passo <b>↗</b></Link><Link href="/servicos" className="agency-secondary">Explorar soluções <span>→</span></Link></div>
-        <div className="agency-proof"><span className="proof-orbit">✳</span><div><b>Estratégia + Criatividade + Tecnologia</b><small>Uma só direcção: fazer avançar.</small></div></div>
+        <p className="agency-kicker"><i/> ESTRATÉGIA, TECNOLOGIA E EXECUÇÃO.</p>
+        <h1>Estratégia e tecnologia para <span>negócios que avançam.</span></h1>
+        <p className="agency-lead">Apoiamos empresas na construção da sua presença digital, na organização comercial e na melhoria dos processos de negócio.</p>
+        <div className="agency-actions"><Link href="#descobrir" className="agency-primary">Falar com a equipa <b>↗</b></Link><Link href="/servicos" className="agency-secondary">Explorar soluções <span>→</span></Link></div>
+        <div className="agency-proof"><span className="proof-orbit" aria-hidden="true">+</span><div><b>Estratégia + Criatividade + Tecnologia</b><small>Uma abordagem integrada para desafios concretos.</small></div></div>
       </div>
       <div className="agency-universe enterprise-visual" aria-label="Painel ilustrativo de estratégia e operações empresariais">
         <div className="enterprise-top"><span>VISÃO GERAL</span><span>+VENDAS / WORKSPACE</span><i>●</i></div>
@@ -45,33 +45,33 @@ export default function LandingClient() {
       </div>
     </section>
 
-    <div className="agency-spectrum"><span>CLAREZA</span><i/><span>CRIATIVIDADE</span><i/><span>TECNOLOGIA</span><i/><span>CRESCIMENTO</span><i/><span>IMPACTO</span></div>
+    <div className="agency-spectrum"><span>ESTRATÉGIA</span><i/><span>DESIGN</span><i/><span>TECNOLOGIA</span><i/><span>OPERAÇÕES</span><i/><span>RESULTADOS</span></div>
 
     <section className="agency-discovery" id="descobrir">
-      <div className="discovery-heading"><p className="agency-kicker"><i/> PRIMEIRO, CONTA-NOS</p><h2>O que te trouxe<br/>até <em>aqui?</em></h2><p>Não precisas de ter tudo decidido. Escolhe o que melhor descreve o teu momento — vamos encontrar o caminho contigo.</p></div>
+      <div className="discovery-heading"><p className="agency-kicker"><i/> IDENTIFICAR NECESSIDADES</p><h2>Em que área<br/>precisas de <em>evoluir?</em></h2><p>Selecciona a área prioritária. A equipa irá compreender o contexto e propor os próximos passos.</p></div>
       <div className="discovery-choices">
-        <Link href="/solicitar-orcamento?reason=launch" className="discovery-choice choice-coral"><span>01 / COMEÇAR</span><strong>Quero lançar uma ideia ou negócio.</strong><small>Dar forma a uma ideia e entrar no mercado. <b>↗</b></small></Link>
-        <Link href="/solicitar-orcamento?reason=grow" className="discovery-choice choice-violet"><span>02 / CRESCER</span><strong>Quero atrair mais clientes e vender.</strong><small>Transformar atenção em oportunidades. <b>↗</b></small></Link>
-        <Link href="/solicitar-orcamento?reason=organize" className="discovery-choice choice-lime"><span>03 / ORGANIZAR</span><strong>Quero pôr a minha operação em ordem.</strong><small>Processos, CRM e dados sob controlo. <b>↗</b></small></Link>
-        <Link href="/solicitar-orcamento?reason=explore" className="discovery-choice choice-blue"><span>04 / EXPLORAR</span><strong>Ainda estou a descobrir o que preciso.</strong><small>Vamos começar pela conversa certa. <b>↗</b></small></Link>
+        <Link href="/solicitar-orcamento?reason=launch" className="discovery-choice choice-coral"><span>01 / COMEÇAR</span><strong>Preciso de lançar um produto ou negócio.</strong><small>Estruturar a ideia e preparar a entrada no mercado. <b>↗</b></small></Link>
+        <Link href="/solicitar-orcamento?reason=grow" className="discovery-choice choice-violet"><span>02 / CRESCER</span><strong>Quero melhorar marketing e vendas.</strong><small>Atrair procura e converter oportunidades. <b>↗</b></small></Link>
+        <Link href="/solicitar-orcamento?reason=organize" className="discovery-choice choice-lime"><span>03 / ORGANIZAR</span><strong>Quero organizar os processos da empresa.</strong><small>Estruturar processos, CRM e informação. <b>↗</b></small></Link>
+        <Link href="/solicitar-orcamento?reason=explore" className="discovery-choice choice-blue"><span>04 / EXPLORAR</span><strong>Preciso de orientação para definir prioridades.</strong><small>Analisar o contexto antes de recomendar uma solução. <b>↗</b></small></Link>
       </div>
     </section>
 
     <section className="agency-section" id="servicos">
-      <div className="agency-section-head"><div><p className="agency-kicker"><i/> O NOSSO UNIVERSO</p><h2>Ferramentas para<br/><em>mover o impossível.</em></h2></div><p>Do primeiro conceito à operação diária, ligamos competências diferentes para resolver problemas reais de negócio.</p></div>
+      <div className="agency-section-head"><div><p className="agency-kicker"><i/> ÁREAS DE ESPECIALIZAÇÃO</p><h2>Capacidades para<br/><em>resolver desafios reais.</em></h2></div><p>Do primeiro conceito à operação diária, ligamos competências diferentes para resolver problemas reais de negócio.</p></div>
       <div className="agency-services">{services.map(service=><article key={service.number}><div className="agency-service-top"><span>{service.number}</span><small>{service.tag}</small></div><h3>{service.title}</h3><p>{service.description}</p><div className="agency-deliverable"><b>O QUE MUDA</b>{service.deliverable}</div><Link href="/servicos">Descobrir serviço ↗</Link></article>)}</div>
     </section>
 
     <section className="agency-pricing" id="pacotes">
-      <div className="agency-section-head"><div><p className="agency-kicker"><i/> PONTOS DE PARTIDA</p><h2>Escolhe o teu<br/><em>ritmo de evolução.</em></h2></div><p>Pacotes iniciais propostos para validação. O valor final depende do âmbito, conteúdos, prazos e serviços de terceiros.</p></div>
+      <div className="agency-section-head"><div><p className="agency-kicker"><i/> PLANOS DE SERVIÇO</p><h2>Soluções ajustadas<br/><em>ao teu contexto.</em></h2></div><p>Pacotes iniciais propostos para validação. O valor final depende do âmbito, conteúdos, prazos e serviços de terceiros.</p></div>
       <div className="agency-packages">{packages.map(pkg=><article key={pkg.name} className={pkg.featured?"featured":""}><small>{pkg.featured?"A ESCOLHA EQUILIBRADA":"SOLUÇÃO DE ARRANQUE"}</small><h3>{pkg.name}</h3><strong>{pkg.price}</strong><p>{pkg.summary}</p><ul>{pkg.items.map(item=><li key={item}>{item}</li>)}</ul><Link href="/solicitar-orcamento">Construir a minha solução ↗</Link></article>)}</div>
     </section>
 
-    <section className="agency-method" id="metodo"><div><p className="agency-kicker"><i/> A EXPERIÊNCIA +VENDAS</p><h2>Uma jornada clara.<br/><em>Do primeiro olá à entrega.</em></h2><p>Não te atiramos para um formulário sem contexto. Primeiro compreendemos o teu momento, depois alinhamos objectivos e só então desenhamos uma proposta.</p></div><ol><li><b>01</b><span><strong>Descoberta</strong><small>Ouvimos o que procuras e o que está a travar o teu negócio.</small></span></li><li><b>02</b><span><strong>Direcção</strong><small>Escolhemos contigo a solução e definimos o resultado esperado.</small></span></li><li><b>03</b><span><strong>Criação</strong><small>Desenvolvemos, partilhamos e refinamos o trabalho.</small></span></li><li><b>04</b><span><strong>Evolução</strong><small>Entregamos com clareza e preparamos o próximo passo.</small></span></li></ol></section>
+    <section className="agency-method" id="metodo"><div><p className="agency-kicker"><i/> COMO TRABALHAMOS</p><h2>Um processo definido.<br/><em>Da análise à entrega.</em></h2><p>Começamos por analisar o contexto, clarificar os objectivos, definir o âmbito e apresentar uma proposta com etapas e entregáveis.</p></div><ol><li><b>01</b><span><strong>Descoberta</strong><small>Ouvimos o que procuras e o que está a travar o teu negócio.</small></span></li><li><b>02</b><span><strong>Direcção</strong><small>Escolhemos contigo a solução e definimos o resultado esperado.</small></span></li><li><b>03</b><span><strong>Criação</strong><small>Desenvolvemos, partilhamos e refinamos o trabalho.</small></span></li><li><b>04</b><span><strong>Evolução</strong><small>Entregamos com clareza e preparamos o próximo passo.</small></span></li></ol></section>
 
     <section className="agency-case"><div><p className="agency-kicker"><i/> PROJECTO-PILOTO</p><h2>AFA Languages</h2><p>Um projecto do ecossistema +VENDAS em desenvolvimento. Os resultados só serão comunicados depois de medidos e com autorização.</p></div><span>EM DESENVOLVIMENTO</span></section>
 
-    <section className="agency-final"><div><p className="agency-kicker"><i/> A TUA PRÓXIMA IDEIA COMEÇA AQUI</p><h2>O que podemos<br/><em>construir juntos?</em></h2><p>Conta-nos onde estás. A próxima etapa começa com uma boa pergunta.</p></div><Link href="/solicitar-orcamento">Iniciar experiência ↗</Link></section>
-    <footer className="agency-footer"><Link href="/" className="agency-brand"><span className="brand-symbol" aria-hidden="true"><i/><b/><em/></span>+VENDAS<small>BUSINESS · CREATIVITY · TECHNOLOGY</small></Link><p>Ideias em movimento. Negócios em evolução.</p><div><Link href="/servicos">Soluções</Link><Link href="/login">Área interna</Link></div><small>© {new Date().getFullYear()} +VENDAS · Luanda, Angola</small></footer>
+    <section className="agency-final"><div><p className="agency-kicker"><i/> A TUA PRÓXIMA IDEIA COMEÇA AQUI</p><h2>O que podemos<br/><em>construir juntos?</em></h2><p>Conta-nos onde estás. A próxima etapa começa com uma boa pergunta.</p></div><Link href="/solicitar-orcamento">Solicitar proposta ↗</Link></section>
+    <footer className="agency-footer"><Link href="/" className="agency-brand"><span className="brand-symbol" aria-hidden="true"><i/><b/><em/></span>+VENDAS<small>BUSINESS · CREATIVITY · TECHNOLOGY</small></Link><p>Estratégia, criatividade e tecnologia para empresas.</p><div><Link href="/servicos">Soluções</Link><Link href="/login">Área interna</Link></div><small>© {new Date().getFullYear()} +VENDAS · Luanda, Angola</small></footer>
   </main>;
 }
