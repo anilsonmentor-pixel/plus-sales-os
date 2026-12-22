@@ -17,15 +17,15 @@ export default async function Home() {
   if (!membership) redirect("/onboarding");
   const org = Array.isArray(membership.organizations) ? membership.organizations[0] : membership.organizations;
 
-  const [{ data: contacts }, { data: deals }, { data: payments }, { data: tasks }, { count: openDealCount }] = await Promise.all([
-    supabase.from("contacts").select("id,status").eq("organization_id", membership.organization_id),
+  const [{ count: contactCount }, { count: leadCount }, { data: deals }, { data: payments }, { data: tasks }, { count: openDealCount }] = await Promise.all([
+    supabase.from("contacts").select("id", { count: "exact", head: true }).eq("organization_id", membership.organization_id),
+    supabase.from("contacts").select("id", { count: "exact", head: true }).eq("organization_id", membership.organization_id).eq("status", "lead"),
     supabase.from("deals").select("id,title,amount,currency,stage").eq("organization_id", membership.organization_id).order("created_at", { ascending: false }).limit(5),
     supabase.from("payments").select("amount,currency").eq("organization_id", membership.organization_id).eq("status", "confirmed"),
     supabase.from("tasks").select("id,title,due_at,status").eq("organization_id", membership.organization_id).neq("status", "done").order("due_at", { ascending: true }).limit(5),
     supabase.from("deals").select("id", { count: "exact", head: true }).eq("organization_id", membership.organization_id).neq("stage", "won").neq("stage", "lost"),
   ]);
 
-  const contactRows = contacts ?? [];
   const dealRows = deals ?? [];
   const paymentTotals = (payments ?? []).reduce<Record<string, number>>((totals, payment) => {
     const currency = payment.currency ?? "AOA";
@@ -46,8 +46,8 @@ export default async function Home() {
       <div className="notice"><span>✦</span><div><b>Bem-vindo ao teu espaço {org?.name ?? ""}.</b><p>Os indicadores abaixo são calculados a partir dos dados registados no teu CRM.</p></div><span className="notice-tag">DADOS REAIS</span></div>
       <div className="section-head"><div><h2>Indicadores principais</h2><p>Resumo do desempenho comercial</p></div></div>
       <div className="metrics">
-        <article className="metric"><div className="metric-top"><span>Leads</span><span className="metric-icon">↗</span></div><strong>{contactRows.filter(c=>c.status==="lead").length}</strong><small>Contactos em fase de lead</small></article>
-        <article className="metric"><div className="metric-top"><span>Contactos</span><span className="metric-icon">♙</span></div><strong>{contactRows.length}</strong><small>Registos na base de clientes</small></article>
+        <article className="metric"><div className="metric-top"><span>Leads</span><span className="metric-icon">↗</span></div><strong>{leadCount ?? 0}</strong><small>Contactos em fase de lead</small></article>
+        <article className="metric"><div className="metric-top"><span>Contactos</span><span className="metric-icon">♙</span></div><strong>{contactCount ?? 0}</strong><small>Registos na base de clientes</small></article>
         <article className="metric"><div className="metric-top"><span>Oportunidades abertas</span><span className="metric-icon">◫</span></div><strong>{openDealCount ?? 0}</strong><small>Últimas cinco oportunidades</small></article>
         <article className="metric"><div className="metric-top"><span>Receita confirmada</span><span className="metric-icon">Kz</span></div><strong className="metric-money">{paymentSummary}</strong><small>Pagamentos confirmados</small></article>
       </div>
