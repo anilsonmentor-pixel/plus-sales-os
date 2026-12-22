@@ -67,7 +67,7 @@ export default async function MarketingPage({ searchParams }: { searchParams: Pr
 
   return <main className="crm-shell">
     <header className="crm-top">
-      <Link href="/" className="crm-brand"><span>+</span>SALES <small>OS</small></Link>
+      <Link href="/" className="crm-brand"><span className="brand-symbol" aria-hidden="true"><i/><b/><em/></span>+VENDAS <small>OS</small></Link>
       <nav><Link href="/dashboard">Visão geral</Link><Link href="/crm">CRM</Link><Link className="selected" href="/marketing">Marketing</Link><form action="/auth/signout" method="post"><button type="submit">Sair</button></form></nav>
     </header>
     <section className="crm-content">
@@ -120,7 +120,7 @@ export default async function MarketingPage({ searchParams }: { searchParams: Pr
           </tr>)}</tbody>
         </table></div> : <div className="crm-empty"><span>✳</span><b>Ainda não tens conteúdos planeados.</b><p>Cria o primeiro rascunho para começar a organizar as tuas campanhas.</p></div>}
       </section>
-      <footer>+SALES OS <span>MARKETING & CRESCIMENTO EMPRESARIAL</span><span>Calendário editorial · Fase 1</span></footer>
+      <footer>+VENDAS OS <span>MARKETING & CRESCIMENTO EMPRESARIAL</span><span>Calendário editorial · Fase 1</span></footer>
     </section>
   </main>;
 }
