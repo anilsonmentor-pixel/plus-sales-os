@@ -203,3 +203,8 @@ footer span{color:#929bad}
 .sidebar-backdrop{display:block;position:fixed;inset:0;background:#10182780;border:0;z-index:75}
 .shell .main,.shell.sidebar-collapsed .main{margin-left:0}.shell .main>header{padding-left:64px}
 }
+.inquiry-attachments{display:grid;gap:7px;margin-top:10px;padding-top:9px;border-top:1px solid #ffffff18}
+.inquiry-attachments>div{display:grid;gap:3px}
+.inquiry-attachments a{color:#7db9ff;font-size:11px;font-weight:700;text-decoration:none}
+.inquiry-attachments a:hover{text-decoration:underline}
+.inquiry-attachments span,.inquiry-attachments small{font-size:10px;color:#9eacc0}
