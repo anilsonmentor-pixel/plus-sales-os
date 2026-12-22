@@ -29,7 +29,7 @@ export default function LandingClient() {
         <p className="agency-kicker"><i/> TECNOLOGIA · MARKETING · OPERAÇÕES</p>
         <h1>Fazemos o teu negócio avançar<span>.</span></h1>
         <p className="agency-lead">Ajudamos pequenas empresas a construir uma presença digital profissional, organizar o processo comercial e tomar decisões com mais clareza.</p>
-        <div className="agency-actions"><Link href="/servicos" className="agency-primary">Conhecer os serviços <b>↗</b></Link><a href="#pacotes" className="agency-secondary">Ver pacotes e valores ↓</a></div>
+        <div className="agency-actions"><Link href="/servicos" className="agency-primary">Conhecer os serviços <b>↗</b></Link><Link href="/solicitar-orcamento" className="agency-secondary">Pedir orçamento</Link><a href="#pacotes" className="agency-secondary">Ver pacotes e valores ↓</a></div>
         <div className="agency-proof"><b>+SALES</b><span>BUSINESS &amp; TECHNOLOGY SOLUTIONS</span><i/></div>
       </div>
       <div className="agency-hero-art">
@@ -55,7 +55,7 @@ export default function LandingClient() {
 
     <section className="agency-case"><div><p className="agency-kicker"><i/> PROJECTO-PILOTO</p><h2>AFA Languages</h2><p>Um projecto do ecossistema +SALES que pode servir para demonstrar, com autorização, processos de presença digital, captação de contactos e organização comercial. Os resultados só serão comunicados depois de medidos.</p></div><span>CASO EM DESENVOLVIMENTO</span></section>
 
-    <section className="agency-final"><div><p className="agency-kicker"><i/> PRÓXIMO PASSO</p><h2>Vamos definir o que<br/><em>o teu negócio precisa.</em></h2><p>Consulta os serviços e prepara uma conversa com a +SALES.</p></div><Link href="/servicos">Ver serviços e processo ↗</Link></section>
+    <section className="agency-final"><div><p className="agency-kicker"><i/> PRÓXIMO PASSO</p><h2>Vamos definir o que<br/><em>o teu negócio precisa.</em></h2><p>Consulta os serviços e prepara uma conversa com a +SALES.</p></div><Link href="/solicitar-orcamento">Solicitar orçamento ↗</Link></section>
     <footer className="agency-footer"><Link href="/" className="agency-brand"><span>+</span>SALES<small>BUSINESS &amp; TECHNOLOGY SOLUTIONS</small></Link><p>Tecnologia e marketing para negócios em evolução.</p><div><Link href="/servicos">Serviços</Link><Link href="/login">Área interna</Link></div><small>© {new Date().getFullYear()} +SALES</small></footer>
   </main>;
 }
