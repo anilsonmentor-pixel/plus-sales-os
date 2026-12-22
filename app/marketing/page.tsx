@@ -57,12 +57,12 @@ export default async function MarketingPage({ searchParams }: { searchParams: Pr
   return <main className="crm-shell">
     <header className="crm-top">
       <Link href="/" className="crm-brand"><span>+</span>SALES <small>OS</small></Link>
-      <nav><Link href="/">Visão geral</Link><Link href="/crm">CRM</Link><Link className="selected" href="/marketing">Marketing</Link><form action="/auth/signout" method="post"><button type="submit">Sair</button></form></nav>
+      <nav><Link href="/dashboard">Visão geral</Link><Link href="/crm">CRM</Link><Link className="selected" href="/marketing">Marketing</Link><form action="/auth/signout" method="post"><button type="submit">Sair</button></form></nav>
     </header>
     <section className="crm-content">
       <div className="crm-heading">
         <div><p className="eyebrow">MARKETING & REDES SOCIAIS</p><h1>Calendário editorial<span>.</span></h1><p className="sub">Planeia conteúdos, organiza campanhas e acompanha o estado de cada publicação.</p></div>
-        <Link className="crm-back" href="/">← Painel</Link>
+        <Link className="crm-back" href="/dashboard">← Painel</Link>
       </div>
 
       {params.success && <p className="crm-alert success">Conteúdo guardado no calendário.</p>}
