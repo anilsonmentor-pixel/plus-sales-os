@@ -12,7 +12,7 @@ const services = [
 
 export default function ServicesPage() {
   return <main className="sales-services">
-    <header className="ss-nav"><Link href="/" className="ss-logo"><span>+</span>SALES</Link><nav className="ss-actions"><Link href="/servicos/proposta">Criar proposta</Link><Link href="/login">Área de trabalho ↗</Link></nav></header>
+    <header className="ss-nav"><Link href="/" className="ss-logo"><span>+</span>SALES</Link><nav className="ss-actions"><Link href="/servicos/novo-contacto">Registar lead</Link><Link href="/servicos/proposta">Criar proposta</Link><Link href="/login">Área de trabalho ↗</Link></nav></header>
     <section className="ss-hero"><p className="ss-kicker">+SALES / SERVIÇOS</p><h1>Marketing e vendas<br/><em>com método.</em></h1><p>Serviços para negócios que precisam de comunicar melhor, organizar contactos e acompanhar oportunidades.</p><a href="#ofertas" className="ss-button">Explorar serviços ↓</a></section>
     <section className="ss-content" id="ofertas"><p className="ss-kicker">OFERTA INICIAL</p><h2>O que podemos entregar</h2><p>Valores indicativos sujeitos a confirmação de âmbito, prazo e disponibilidade. Publicidade e serviços de terceiros não incluídos.</p>
     <div className="ss-grid">{services.map(s=><article key={s.n}><small>{s.n} / SERVIÇO</small><h3>{s.title}</h3><p>{s.text}</p><div className="ss-output">{s.output}</div><strong>{s.price}</strong></article>)}</div></section>
