@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import "../servicos.css";
+import "./proposta.css";
 const offers = [
 ["Diagnóstico digital",15000],["Conteúdo para redes",40000],["Organização comercial",50000],["Página de apresentação",0]
 ] as const;
