@@ -34,7 +34,7 @@ export async function updateProposalStatus(formData:FormData){
  if(!p) redirect("/servicos/proposta?error=missing");
  if(p.status==="accepted"&&status!=="accepted") redirect("/servicos/proposta?error=accepted");
  if(status==="accepted"&&p.status!=="accepted"){
-  const deadlineDate=/^\\d{4}-\\d{2}-\\d{2}$/.test(p.delivery_deadline)?p.delivery_deadline:null;
+  const deadlineDate=/^\d{4}-\d{2}-\d{2}$/.test(p.delivery_deadline)?p.delivery_deadline:null;
   const deliverableTitle=("Entrega contratada: "+p.service).slice(0,160);
   const projectNotes=[
    "Projecto criado a partir da proposta aceite.",
@@ -43,7 +43,7 @@ export async function updateProposalStatus(formData:FormData){
    "Prazo acordado: "+p.delivery_deadline,
    "Escopo contratado:",
    p.scope
-  ].join("\\n");
+  ].join("\n");
   const {data:existingProject}=await supabase.from("projects").select("id").eq("proposal_id",p.id).eq("organization_id",organizationId).maybeSingle();
   let projectId=existingProject?.id;
   if(!projectId){
