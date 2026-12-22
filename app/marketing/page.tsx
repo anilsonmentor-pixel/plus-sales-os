@@ -102,7 +102,13 @@ export default async function MarketingPage({ searchParams }: { searchParams: Pr
       </section>
 
       <section className="crm-panel crm-list-panel">
-        <div className="crm-panel-head"><div><h2>Conteúdos planeados</h2><p>{rows.length} registos · até 100 mais recentes</p></div></div>
+        <div className="crm-panel-head"><div><h2>Conteúdos planeados</h2><p>{rows.length} resultados · {allRows.length} registos no total</p></div></div>
+        <form method="get" className="marketing-filters">
+          <label>Pesquisar<input name="q" type="search" defaultValue={params.q ?? ""} maxLength={100} placeholder="Título, legenda ou campanha" /></label>
+          <label>Canal<select name="platform" defaultValue={selectedPlatform}><option value="">Todos os canais</option><option value="facebook">Facebook</option><option value="instagram">Instagram</option><option value="linkedin">LinkedIn</option><option value="tiktok">TikTok</option><option value="youtube">YouTube</option><option value="other">Outro</option></select></label>
+          <label>Estado<select name="status" defaultValue={selectedStatus}><option value="">Todos os estados</option><option value="draft">Rascunho</option><option value="ready">Pronto</option><option value="scheduled">Agendado</option><option value="published">Publicado</option><option value="archived">Arquivado</option></select></label>
+          <button className="stage-save" type="submit">Filtrar</button><Link className="marketing-clear" href="/marketing">Limpar filtros</Link>
+        </form>
         {rows.length ? <div className="crm-table-wrap"><table className="crm-table">
           <thead><tr><th>Conteúdo</th><th>Canal</th><th>Data planeada</th><th>Estado</th><th>Acções</th></tr></thead>
           <tbody>{rows.map(post => <tr key={post.id}>
