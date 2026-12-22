@@ -27,7 +27,7 @@ export default async function ProjectsPage({searchParams}:{searchParams:Promise<
  const complete=rows.filter(p=>p.status==="completed").length;
  const pending=rows.reduce((n,p)=>n+(p.project_deliverables??[]).filter(d=>d.status!=="delivered").length,0);
  return <main className="projects-shell">
-  <header className="projects-top"><Link href="/dashboard" className="projects-brand"><span>+</span>SALES <small>OS</small></Link><nav><Link href="/dashboard">Visão geral</Link><Link href="/crm">CRM</Link><span>Projectos</span></nav></header>
+  <header className="projects-top"><Link href="/dashboard" className="projects-brand"><span className="brand-symbol" aria-hidden="true"><i/><b/><em/></span>+VENDAS <small>OS</small></Link><nav><Link href="/dashboard">Visão geral</Link><Link href="/crm">CRM</Link><span>Projectos</span></nav></header>
   <section className="projects-content">
    <div className="projects-heading"><div><p className="projects-eyebrow">OPERAÇÕES / ENTREGA</p><h1>Projectos<span>.</span></h1><p>Acompanha serviços contratados, prazos e entregáveis da equipa.</p></div><Link href="/crm" className="projects-back">← CRM</Link></div>
    {params.success&&<p className="projects-alert success">{params.success==="created"?"Projecto criado. Adiciona agora os seus entregáveis.":"Entregável adicionado ao projecto."}</p>}
