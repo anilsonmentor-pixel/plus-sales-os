@@ -5,7 +5,7 @@ type Props={organizationName:string;displayName:string;role:string;children:Reac
 const items=[
 ["/dashboard","⌂","Visão geral"],["/servicos","✳","Serviços"],["/solicitar-orcamento","↗","Formulário público"],
 ["/crm#inquiries","✉","Pedidos recebidos"],["/servicos/novo-contacto","＋","Registar lead"],["/crm","▦","CRM & vendas"],
-["/servicos/proposta","▤","Propostas"],["/projects","▣","Projectos & entregas"],["/marketing","◷","Conteúdos & campanhas"],["/crm#payments","Kz","Pagamentos"]
+["/servicos/proposta","▤","Propostas"],["/projects","▣","Projectos & entregas"],["/marketing","◷","Conteúdos & campanhas"],["/crm#payments","Kz","Pagamentos"],["/settings","⚙","Definições"]
 ] as const;
 export default function WorkspaceShell({organizationName,displayName,role,children}:Props){
  const [collapsed,setCollapsed]=useState(false),[mobileOpen,setMobileOpen]=useState(false);
