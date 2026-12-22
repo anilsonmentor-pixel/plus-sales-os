@@ -32,12 +32,16 @@ export default function LandingClient() {
         <div className="agency-actions"><Link href="#descobrir" className="agency-primary">Descobrir o meu próximo passo <b>↗</b></Link><Link href="/servicos" className="agency-secondary">Explorar soluções <span>→</span></Link></div>
         <div className="agency-proof"><span className="proof-orbit">✳</span><div><b>Estratégia + Criatividade + Tecnologia</b><small>Uma só direcção: fazer avançar.</small></div></div>
       </div>
-      <div className="agency-universe" aria-label="Composição abstrata de luz e formas digitais">
-        <div className="universe-grid"/>
-        <div className="universe-orbit orbit-one"/><div className="universe-orbit orbit-two"/><div className="universe-orbit orbit-three"/>
-        <div className="universe-core"><span className="core-cross">+</span><strong>IDEIAS<br/><em>EM ÓRBITA</em></strong><small>THE NEXT IS NOW</small></div>
-        <span className="universe-chip chip-a">DESIGN <b>↗</b></span><span className="universe-chip chip-b">DATA <b>✳</b></span><span className="universe-chip chip-c">GROWTH <b>∞</b></span>
-        <div className="universe-caption"><span>01 — 05</span><span>UM ECOSSISTEMA DE POSSIBILIDADES</span></div>
+      <div className="agency-universe enterprise-visual" aria-label="Painel ilustrativo de estratégia e operações empresariais">
+        <div className="enterprise-top"><span>VISÃO GERAL</span><span>+VENDAS / WORKSPACE</span><i>●</i></div>
+        <div className="enterprise-heading"><div><small>PAINEL DE CRESCIMENTO</small><strong>Negócio em perspectiva.</strong></div><span>ÚLTIMOS 30 DIAS⌄</span></div>
+        <div className="enterprise-metrics">
+          <article><small>OPORTUNIDADES</small><strong>Pipeline</strong><b>Organizado</b><i>↗</i></article>
+          <article><small>OPERAÇÕES</small><strong>Processos</strong><b>Estruturados</b><i>↗</i></article>
+          <article><small>INTELIGÊNCIA</small><strong>Decisões</strong><b>Orientadas por dados</b><i>↗</i></article>
+        </div>
+        <div className="enterprise-bottom"><div><small>DA ESTRATÉGIA À EXECUÇÃO</small><strong>Clareza em cada etapa.</strong></div><div className="enterprise-bars"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div></div>
+        <div className="enterprise-caption"><span>ESTRATÉGIA</span><b>—</b><span>TECNOLOGIA</span><b>—</b><span>RESULTADOS</span></div>
       </div>
     </section>
 
