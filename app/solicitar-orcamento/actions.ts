@@ -25,6 +25,9 @@ const reasonLabels: Record<string,string> = {
 export async function submitInquiry(formData: FormData) {
   if (String(formData.get("website") ?? "").trim()) redirect("/solicitar-orcamento?success=1");
 
+  if (!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || !process.env.TURNSTILE_SECRET_KEY) {
+    redirect("/solicitar-orcamento?error=configuration");
+  }
   const humanToken = String(formData.get("turnstileToken") ?? "");
   const isHuman = await verifyTurnstile(humanToken, "inquiry");
   if (!isHuman) redirect("/solicitar-orcamento?error=human");
