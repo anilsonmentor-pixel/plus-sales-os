@@ -24,7 +24,7 @@ html{scroll-behavior:smooth}
 .agency-home:before{content:"";position:absolute;z-index:0;pointer-events:none;inset:0 0 auto;height:900px;background:radial-gradient(ellipse at 82% 9%,#8067ff20,transparent 31%),radial-gradient(ellipse at 12% 27%,#ff70451c,transparent 27%),radial-gradient(ellipse at 70% 70%,#43b8ff15,transparent 28%)}
 .agency-home>*{position:relative;z-index:1}
 .agency-nav{height:84px;padding:0 max(5vw,calc((100vw - 1320px)/2));background:#fbfbfff0;backdrop-filter:blur(18px);border-bottom:1px solid #e8e8f188;position:sticky;top:0;z-index:20;gap:24px}
-.agency-brand{font-size:21px;letter-spacing:.04em;color:var(--v-ink)}
+.agency-brand{display:inline-grid;grid-template-columns:29px auto;column-gap:8px;align-items:center;font-size:21px;letter-spacing:.04em;color:var(--v-ink)}\n.agency-brand .brand-symbol{grid-column:1;grid-row:1 / span 2;margin:0}\n.agency-brand>small{grid-column:2;grid-row:2;margin:3px 0 0}
 .agency-brand>small{font-size:7px;letter-spacing:.16em;color:#81849a;margin-top:6px}
 .agency-nav nav{gap:30px}
 .agency-nav nav a,.agency-login{font-size:10px;font-weight:800;color:#5c6075;transition:color .2s}
@@ -159,7 +159,7 @@ html{scroll-behavior:smooth}
 .auth-card .separator{font-size:9px;color:#a0a2b3;margin:22px 0}
 .auth-card form{gap:16px}
 .auth-card label{font-size:10px;font-weight:750;color:#4f5368}
-.auth-card input{border:1px solid #e0e2ed;border-radius:10px;padding:14px;background:#fff;font:12px inherit;transition:border-color .2s,box-shadow .2s}
+.auth-card input{border:1px solid #e0e2ed;border-radius:10px;padding:14px;background:#fff;font:12px Arial,sans-serif;transition:border-color .2s,box-shadow .2s}
 .auth-card input:focus{outline:0;border-color:var(--v-violet);box-shadow:0 0 0 4px #8067ff18}
 .auth-submit{border-radius:999px;background:linear-gradient(110deg,var(--v-coral),var(--v-orange));padding:15px 19px;box-shadow:0 10px 22px #ff70452c;display:flex;align-items:center;justify-content:space-between;transition:transform .2s,box-shadow .2s}
 .auth-submit:hover{transform:translateY(-2px);box-shadow:0 14px 28px #ff704544}
