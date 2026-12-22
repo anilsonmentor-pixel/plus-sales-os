@@ -203,3 +203,19 @@ footer span{color:#929bad}
 .sidebar-backdrop{display:block;position:fixed;inset:0;background:#10182780;border:0;z-index:75}
 .shell .main,.shell.sidebar-collapsed .main{margin-left:0}.shell .main>header{padding-left:64px}
 }
+
+/* Branded route transition loader */
+.navigation-loader{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:23px;background:rgba(10,15,25,.97);backdrop-filter:blur(18px);animation:nav-loader-in .16s ease-out both}
+.navigation-loader-mark{width:88px;height:88px;display:grid;place-items:center;position:relative}
+.navigation-loader-mark:before{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.12);border-radius:25px;transform:rotate(45deg);animation:nav-mark-orbit 3.4s linear infinite}
+.navigation-loader-mark:after{content:"";position:absolute;inset:9px;border:1px solid rgba(255,255,255,.07);border-radius:19px;transform:rotate(-45deg)}
+.navigation-loader-mark svg{width:58px;height:58px;overflow:visible;position:relative;z-index:1;animation:nav-mark-pulse 1.5s ease-in-out infinite}
+.navigation-loader-mark svg path{fill:none;stroke:#f4f6fa;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.navigation-loader-track{width:126px;height:2px;background:#ffffff20;overflow:hidden;border-radius:9px}
+.navigation-loader-track i{display:block;width:38%;height:100%;background:#f4f6fa;border-radius:9px;animation:nav-progress 1.15s ease-in-out infinite}
+.navigation-loader-caption{font-size:8px;font-weight:750;letter-spacing:2.1px;color:#aeb8c8}
+@keyframes nav-loader-in{from{opacity:0}to{opacity:1}}
+@keyframes nav-mark-orbit{to{transform:rotate(405deg)}}
+@keyframes nav-mark-pulse{0%,100%{transform:scale(.94);opacity:.82}50%{transform:scale(1.04);opacity:1}}
+@keyframes nav-progress{0%{transform:translateX(-110%)}100%{transform:translateX(360%)}}
+@media(prefers-reduced-motion:reduce){.navigation-loader-mark:before,.navigation-loader-mark svg,.navigation-loader-track i{animation:none}.navigation-loader-track i{width:65%}}
