@@ -24,7 +24,8 @@ export async function middleware(request: NextRequest) {
 
   const { data, error } = await supabase.auth.getClaims();
   const isLogin = request.nextUrl.pathname.startsWith("/login");
-  if ((!data?.claims || error) && !isLogin) {
+  const isAuthRoute = request.nextUrl.pathname.startsWith("/auth/");
+  if ((!data?.claims || error) && !isLogin && !isAuthRoute) {
     const url = new URL("/login", request.url);
     url.searchParams.set("next", request.nextUrl.pathname + request.nextUrl.search);
     return NextResponse.redirect(url);
