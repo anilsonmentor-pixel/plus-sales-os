@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
-import { createContact, createDeal, deleteContact, updateDealStage, createTask, updateTaskStatus } from "./actions";
+import { createContact, createDeal, deleteContact, updateDealStage, createTask, updateTaskStatus, createPayment, updatePaymentStatus } from "./actions";
 
 const stages = [
   { value: "new", label: "Novo" },
@@ -23,25 +23,26 @@ export default async function CRMPage({ searchParams }: { searchParams: Promise<
 
   const { data: membership } = await supabase
     .from("organization_members")
-    .select("organization_id")
+    .select("organization_id, role")
     .eq("user_id", user.id)
     .limit(1)
     .maybeSingle();
   if (!membership) redirect("/onboarding");
 
   const orgId = membership.organization_id;
-  const [{ data: contacts }, { data: deals }, { data: tasks }] = await Promise.all([
+  const [{ data: contacts }, { data: deals }, { data: tasks }, { data: payments }] = await Promise.all([
     supabase.from("contacts").select("id, first_name, last_name, email, phone, company, source, status, created_at").eq("organization_id", orgId).order("created_at", { ascending: false }).limit(100),
     supabase.from("deals").select("id, title, amount, currency, stage, created_at, contacts(first_name,last_name)").eq("organization_id", orgId).order("created_at", { ascending: false }).limit(100),
     supabase.from("tasks").select("id,title,description,due_at,status").eq("organization_id", orgId).order("due_at", { ascending: true }).limit(100),
+    supabase.from("payments").select("id,amount,currency,method,status,reference,created_at,contacts(first_name,last_name)").eq("organization_id", orgId).order("created_at", { ascending: false }).limit(100),
   ]);
 
   return <main className="crm-shell">
     <header className="crm-top"><Link href="/" className="crm-brand"><span>+</span>SALES <small>OS</small></Link><nav><Link href="/">Visão geral</Link><Link className="selected" href="/crm">CRM</Link><form action="/auth/signout" method="post"><button type="submit">Sair</button></form></nav></header>
     <section className="crm-content">
       <div className="crm-heading"><div><p className="eyebrow">GESTÃO COMERCIAL</p><h1>CRM<span>.</span></h1><p className="sub">Contactos, oportunidades e evolução das vendas num só lugar.</p></div><Link className="crm-back" href="/">← Painel</Link></div>
-      {params.success && <p className="crm-alert success">{params.success === "contact" ? "Contacto criado." : params.success === "task" ? "Tarefa criada." : "Oportunidade criada."}</p>}
-      {params.error && <p className="crm-alert error">{params.error === "save" ? "Não foi possível guardar. Verifica os dados e tenta novamente." : params.error === "delete" ? "Não foi possível eliminar este contacto." : "Os dados introduzidos não são válidos."}</p>}
+      {params.success && <p className="crm-alert success">{params.success === "contact" ? "Contacto criado." : params.success === "task" ? "Tarefa criada." : params.success === "payment" ? "Pagamento registado para validação." : "Oportunidade criada."}</p>}
+      {params.error && <p className="crm-alert error">{params.error === "save" ? "Não foi possível guardar. Verifica os dados e tenta novamente." : params.error === "delete" ? "Não foi possível eliminar este contacto." : params.error?.startsWith("payment") ? "Não foi possível registar/actualizar o pagamento. Confirma se tens permissões de administrador." : "Os dados introduzidos não são válidos."}</p>}
       <div className="crm-stats"><article><small>Contactos</small><strong>{contacts?.length ?? 0}</strong></article><article><small>Oportunidades</small><strong>{deals?.length ?? 0}</strong></article><article><small>Em aberto</small><strong>{deals?.filter(d => !["won","lost"].includes(d.stage)).length ?? 0}</strong></article><article><small>Negócios ganhos</small><strong>{deals?.filter(d => d.stage === "won").length ?? 0}</strong></article></div>
       <div className="crm-grid">
         <section className="crm-panel"><div className="crm-panel-head"><div><h2>Novo contacto</h2><p>Regista um lead ou cliente.</p></div></div>
@@ -79,6 +80,18 @@ export default async function CRMPage({ searchParams }: { searchParams: Promise<
           {tasks?.length ? <div className="crm-task-list">{tasks.map(t=><div className="crm-task" key={t.id}><div><b>{t.title}</b><small>{t.due_at ? new Date(t.due_at).toLocaleString("pt-PT") : "Sem prazo definido"}</small>{t.description ? <p>{t.description}</p> : null}</div><form action={updateTaskStatus}><input type="hidden" name="id" value={t.id}/><select name="status" defaultValue={t.status}><option value="open">Aberta</option><option value="in_progress">Em curso</option><option value="done">Concluída</option><option value="cancelled">Cancelada</option></select><button className="stage-save" type="submit">Guardar</button></form></div>)}</div> : <div className="crm-empty"><span>✓</span><b>Sem tarefas registadas.</b><p>Cria uma tarefa para organizar o seguimento dos leads.</p></div>}
         </section>
       </div>
+
+      <section className="crm-panel crm-list-panel"><div className="crm-panel-head"><div><h2>Registo de pagamentos</h2><p>Controlo manual de pagamentos e validação administrativa. Não processa cobranças.</p></div></div>
+        {(membership.role === "owner" || membership.role === "admin") ? <form action={createPayment} className="crm-form crm-payment-form">
+          <label>Valor *<input name="amount" type="number" min="0.01" step="0.01" required placeholder="0" /></label>
+          <label>Moeda<select name="currency" defaultValue="AOA"><option value="AOA">Kz (AOA)</option><option value="USD">USD</option><option value="EUR">EUR</option></select></label>
+          <label>Método<select name="method" defaultValue="bank_transfer"><option value="bank_transfer">Transferência bancária</option><option value="multicaixa_express">Multicaixa Express</option><option value="visa">Visa</option><option value="mastercard">Mastercard</option><option value="other">Outro</option></select></label>
+          <label>Contacto<select name="contact_id" defaultValue=""><option value="">Sem contacto associado</option>{(contacts ?? []).map(c=><option key={c.id} value={c.id}>{c.first_name} {c.last_name ?? ""}</option>)}</select></label>
+          <label className="crm-wide">Referência / observação<input name="reference" maxLength={120} placeholder="Referência da transferência ou nota interna" /></label>
+          <button className="primary" type="submit">＋ Registar pagamento pendente</button>
+        </form> : <p className="payment-readonly">Apenas o proprietário ou um administrador pode registar ou validar pagamentos.</p>}
+        {payments?.length ? <div className="crm-table-wrap"><table className="crm-table"><thead><tr><th>Data</th><th>Contacto</th><th>Valor</th><th>Método</th><th>Referência</th><th>Estado</th></tr></thead><tbody>{payments.map(p=>{const contact=Array.isArray(p.contacts)?p.contacts[0]:p.contacts;return <tr key={p.id}><td>{new Date(p.created_at).toLocaleDateString("pt-PT")}</td><td>{contact ? `${contact.first_name} ${contact.last_name ?? ""}` : "—"}</td><td>{money(Number(p.amount),p.currency)}</td><td>{({bank_transfer:"Transferência",multicaixa_express:"Multicaixa",visa:"Visa",mastercard:"Mastercard",other:"Outro"} as Record<string,string>)[p.method] ?? p.method}</td><td>{p.reference ?? "—"}</td><td>{(membership.role === "owner" || membership.role === "admin") ? <form action={updatePaymentStatus} className="payment-status"><input type="hidden" name="id" value={p.id}/><select name="status" defaultValue={p.status}><option value="pending">Pendente</option><option value="under_review">Em análise</option><option value="confirmed">Confirmado</option><option value="rejected">Rejeitado</option><option value="refunded">Reembolsado</option></select><button className="stage-save" type="submit">Guardar</button></form> : <span>{p.status}</span>}</td></tr>})}</tbody></table></div> : <div className="crm-empty"><span>Kz</span><b>Sem pagamentos registados.</b><p>Os registos adicionados aparecerão aqui.</p></div>}
+      </section>
       <section className="crm-panel crm-list-panel"><div className="crm-panel-head"><div><h2>Contactos</h2><p>{contacts?.length ?? 0} registos recentes</p></div></div>
         {contacts?.length ? <div className="crm-table-wrap"><table className="crm-table"><thead><tr><th>Contacto</th><th>Empresa</th><th>Email / Telefone</th><th>Origem</th><th></th></tr></thead><tbody>{contacts.map(c=><tr key={c.id}><td><b>{c.first_name} {c.last_name ?? ""}</b><small>{c.status === "lead" ? "Lead" : c.status}</small></td><td>{c.company ?? "—"}</td><td>{c.email ?? "—"}<small>{c.phone ?? ""}</small></td><td>{c.source ?? "—"}</td><td><form action={deleteContact}><input type="hidden" name="id" value={c.id}/><button className="danger-link" type="submit">Eliminar</button></form></td></tr>)}</tbody></table></div> : <div className="crm-empty"><span>♙</span><b>Ainda não existem contactos.</b><p>Cria o primeiro contacto no formulário acima.</p></div>}
       </section>
