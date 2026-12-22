@@ -11,14 +11,14 @@ async function getWorkspace() {
 
   const { data: membership, error } = await supabase
     .from("organization_members")
-    .select("organization_id")
+    .select("organization_id, role")
     .eq("user_id", user.id)
     .limit(1)
     .maybeSingle();
 
   if (error) throw new Error("Não foi possível identificar o espaço de trabalho.");
   if (!membership) redirect("/onboarding");
-  return { supabase, user, organizationId: membership.organization_id };
+  return { supabase, user, organizationId: membership.organization_id, role: membership.role };
 }
 
 async function contactBelongsToWorkspace(
@@ -167,7 +167,8 @@ export async function createPayment(formData: FormData) {
     redirect("/crm?error=payment");
   }
 
-  const { supabase, organizationId } = await getWorkspace();
+  const { supabase, organizationId, role } = await getWorkspace();
+  if (role !== "owner" && role !== "admin") redirect("/crm?error=payment_permission");
   if (!(await contactBelongsToWorkspace(supabase, contactId, organizationId))) {
     redirect("/crm?error=contact");
   }
@@ -190,7 +191,8 @@ export async function updatePaymentStatus(formData: FormData) {
   const id = String(formData.get("id") ?? "");
   const status = String(formData.get("status") ?? "");
   if (!id || !["pending", "under_review", "confirmed", "rejected", "refunded"].includes(status)) redirect("/crm?error=payment");
-  const { supabase, organizationId } = await getWorkspace();
+  const { supabase, organizationId, role } = await getWorkspace();
+  if (role !== "owner" && role !== "admin") redirect("/crm?error=payment_permission");
   const { error } = await supabase.from("payments").update({
     status,
     paid_at: status === "confirmed" ? new Date().toISOString() : null,
