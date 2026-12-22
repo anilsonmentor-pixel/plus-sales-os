@@ -34,7 +34,7 @@ export default async function FinancePage({searchParams}:{searchParams:Promise<{
    {params.error&&<p className="crm-alert error">Não foi possível concluir a operação. Confirma os dados, o saldo da proposta e as permissões da tua conta.</p>}
    <div className="finance-metrics">{Array.from(totals.entries()).map(([currency,v])=><article key={currency}><small>Contratado · {currency}</small><strong>{money(v.contracted,currency)}</strong><div><span>Recebido</span><b>{money(v.received,currency)}</b></div><div><span>Saldo por receber</span><b>{money(v.balance,currency)}</b></div><div><span>Em validação</span><b>{money(v.pending,currency)}</b></div></article>)}</div>
    <section className="crm-panel crm-list-panel"><div className="crm-panel-head"><div><h2>Registar recebimento</h2><p>Os pagamentos ficam pendentes. Só passam a receita recebida depois da confirmação administrativa.</p></div></div>
-    {canManage&&contracts.length?<form action={createPayment} className="crm-form finance-form">
+    {canManage&&contracts.length?<form action={createPayment} className="crm-form finance-form"><input type="hidden" name="return_to" value="/finance"/>
       <label>Valor *<input name="amount" type="number" min="0.01" step="0.01" required placeholder="0"/></label>
       <label>Moeda<select name="currency" defaultValue="AOA"><option value="AOA">Kz (AOA)</option><option value="USD">USD</option><option value="EUR">EUR</option></select></label>
       <label>Método<select name="method" defaultValue="bank_transfer"><option value="bank_transfer">Transferência bancária</option><option value="multicaixa_express">Multicaixa Express</option><option value="visa">Visa</option><option value="mastercard">Mastercard</option><option value="other">Outro</option></select></label>
