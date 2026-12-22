@@ -89,7 +89,7 @@ export async function createProjectExpense(formData: FormData) {
   const category=String(formData.get("category")??"").trim();
   const description=String(formData.get("description")??"").trim();
   const spentOn=String(formData.get("spent_on")??"").trim();
-  if(!uuid(projectId)||!Number.isFinite(amount)||amount<=0||Math.round(amount*100)!==amount*100||!["AOA","USD","EUR"].includes(currency)||category.length<2||category.length>60||description.length>1000||!validDate(spentOn)) redirect("/projects?error=expense_validation");
+  if(!uuid(projectId)||!/^\\d{1,12}(?:\\.\\d{1,2})?$/.test(rawAmount)||!Number.isFinite(amount)||amount<=0||!Number.isSafeInteger(Math.round(amount*100))||!["AOA","USD","EUR"].includes(currency)||category.length<2||category.length>60||description.length>1000||!validDate(spentOn)) redirect("/projects?error=expense_validation");
   const {supabase,user,organizationId}=await getProjectWorkspace();
   const {data:project}=await supabase.from("projects").select("id").eq("id",projectId).eq("organization_id",organizationId).maybeSingle();
   if(!project) redirect("/projects?error=relation");
