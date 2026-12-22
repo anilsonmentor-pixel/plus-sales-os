@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import NavigationLoader from "./components/navigation-loader";
 import "./globals.css";
 import "./auth.css";
 import "./brand-refresh.css";
@@ -9,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="pt"><body>{children}</body></html>;
+  return <html lang="pt"><body><Suspense fallback={null}><NavigationLoader /></Suspense>{children}</body></html>;
 }
