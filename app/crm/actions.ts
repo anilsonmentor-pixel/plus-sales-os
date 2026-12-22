@@ -164,7 +164,7 @@ export async function createPayment(formData: FormData) {
   const proposalId = String(formData.get("proposal_id") ?? "");
   const returnTo = String(formData.get("return_to") ?? "/crm");
   const returnPath = returnTo === "/finance" ? "/finance" : "/crm";
-  if (!/^\\d{1,12}(?:\\.\\d{1,2})?$/.test(rawAmount) || !Number.isFinite(amount) || amount <= 0 ||
+  if (!/^\d{1,12}(?:\.\d{1,2})?$/.test(rawAmount) || !Number.isFinite(amount) || amount <= 0 ||
       !["AOA", "USD", "EUR"].includes(currency) ||
       !["multicaixa_express", "bank_transfer", "visa", "mastercard", "other"].includes(method) ||
       reference.length > 120 || !/^[0-9a-f-]{36}$/i.test(proposalId)) {
