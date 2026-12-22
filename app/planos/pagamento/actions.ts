@@ -60,14 +60,12 @@ export async function reviewManualPayment(formData: FormData) {
   const supabase=await createClient();
   const {data:{user}}=await supabase.auth.getUser();
   if(!user) redirect("/login");
-  const {data:membership}=await supabase.from("organization_members")
-    .select("organization_id,role").eq("user_id",user.id).limit(1).maybeSingle();
-  if(!membership||!["owner","admin"].includes(membership.role))
+  if(user.app_metadata?.platform_role!=="admin")
     redirect("/planos/validacao?error=permission");
 
   const {data:request,error:readError}=await supabase.from("subscription_payment_requests")
     .select("id,organization_id,plan_key,status").eq("id",id)
-    .eq("organization_id",membership.organization_id).maybeSingle();
+    .maybeSingle();
   if(readError||!request||request.status!=="pending")
     redirect("/planos/validacao?error=state");
 
