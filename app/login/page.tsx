@@ -10,12 +10,12 @@ export default function LoginPage() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
 
-  async function oauth(provider: "google" | "facebook") {
+  async function oauth() {
     setBusy(true); setMessage("");
     try {
       const supabase = createClient();
       const { error } = await supabase.auth.signInWithOAuth({
-        provider,
+        provider: "google",
         options: { redirectTo: location.origin + "/auth/callback" },
       });
       if (error) throw error;
@@ -54,8 +54,7 @@ export default function LoginPage() {
     <a className="brand auth-brand" href="/"><span>+</span>SALES<small>MARKETING & CRESCIMENTO EMPRESARIAL</small></a>
     <h1>{mode === "login" ? "Bem-vindo de volta." : "Cria a tua conta."}</h1>
     <p className="auth-sub">{mode === "login" ? "Entra no teu espaço de trabalho." : "Começa a configurar o teu espaço +SALES."}</p>
-    <button className="oauth" disabled={busy} onClick={() => oauth("google")}>Continuar com Google</button>
-    <button className="oauth" disabled={busy} onClick={() => oauth("facebook")}>Continuar com Facebook</button>
+    <button className="oauth" disabled={busy} onClick={() => oauth()}>Continuar com Google</button>
     <div className="separator"><span>ou {mode === "login" ? "entra" : "regista-te"} com email</span></div>
     <form onSubmit={submitEmail}>
       {mode === "signup" && <label>Nome<input type="text" autoComplete="name" required value={name} onChange={e => setName(e.target.value)} /></label>}
@@ -69,7 +68,7 @@ export default function LoginPage() {
       <button type="button" className="text-link" onClick={() => { setMode(mode === "login" ? "signup" : "login"); setMessage(""); }}>
         {mode === "login" ? "Criar conta" : "Entrar"}
       </button>
-      <br />O acesso Google/Facebook depende da ativação dos fornecedores OAuth e das credenciais no painel Supabase.
+      <br />O acesso Google depende da ativação do fornecedor OAuth e das credenciais no painel Supabase.
     </p>
   </section></main>;
 }
