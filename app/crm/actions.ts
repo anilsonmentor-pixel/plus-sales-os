@@ -267,8 +267,7 @@ export async function updatePaymentStatus(formData: FormData) {
   revalidatePath("/crm");
   revalidatePath("/dashboard");
   revalidatePath("/");
-  const returnTo = String(formData.get("return_to") ?? "");
-  redirect(returnTo === "/crm" ? "/crm?success=payment" : "/finance?success=payment");
+  redirect(returnPath+"?success=payment");
 }
 
 export async function convertInquiry(formData: FormData) {
