@@ -6,7 +6,7 @@ import "./projects.css";
 
 const projectStatus:Record<string,string>={planning:"Planeamento",active:"Em execução",on_hold:"Em pausa",completed:"Concluído",cancelled:"Cancelado"};
 const deliverableStatus:Record<string,string>={pending:"Por iniciar",in_progress:"Em execução",review:"Em revisão",delivered:"Entregue"};
-const dateLabel=(date:string|null)=>date?new Date(date+"T12:00:00").toLocaleDateString("pt-PT"):"Sem prazo";
+const dateLabel=(date:string|null)=>date?new Date(date+"T12:00:00").toLocaleDateString("pt-PT"):"Sem prazo";\nconst money=(amount:number,currency:string)=>new Intl.NumberFormat("pt-PT",{style:"currency",currency,maximumFractionDigits:2}).format(amount);
 
 export default async function ProjectsPage({searchParams}:{searchParams:Promise<{success?:string;error?:string}>}){
  const params=await searchParams;
@@ -17,7 +17,7 @@ export default async function ProjectsPage({searchParams}:{searchParams:Promise<
  if(!membership) redirect("/onboarding");
  const orgId=membership.organization_id;
  const canManage=["owner","admin","manager"].includes(membership.role);
- const [{data:projects},{data:contacts},{data:deals}]=await Promise.all([
+ const [{data:projects},{data:contacts},{data:deals},{data:contracts}]=await Promise.all([
   supabase.from("projects").select("id,title,service,status,start_date,due_date,notes,created_at,contacts(first_name,last_name),deals(title),project_deliverables(id,title,description,status,due_date)").eq("organization_id",orgId).order("updated_at",{ascending:false}).limit(100),
   supabase.from("contacts").select("id,first_name,last_name,company").eq("organization_id",orgId).order("created_at",{ascending:false}).limit(100),
   supabase.from("deals").select("id,title,amount,currency").eq("organization_id",orgId).order("created_at",{ascending:false}).limit(100)
@@ -46,11 +46,11 @@ export default async function ProjectsPage({searchParams}:{searchParams:Promise<
     </form>
    </section>}
    <div className="projects-list-head"><div><h2>Carteira de projectos</h2><p>{rows.length} registos · dados da organização</p></div></div>
-   {rows.length? <div className="projects-list">{rows.map(p=>{const ds=p.project_deliverables??[];const done=ds.filter(d=>d.status==="delivered").length;const contact=Array.isArray(p.contacts)?p.contacts[0]:p.contacts;const deal=Array.isArray(p.deals)?p.deals[0]:p.deals;return <article className="project-card" key={p.id}>
+   {rows.length? <div className="projects-list">{rows.map(p=>{const ds=p.project_deliverables??[];const done=ds.filter(d=>d.status==="delivered").length;const contact=Array.isArray(p.contacts)?p.contacts[0]:p.contacts;const deal=Array.isArray(p.deals)?p.deals[0]:p.deals;const contract=contractByProject.get(p.id);return <article className="project-card" key={p.id}>
     <div className="project-card-top"><div><span className={"project-status status-"+p.status}>{projectStatus[p.status]??p.status}</span><h3>{p.title}</h3><p>{p.service}{contact?" · "+contact.first_name+" "+(contact.last_name??""):""}{deal?" · "+deal.title:""}</p></div>
     {canManage&&<form action={updateProjectStatus} className="project-status-form"><input type="hidden" name="id" value={p.id}/><select name="status" defaultValue={p.status}>{Object.entries(projectStatus).map(([v,l])=><option key={v} value={v}>{l}</option>)}</select><button type="submit">Actualizar</button></form>}
     </div>
-    <div className="project-meta"><span>Início: {dateLabel(p.start_date)}</span><span>Prazo: {dateLabel(p.due_date)}</span><span>{done}/{ds.length} entregáveis concluídos</span></div>
+    <div className="project-meta"><span>Início: {dateLabel(p.start_date)}</span><span>Prazo: {dateLabel(p.due_date)}</span><span>{done}/{ds.length} entregáveis concluídos</span></div>\n    {contract&&<section className="project-contract"><div><small>CONTRATO ASSOCIADO</small><b>{money(Number(contract.amount),contract.currency)}</b><span>{contract.title} · Prazo acordado: {contract.delivery_deadline}</span></div><details><summary>Ver escopo contratado</summary><p>{contract.scope}</p></details></section>}
     {ds.length>0&&<div className="project-progress"><span style={{width:(Math.round(done/ds.length*100))+"%"}}/></div>}
     {p.notes&&<p className="project-notes">{p.notes}</p>}
     <div className="deliverables-head"><b>Entregáveis</b><small>{ds.length} itens</small></div>
