@@ -17,7 +17,7 @@ export async function GET(request: Request) {
     const supabase = createServerClient(url, key, {
       cookies: {
         getAll: () => cookieStore.getAll(),
-        setAll: (items) => items.forEach(({ name, value, options }) => cookieStore.set(name, value, options)),
+        setAll: (items: Array<{ name: string; value: string; options?: Parameters<typeof cookieStore.set>[2] }>) => items.forEach(({ name, value, options }) => cookieStore.set(name, value, options)),
       },
     });
     const { error } = await supabase.auth.exchangeCodeForSession(code);
