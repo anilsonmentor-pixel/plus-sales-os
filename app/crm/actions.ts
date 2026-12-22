@@ -237,7 +237,7 @@ export async function convertInquiry(formData: FormData) {
       last_name: lastName || null,
       email: inquiry.email,
       phone: inquiry.phone,
-      source: "Formulário do site +SALES",
+      source: "Formulário do site +VENDAS",
       status: "lead",
       created_by: user.id,
     });
