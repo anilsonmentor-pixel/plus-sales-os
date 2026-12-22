@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
-import { createContact, createDeal, deleteContact, updateDealStage, createTask, updateTaskStatus, createPayment, updatePaymentStatus } from "./actions";
+import { createContact, createDeal, deleteContact, updateDealStage, createTask, updateTaskStatus, createPayment, updatePaymentStatus, convertInquiry } from "./actions";
 
 const stages = [
   { value: "new", label: "Novo" },
@@ -30,19 +30,38 @@ export default async function CRMPage({ searchParams }: { searchParams: Promise<
   if (!membership) redirect("/onboarding");
 
   const orgId = membership.organization_id;
-  const [{ data: contacts }, { data: deals }, { data: tasks }, { data: payments }] = await Promise.all([
+  const [{ data: contacts }, { data: deals }, { data: tasks }, { data: payments }, { data: inquiries }, { data: acceptedProposals }] = await Promise.all([
     supabase.from("contacts").select("id, first_name, last_name, email, phone, company, source, status, created_at").eq("organization_id", orgId).order("created_at", { ascending: false }).limit(100),
     supabase.from("deals").select("id, title, amount, currency, stage, created_at, contacts(first_name,last_name)").eq("organization_id", orgId).order("created_at", { ascending: false }).limit(100),
     supabase.from("tasks").select("id,title,description,due_at,status").eq("organization_id", orgId).order("due_at", { ascending: true }).limit(100),
-    supabase.from("payments").select("id,amount,currency,method,status,reference,created_at,contacts(first_name,last_name)").eq("organization_id", orgId).order("created_at", { ascending: false }).limit(100),
+    supabase.from("payments").select("id,amount,currency,method,status,reference,proposal_id,created_at,contacts(first_name,last_name),proposals(title,client_name)").eq("organization_id", orgId).order("created_at", { ascending: false }),
+    supabase.from("public_inquiries").select("id,full_name,email,phone,service,message,status,created_at").eq("organization_id", orgId).order("created_at", { ascending: false }).limit(100),
+    supabase.from("proposals").select("id,title,client_name,contact_id,amount,currency").eq("organization_id", orgId).eq("status","accepted").order("created_at",{ascending:false}).limit(200),
   ]);
-
+  const acceptedRows = acceptedProposals ?? [];
+  const paymentRows = payments ?? [];
+  const financeMap = new Map<string,{name:string;currency:string;contracted:number;received:number}>();
+  for (const proposal of acceptedRows) {
+    const key = (proposal.contact_id ?? proposal.client_name.toLowerCase()) + "|" + proposal.currency;
+    const row = financeMap.get(key) ?? {name:proposal.client_name,currency:proposal.currency,contracted:0,received:0};
+    row.contracted += Number(proposal.amount);
+    financeMap.set(key,row);
+  }
+  for (const payment of paymentRows) {
+    if (payment.status !== "confirmed" || !payment.proposal_id) continue;
+    const proposal = acceptedRows.find(p=>p.id===payment.proposal_id);
+    if (!proposal) continue;
+    const key = (proposal.contact_id ?? proposal.client_name.toLowerCase()) + "|" + proposal.currency;
+    const row = financeMap.get(key);
+    if (row) row.received += Number(payment.amount);
+  }
+  const financeRows = Array.from(financeMap.values());
   return <main className="crm-shell">
-    <header className="crm-top"><Link href="/" className="crm-brand"><span>+</span>SALES <small>OS</small></Link><nav><Link href="/dashboard">Visão geral</Link><Link className="selected" href="/crm">CRM</Link><form action="/auth/signout" method="post"><button type="submit">Sair</button></form></nav></header>
+    <header className="crm-top"><Link href="/" className="crm-brand"><span className="brand-symbol" aria-hidden="true"><i/><b/><em/></span>+VENDAS <small>OS</small></Link><nav><Link href="/dashboard">Visão geral</Link><Link className="selected" href="/crm">CRM</Link><form action="/auth/signout" method="post"><button type="submit">Sair</button></form></nav></header>
     <section className="crm-content">
       <div className="crm-heading"><div><p className="eyebrow">GESTÃO COMERCIAL</p><h1>CRM<span>.</span></h1><p className="sub">Contactos, oportunidades e evolução das vendas num só lugar.</p></div><Link className="crm-back" href="/dashboard">← Painel</Link></div>
-      {params.success && <p className="crm-alert success">{params.success === "contact" ? "Contacto criado." : params.success === "task" ? "Tarefa criada." : params.success === "payment" ? "Pagamento registado para validação." : "Oportunidade criada."}</p>}
-      {params.error && <p className="crm-alert error">{params.error === "save" ? "Não foi possível guardar. Verifica os dados e tenta novamente." : params.error === "delete" ? "Não foi possível eliminar este contacto." : params.error?.startsWith("payment") ? "Não foi possível registar/actualizar o pagamento. Confirma se tens permissões de administrador." : "Os dados introduzidos não são válidos."}</p>}
+      {params.success && <p className="crm-alert success">{params.success === "contact" ? "Contacto criado." : params.success === "task" ? "Tarefa criada." : params.success === "payment" ? "Pagamento registado para validação." : params.success === "inquiry" ? "Pedido convertido em lead no CRM (ou contacto já existente associado)." : "Oportunidade criada."}</p>}
+      {params.error && <p className="crm-alert error">{params.error === "save" ? "Não foi possível guardar. Verifica os dados e tenta novamente." : params.error === "delete" ? "Não foi possível eliminar este contacto." : params.error?.startsWith("payment") ? "Não foi possível registar/actualizar o pagamento. Confirma se tens permissões de administrador." : params.error?.startsWith("inquiry") ? "Não foi possível converter o pedido. Confirma as permissões e tenta novamente." : "Os dados introduzidos não são válidos."}</p>}
       <div className="crm-stats"><article><small>Contactos</small><strong>{contacts?.length ?? 0}</strong></article><article><small>Oportunidades</small><strong>{deals?.length ?? 0}</strong></article><article><small>Em aberto</small><strong>{deals?.filter(d => !["won","lost"].includes(d.stage)).length ?? 0}</strong></article><article><small>Negócios ganhos</small><strong>{deals?.filter(d => d.stage === "won").length ?? 0}</strong></article></div>
       <div className="crm-grid">
         <section className="crm-panel"><div className="crm-panel-head"><div><h2>Novo contacto</h2><p>Regista um lead ou cliente.</p></div></div>
@@ -81,16 +100,22 @@ export default async function CRMPage({ searchParams }: { searchParams: Promise<
         </section>
       </div>
 
-      <section className="crm-panel crm-list-panel"><div className="crm-panel-head"><div><h2>Registo de pagamentos</h2><p>Controlo manual de pagamentos e validação administrativa. Não processa cobranças.</p></div></div>
-        {(membership.role === "owner" || membership.role === "admin") ? <form action={createPayment} className="crm-form crm-payment-form">
+      <section className="crm-panel crm-list-panel"><div className="crm-panel-head"><div><h2>Posição financeira por cliente</h2><p>Valores contratados em propostas aceites, pagamentos confirmados e saldo em aberto.</p></div></div>
+        {financeRows.length ? <div className="crm-table-wrap"><table className="crm-table"><thead><tr><th>Cliente</th><th>Moeda</th><th>Contratado</th><th>Recebido</th><th>Saldo</th></tr></thead><tbody>{financeRows.map((r,i)=><tr key={i}><td><b>{r.name}</b></td><td>{r.currency}</td><td>{money(r.contracted,r.currency)}</td><td>{money(r.received,r.currency)}</td><td><b>{money(Math.max(0,r.contracted-r.received),r.currency)}</b></td></tr>)}</tbody></table></div> : <div className="crm-empty"><b>Sem contratos aceites.</b><p>Quando uma proposta for aceite, o valor contratado aparecerá aqui.</p><Link href="/servicos/proposta">Abrir propostas ↗</Link></div>}
+      </section>
+      <section id="payments" className="crm-panel crm-list-panel"><div className="crm-panel-head"><div><h2>Registo de pagamentos</h2><p>Regista pagamentos ligados a propostas aceites. O saldo considera apenas pagamentos confirmados; pendentes não contam como receita recebida.</p></div></div>
+        {(membership.role === "owner" || membership.role === "admin") && acceptedRows.length ? <form action={createPayment} className="crm-form crm-payment-form">
           <label>Valor *<input name="amount" type="number" min="0.01" step="0.01" required placeholder="0" /></label>
           <label>Moeda<select name="currency" defaultValue="AOA"><option value="AOA">Kz (AOA)</option><option value="USD">USD</option><option value="EUR">EUR</option></select></label>
           <label>Método<select name="method" defaultValue="bank_transfer"><option value="bank_transfer">Transferência bancária</option><option value="multicaixa_express">Multicaixa Express</option><option value="visa">Visa</option><option value="mastercard">Mastercard</option><option value="other">Outro</option></select></label>
-          <label>Contacto<select name="contact_id" defaultValue=""><option value="">Sem contacto associado</option>{(contacts ?? []).map(c=><option key={c.id} value={c.id}>{c.first_name} {c.last_name ?? ""}</option>)}</select></label>
+          <label>Proposta aceite *<select name="proposal_id" required defaultValue=""><option value="">Selecciona a proposta</option>{acceptedRows.map(p=><option key={p.id} value={p.id}>{p.client_name} — {p.title} · {money(Number(p.amount),p.currency)}</option>)}</select></label>
           <label className="crm-wide">Referência / observação<input name="reference" maxLength={120} placeholder="Referência da transferência ou nota interna" /></label>
           <button className="primary" type="submit">＋ Registar pagamento pendente</button>
-        </form> : <p className="payment-readonly">Apenas o proprietário ou um administrador pode registar ou validar pagamentos.</p>}
-        {payments?.length ? <div className="crm-table-wrap"><table className="crm-table"><thead><tr><th>Data</th><th>Contacto</th><th>Valor</th><th>Método</th><th>Referência</th><th>Estado</th></tr></thead><tbody>{payments.map(p=>{const contact=Array.isArray(p.contacts)?p.contacts[0]:p.contacts;return <tr key={p.id}><td>{new Date(p.created_at).toLocaleDateString("pt-PT")}</td><td>{contact ? `${contact.first_name} ${contact.last_name ?? ""}` : "—"}</td><td>{money(Number(p.amount),p.currency)}</td><td>{({bank_transfer:"Transferência",multicaixa_express:"Multicaixa",visa:"Visa",mastercard:"Mastercard",other:"Outro"} as Record<string,string>)[p.method] ?? p.method}</td><td>{p.reference ?? "—"}</td><td>{(membership.role === "owner" || membership.role === "admin") ? <form action={updatePaymentStatus} className="payment-status"><input type="hidden" name="id" value={p.id}/><select name="status" defaultValue={p.status}><option value="pending">Pendente</option><option value="under_review">Em análise</option><option value="confirmed">Confirmado</option><option value="rejected">Rejeitado</option><option value="refunded">Reembolsado</option></select><button className="stage-save" type="submit">Guardar</button></form> : <span>{p.status}</span>}</td></tr>})}</tbody></table></div> : <div className="crm-empty"><span>Kz</span><b>Sem pagamentos registados.</b><p>Os registos adicionados aparecerão aqui.</p></div>}
+        </form> : <p className="payment-readonly">{membership.role !== "owner" && membership.role !== "admin" ? "Apenas o proprietário ou um administrador pode registar ou validar pagamentos." : "Ainda não existem propostas aceites. Aceita uma proposta para poderes registar pagamentos associados."}</p>}
+        {payments?.length ? <div className="crm-table-wrap"><table className="crm-table"><thead><tr><th>Data</th><th>Cliente / Proposta</th><th>Valor</th><th>Método</th><th>Referência</th><th>Estado</th></tr></thead><tbody>{payments.map(p=>{const contact=Array.isArray(p.contacts)?p.contacts[0]:p.contacts;return <tr key={p.id}><td>{new Date(p.created_at).toLocaleDateString("pt-PT")}</td><td>{(()=>{const proposal=Array.isArray(p.proposals)?p.proposals[0]:p.proposals;return proposal ? proposal.client_name+" — "+proposal.title : contact ? contact.first_name+" "+(contact.last_name??"") : "—";})()}</td><td>{money(Number(p.amount),p.currency)}</td><td>{({bank_transfer:"Transferência",multicaixa_express:"Multicaixa",visa:"Visa",mastercard:"Mastercard",other:"Outro"} as Record<string,string>)[p.method] ?? p.method}</td><td>{p.reference ?? "—"}</td><td>{(membership.role === "owner" || membership.role === "admin") ? <form action={updatePaymentStatus} className="payment-status"><input type="hidden" name="id" value={p.id}/><select name="status" defaultValue={p.status}><option value="pending">Pendente</option><option value="under_review">Em análise</option><option value="confirmed">Confirmado</option><option value="rejected">Rejeitado</option><option value="refunded">Reembolsado</option></select><button className="stage-save" type="submit">Guardar</button></form> : <span>{p.status}</span>}</td></tr>})}</tbody></table></div> : <div className="crm-empty"><span>Kz</span><b>Sem pagamentos registados.</b><p>Os registos adicionados aparecerão aqui.</p></div>}
+      </section>
+      <section id="inquiries" className="crm-panel crm-list-panel"><div className="crm-panel-head"><div><h2>Pedidos de orçamento</h2><p>{inquiries?.length ?? 0} pedidos recebidos pelo formulário público.</p></div><Link href="/solicitar-orcamento" target="_blank">Abrir formulário ↗</Link></div>
+        {inquiries?.length ? <div className="crm-table-wrap"><table className="crm-table"><thead><tr><th>Data</th><th>Nome / Email</th><th>Telefone</th><th>Serviço</th><th>Mensagem</th><th>Estado</th><th>Acção</th></tr></thead><tbody>{inquiries.map(i=><tr key={i.id}><td>{new Date(i.created_at).toLocaleDateString("pt-PT")}</td><td><b>{i.full_name}</b><small>{i.email}</small></td><td>{i.phone ?? "—"}</td><td>{i.service}</td><td className="inquiry-message">{i.message}</td><td><span className="inquiry-status">{({new:"Novo",reviewing:"Em análise",converted:"Convertido",closed:"Fechado"} as Record<string,string>)[i.status] ?? i.status}</span></td><td>{i.status !== "converted" && i.status !== "closed" ? <form action={convertInquiry}><input type="hidden" name="id" value={i.id}/><button className="stage-save" type="submit">Converter em lead</button></form> : "—"}</td></tr>)}</tbody></table></div> : <div className="crm-empty"><span>✉</span><b>Ainda não recebeste pedidos.</b><p>Partilha o formulário público para começares a captar pedidos de orçamento.</p><Link href="/solicitar-orcamento" target="_blank">Abrir formulário ↗</Link></div>}
       </section>
       <section className="crm-panel crm-list-panel"><div className="crm-panel-head"><div><h2>Contactos</h2><p>{contacts?.length ?? 0} registos recentes</p></div></div>
         {contacts?.length ? <div className="crm-table-wrap"><table className="crm-table"><thead><tr><th>Contacto</th><th>Empresa</th><th>Email / Telefone</th><th>Origem</th><th></th></tr></thead><tbody>{contacts.map(c=><tr key={c.id}><td><b>{c.first_name} {c.last_name ?? ""}</b><small>{c.status === "lead" ? "Lead" : c.status}</small></td><td>{c.company ?? "—"}</td><td>{c.email ?? "—"}<small>{c.phone ?? ""}</small></td><td>{c.source ?? "—"}</td><td><form action={deleteContact}><input type="hidden" name="id" value={c.id}/><button className="danger-link" type="submit">Eliminar</button></form></td></tr>)}</tbody></table></div> : <div className="crm-empty"><span>♙</span><b>Ainda não existem contactos.</b><p>Cria o primeiro contacto no formulário acima.</p></div>}

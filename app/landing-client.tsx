@@ -1,36 +1,73 @@
 "use client";
-import Link from "next/link";
-import { useState } from "react";
 
-const panels = [
- {id:"overview",name:"Visão geral",title:"O negócio, sem pontos cegos.",desc:"Uma leitura rápida do que está a acontecer na tua operação.",stats:[["Contactos","128"],["Oportunidades","24"],["Tarefas abertas","08"],["Registos","16"]],rows:[["Clínica Horizonte","Proposta enviada","12 500 Kz","Em curso"],["Studio Nómada","Novo contacto","—","Novo"],["Grupo Atlântico","Em negociação","45 000 Kz","Prioridade"]]},
- {id:"crm",name:"Contactos",title:"Relações organizadas. Seguimento consistente.",desc:"Consulta contactos e mantém o contexto comercial acessível.",stats:[["Total contactos","128"],["Novos","12"],["A acompanhar","34"],["Sem seguimento","09"]],rows:[["Clínica Horizonte","Empresa","972 000 000","Activo"],["Studio Nómada","Empresa","923 000 000","Novo"],["Grupo Atlântico","Empresa","934 000 000","Activo"]]},
- {id:"pipeline",name:"Oportunidades",title:"Cada oportunidade tem uma próxima etapa.",desc:"Acompanha o progresso comercial e identifica o que precisa de atenção.",stats:[["Novas","08"],["Em contacto","07"],["Propostas","05"],["Em negociação","04"]],rows:[["Clínica Horizonte","Proposta enviada","12 500 Kz","A aguardar"],["Grupo Atlântico","Negociação","45 000 Kz","Prioridade"],["Studio Nómada","Qualificação","—","Novo"]]},
- {id:"marketing",name:"Marketing",title:"Planeamento visível. Execução organizada.",desc:"Mantém campanhas e conteúdos alinhados no calendário de marketing.",stats:[["Planeados","06"],["Em preparação","03"],["Agendados","02"],["Concluídos","11"]],rows:[["Campanha de marca","Instagram","23 Dez","Planeado"],["Dica da semana","Facebook","26 Dez","Preparação"],["Caso de cliente","LinkedIn","29 Dez","Rascunho"]]},
- {id:"tasks",name:"Tarefas",title:"O próximo passo deixa de ficar esquecido.",desc:"Centraliza responsabilidades e acompanha o trabalho pendente.",stats:[["Por iniciar","03"],["Em curso","02"],["Concluídas","14"],["Atrasadas","01"]],rows:[["Contactar novo lead","Comercial","Hoje","Alta"],["Preparar proposta","Vendas","Amanhã","Média"],["Rever campanha","Marketing","26 Dez","Normal"]]}
+import Link from "next/link";
+
+const services = [
+  { number: "01", title: "Web Studio", tag: "PRESENÇA DIGITAL", description: "Websites empresariais, landing pages e páginas comerciais responsivas.", deliverable: "Uma presença digital que trabalha pela tua marca." },
+  { number: "02", title: "Branding", tag: "IDENTIDADE VISUAL", description: "Logótipos, sistemas visuais, apresentações e materiais institucionais.", deliverable: "Uma identidade reconhecível e consistente." },
+  { number: "03", title: "Marketing", tag: "ATENÇÃO E AQUISIÇÃO", description: "Estratégia, planeamento editorial, criativos e apoio à gestão de campanhas.", deliverable: "Um plano de comunicação com intenção." },
+  { number: "04", title: "CRM Solutions", tag: "INTELIGÊNCIA COMERCIAL", description: "Contactos, oportunidades, tarefas e processos de seguimento organizados.", deliverable: "Uma operação comercial com contexto." },
+  { number: "05", title: "Business Intelligence", tag: "DADOS E DECISÃO", description: "Dashboards e relatórios para acompanhar vendas, operações e marketing.", deliverable: "Indicadores para decidir com clareza." },
 ];
-const goals=[
- {title:"Quero conquistar clientes",body:"Regista potenciais clientes no CRM e acompanha cada contacto com um próximo passo definido.",tab:"crm"},
- {title:"Quero organizar as vendas",body:"Acompanha cada negociação por etapa e identifica as oportunidades que precisam de seguimento.",tab:"pipeline"},
- {title:"Quero planear o marketing",body:"Organiza campanhas e conteúdos no calendário para saberes o que está planeado.",tab:"marketing"}
+
+const packages = [
+  { name: "+VENDAS Start", price: "35.000 Kz", summary: "Para começar com uma presença profissional.", items: ["Identidade visual básica", "Página comercial", "Configuração de contactos"] },
+  { name: "+VENDAS Business", price: "75.000 Kz", summary: "Para apresentar melhor a empresa e organizar oportunidades.", items: ["Website empresarial", "Identidade visual", "Formulário comercial", "Configuração inicial de CRM"], featured: true },
+  { name: "+VENDAS Growth", price: "150.000 Kz", summary: "Para estruturar presença, vendas e acompanhamento.", items: ["Website empresarial", "CRM personalizado", "Estratégia de marketing", "Materiais comerciais", "Relatório inicial"] },
 ];
-export default function LandingClient(){
- const [tab,setTab]=useState("overview"),[goal,setGoal]=useState<number|null>(null);
- const panel=panels.find(p=>p.id===tab)??panels[0],selected=goal===null?null:goals[goal];
- const glyph:Record<string,string>={overview:"▦",crm:"◉",pipeline:"⇢",marketing:"✳",tasks:"✓"};
- return <main className="site-home">
-  <header className="home-nav"><Link href="/" className="home-brand"><span>+</span>SALES<small>OPERATING SYSTEM</small></Link><nav><a href="#produto">Produto</a><a href="#guia">Como funciona</a><a href="#comecar">Começar</a></nav><div className="home-nav-right"><Link href="/login" className="home-signin">Iniciar sessão</Link><Link href="/login" className="home-nav-cta">Abrir plataforma <span>↗</span></Link></div></header>
-  <section className="home-hero"><div className="home-copy"><div className="home-kicker"><i/> O CENTRO DE OPERAÇÕES DO TEU NEGÓCIO</div><h1>Vende com método.<br/><em>Gere com clareza.</em></h1><p className="home-lead">CRM, oportunidades, tarefas e planeamento de marketing num único espaço de trabalho. Menos dispersão. Mais controlo sobre o que faz o negócio avançar.</p><div className="home-actions"><Link href="/login" className="home-primary">Entrar na plataforma <span>↗</span></Link><a href="#produto" className="home-secondary">Explorar o produto ↓</a></div><div className="home-proof"><b>01</b><span>UM SISTEMA DE TRABALHO PARA<br/><strong>MARKETING E VENDAS</strong></span><i/></div></div>
-   <div className="home-preview"><div className="home-preview-label"><i/> PRÉ-VISUALIZAÇÃO DO PRODUTO <b>DEMONSTRAÇÃO</b></div><div className="demo-window"><aside className="demo-side"><div className="demo-logo"><b>+</b>SALES</div><div className="demo-workspace"><span>AS</span><div><b>Meu negócio</b><small>Área de trabalho</small></div></div><small className="demo-label">ESPAÇO DE TRABALHO</small>{panels.map(p=><button key={p.id} onClick={()=>setTab(p.id)} className={tab===p.id?"chosen":""}><span>{glyph[p.id]}</span>{p.name}</button>)}<div className="demo-bottom">● Dados ilustrativos</div></aside><div className="demo-main"><div className="demo-top"><span>Workspace <b>/ {panel.name}</b></span><span>⌕　◷　<b className="demo-avatar">AS</b></span></div><div className="demo-body"><small className="demo-eyebrow">ESPAÇO DE TRABALHO</small><div className="demo-heading"><div><h2>{panel.title}</h2><p>{panel.desc}</p></div><button onClick={()=>setTab("overview")}>Visão geral ↗</button></div><div className="demo-stats">{panel.stats.map(s=><div key={s[0]}><small>{s[0]}</small><b>{s[1]}</b><i>Dados de exemplo</i></div>)}</div><div className="demo-table"><div className="demo-table-title"><b>{tab==="marketing"?"Calendário de conteúdos":tab==="tasks"?"Tarefas recentes":tab==="pipeline"?"Oportunidades recentes":tab==="crm"?"Contactos recentes":"Actividade recente"}</b><span>EXEMPLO DE REGISTOS</span></div><div className="demo-table-head"><span>NOME</span><span>DETALHE</span><span>VALOR / DATA</span><span>ESTADO</span></div>{panel.rows.map(r=><div className="demo-row" key={r[0]}><b>{r[0]}</b><span>{r[1]}</span><span>{r[2]}</span><i>{r[3]}</i></div>)}</div><div className="demo-disclaimer">Números e registos fictícios, apenas para demonstração.</div></div></div></div><div className="home-preview-caption"><span>01 / 05</span><b>SELECCIONA UMA ÁREA NO MENU PARA EXPLORAR</b><span>↗</span></div></div>
-  </section>
-  <div className="home-strip"><b>UM SÓ ESPAÇO</b><i/> CRM <i/> VENDAS <i/> MARKETING <i/> TAREFAS <i/> REGISTOS DE PAGAMENTO</div>
-  <section className="home-product" id="produto"><div className="home-section-head"><div><div className="home-kicker"><i/> O ESSENCIAL, LIGADO</div><h2>O trabalho não está em falta.<br/><em>Está disperso.</em></h2></div><p>O +SALES OS reúne as ferramentas centrais da operação para acompanhares contactos, oportunidades e tarefas com mais contexto.</p></div><div className="home-cards">
-   <article className="home-card dark"><small>01 / RELACIONAMENTO</small><div className="art-contacts">{[["JM","Joana Martins","Potencial cliente"],["AC","André Costa","Cliente activo"],["ML","Marina Lopes","Novo contacto"]].map(x=><div key={x[0]}><b>{x[0]}</b><span><strong>{x[1]}</strong><small>{x[2]}</small></span><i>●</i></div>)}</div><h3>CRM que mantém<br/>o contexto.</h3><p>Organiza contactos, consulta informação e acompanha o relacionamento com cada potencial cliente.</p><button onClick={()=>setTab("crm")}>Explorar CRM ↗</button></article>
-   <article className="home-card"><small>02 / CONVERSÃO</small><div className="art-pipeline">{[["NOVO","08"],["CONTACTO","05"],["PROPOSTA","03"],["FECHO","02"]].map(x=><div key={x[0]}><span>{x[0]}</span><b>{x[1]}</b><i/></div>)}</div><h3>Oportunidades<br/>com direcção.</h3><p>Visualiza as etapas comerciais e percebe quais oportunidades precisam de seguimento.</p><button onClick={()=>setTab("pipeline")}>Explorar vendas ↗</button></article>
-   <article className="home-card"><small>03 / EXECUÇÃO</small><div className="art-calendar"><b>DEZEMBRO 2026</b><div>{Array.from({length:14},(_,i)=><span key={i} className={i===8?"marked":""}>{i+1}</span>)}</div></div><h3>Marketing com<br/>plano e ritmo.</h3><p>Planeia campanhas e conteúdos, organiza datas e acompanha o estado do trabalho.</p><button onClick={()=>setTab("marketing")}>Explorar marketing ↗</button></article>
-  </div></section>
-  <section className="home-guide" id="guia"><div><div className="home-kicker"><i/> COMEÇA PELO TEU DESAFIO</div><h2>O que precisas de resolver <em>agora?</em></h2><p>Escolhe um objectivo e recebe uma orientação inicial para começares dentro da plataforma.</p><div className="home-goals">{goals.map((g,i)=><button key={g.title} className={goal===i?"active":""} onClick={()=>setGoal(i)}><span>0{i+1}</span><b>{g.title}</b><i>↗</i></button>)}</div></div><div className="home-answer">{selected?<><small>ORIENTAÇÃO INICIAL</small><h3>{selected.title}</h3><p>{selected.body}</p><button onClick={()=>setTab(selected.tab)}>Ver esta área no produto ↗</button></>:<><small>GUIA DE INÍCIO</small><b className="answer-plus">+</b><h3>Vamos pôr ordem<br/>no próximo passo.</h3><p>Selecciona um desafio para receberes uma orientação inicial e veres a área correspondente do produto.</p></>}</div></section>
-  <section className="home-cta" id="comecar"><div><div className="home-kicker"><i/> PRONTO PARA COMEÇAR?</div><h2>Menos ferramentas soltas.<br/><em>Mais controlo do negócio.</em></h2><p>Entra no teu espaço de trabalho e organiza a próxima etapa.</p></div><Link href="/login">Aceder ao +SALES OS ↗</Link></section>
-  <footer className="home-footer"><Link href="/" className="home-brand"><span>+</span>SALES<small>OPERATING SYSTEM</small></Link><p>Marketing, vendas e operação num só espaço.</p><div><Link href="/login">Iniciar sessão</Link><a href="#produto">Produto</a><a href="#guia">Como funciona</a></div><small>© {new Date().getFullYear()} +SALES OS</small></footer>
- </main>
+
+export default function LandingClient() {
+  return <main className="agency-home">
+    <header className="agency-nav">
+      <Link href="/" className="agency-brand"><span className="brand-symbol" aria-hidden="true"><i/><b/><em/></span>+VENDAS<small>BUSINESS · CREATIVITY · TECHNOLOGY</small></Link>
+      <nav><a href="#servicos">O que fazemos</a><a href="#pacotes">Soluções</a><a href="#metodo">A experiência</a></nav>
+      <div className="agency-nav-actions"><Link href="/login" className="agency-login">Entrar <span>↗</span></Link><Link href="/solicitar-orcamento" className="agency-nav-cta">Começar uma conversa <span>↗</span></Link></div>
+    </header>
+
+    <section className="agency-hero">
+      <div className="agency-hero-copy">
+        <p className="agency-kicker"><i/> IDEIAS EM MOVIMENTO. NEGÓCIOS EM EVOLUÇÃO.</p>
+        <h1>O futuro do teu negócio começa <span>em movimento.</span></h1>
+        <p className="agency-lead">Transformamos desafios empresariais em experiências digitais, marcas memoráveis e operações comerciais mais inteligentes.</p>
+        <div className="agency-actions"><Link href="#descobrir" className="agency-primary">Descobrir o meu próximo passo <b>↗</b></Link><Link href="/servicos" className="agency-secondary">Explorar soluções <span>→</span></Link></div>
+        <div className="agency-proof"><span className="proof-orbit">✳</span><div><b>Estratégia + Criatividade + Tecnologia</b><small>Uma só direcção: fazer avançar.</small></div></div>
+      </div>
+      <div className="agency-universe" aria-label="Composição abstrata de luz e formas digitais">
+        <div className="universe-grid"/>
+        <div className="universe-orbit orbit-one"/><div className="universe-orbit orbit-two"/><div className="universe-orbit orbit-three"/>
+        <div className="universe-core"><span className="core-cross">+</span><strong>IDEIAS<br/><em>EM ÓRBITA</em></strong><small>THE NEXT IS NOW</small></div>
+        <span className="universe-chip chip-a">DESIGN <b>↗</b></span><span className="universe-chip chip-b">DATA <b>✳</b></span><span className="universe-chip chip-c">GROWTH <b>∞</b></span>
+        <div className="universe-caption"><span>01 — 05</span><span>UM ECOSSISTEMA DE POSSIBILIDADES</span></div>
+      </div>
+    </section>
+
+    <div className="agency-spectrum"><span>CLAREZA</span><i/><span>CRIATIVIDADE</span><i/><span>TECNOLOGIA</span><i/><span>CRESCIMENTO</span><i/><span>IMPACTO</span></div>
+
+    <section className="agency-discovery" id="descobrir">
+      <div className="discovery-heading"><p className="agency-kicker"><i/> PRIMEIRO, CONTA-NOS</p><h2>O que te trouxe<br/>até <em>aqui?</em></h2><p>Não precisas de ter tudo decidido. Escolhe o que melhor descreve o teu momento — vamos encontrar o caminho contigo.</p></div>
+      <div className="discovery-choices">
+        <Link href="/solicitar-orcamento?reason=launch" className="discovery-choice choice-coral"><span>01 / COMEÇAR</span><strong>Quero lançar uma ideia ou negócio.</strong><small>Dar forma a uma ideia e entrar no mercado. <b>↗</b></small></Link>
+        <Link href="/solicitar-orcamento?reason=grow" className="discovery-choice choice-violet"><span>02 / CRESCER</span><strong>Quero atrair mais clientes e vender.</strong><small>Transformar atenção em oportunidades. <b>↗</b></small></Link>
+        <Link href="/solicitar-orcamento?reason=organize" className="discovery-choice choice-lime"><span>03 / ORGANIZAR</span><strong>Quero pôr a minha operação em ordem.</strong><small>Processos, CRM e dados sob controlo. <b>↗</b></small></Link>
+        <Link href="/solicitar-orcamento?reason=explore" className="discovery-choice choice-blue"><span>04 / EXPLORAR</span><strong>Ainda estou a descobrir o que preciso.</strong><small>Vamos começar pela conversa certa. <b>↗</b></small></Link>
+      </div>
+    </section>
+
+    <section className="agency-section" id="servicos">
+      <div className="agency-section-head"><div><p className="agency-kicker"><i/> O NOSSO UNIVERSO</p><h2>Ferramentas para<br/><em>mover o impossível.</em></h2></div><p>Do primeiro conceito à operação diária, ligamos competências diferentes para resolver problemas reais de negócio.</p></div>
+      <div className="agency-services">{services.map(service=><article key={service.number}><div className="agency-service-top"><span>{service.number}</span><small>{service.tag}</small></div><h3>{service.title}</h3><p>{service.description}</p><div className="agency-deliverable"><b>O QUE MUDA</b>{service.deliverable}</div><Link href="/servicos">Descobrir serviço ↗</Link></article>)}</div>
+    </section>
+
+    <section className="agency-pricing" id="pacotes">
+      <div className="agency-section-head"><div><p className="agency-kicker"><i/> PONTOS DE PARTIDA</p><h2>Escolhe o teu<br/><em>ritmo de evolução.</em></h2></div><p>Pacotes iniciais propostos para validação. O valor final depende do âmbito, conteúdos, prazos e serviços de terceiros.</p></div>
+      <div className="agency-packages">{packages.map(pkg=><article key={pkg.name} className={pkg.featured?"featured":""}><small>{pkg.featured?"A ESCOLHA EQUILIBRADA":"SOLUÇÃO DE ARRANQUE"}</small><h3>{pkg.name}</h3><strong>{pkg.price}</strong><p>{pkg.summary}</p><ul>{pkg.items.map(item=><li key={item}>{item}</li>)}</ul><Link href="/solicitar-orcamento">Construir a minha solução ↗</Link></article>)}</div>
+    </section>
+
+    <section className="agency-method" id="metodo"><div><p className="agency-kicker"><i/> A EXPERIÊNCIA +VENDAS</p><h2>Uma jornada clara.<br/><em>Do primeiro olá à entrega.</em></h2><p>Não te atiramos para um formulário sem contexto. Primeiro compreendemos o teu momento, depois alinhamos objectivos e só então desenhamos uma proposta.</p></div><ol><li><b>01</b><span><strong>Descoberta</strong><small>Ouvimos o que procuras e o que está a travar o teu negócio.</small></span></li><li><b>02</b><span><strong>Direcção</strong><small>Escolhemos contigo a solução e definimos o resultado esperado.</small></span></li><li><b>03</b><span><strong>Criação</strong><small>Desenvolvemos, partilhamos e refinamos o trabalho.</small></span></li><li><b>04</b><span><strong>Evolução</strong><small>Entregamos com clareza e preparamos o próximo passo.</small></span></li></ol></section>
+
+    <section className="agency-case"><div><p className="agency-kicker"><i/> PROJECTO-PILOTO</p><h2>AFA Languages</h2><p>Um projecto do ecossistema +VENDAS em desenvolvimento. Os resultados só serão comunicados depois de medidos e com autorização.</p></div><span>EM DESENVOLVIMENTO</span></section>
+
+    <section className="agency-final"><div><p className="agency-kicker"><i/> A TUA PRÓXIMA IDEIA COMEÇA AQUI</p><h2>O que podemos<br/><em>construir juntos?</em></h2><p>Conta-nos onde estás. A próxima etapa começa com uma boa pergunta.</p></div><Link href="/solicitar-orcamento">Iniciar experiência ↗</Link></section>
+    <footer className="agency-footer"><Link href="/" className="agency-brand"><span className="brand-symbol" aria-hidden="true"><i/><b/><em/></span>+VENDAS<small>BUSINESS · CREATIVITY · TECHNOLOGY</small></Link><p>Ideias em movimento. Negócios em evolução.</p><div><Link href="/servicos">Soluções</Link><Link href="/login">Área interna</Link></div><small>© {new Date().getFullYear()} +VENDAS · Luanda, Angola</small></footer>
+  </main>;
 }

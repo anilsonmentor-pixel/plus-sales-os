@@ -1,0 +1,28 @@
+.quote-page{min-height:100vh;background:#080d18;color:#f5f7fb;padding:0 clamp(20px,6vw,90px);font-family:inherit}.quote-nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}.quote-nav>a:last-child,.quote-footer a{color:#aab8cd;text-decoration:none}.quote-logo{font-weight:900;letter-spacing:.08em;color:#fff;text-decoration:none;font-size:20px}.quote-logo span{color:#48a8ff}.quote-wrap{max-width:1160px;margin:0 auto;padding:76px 0;display:grid;grid-template-columns:1fr minmax(340px,520px);gap:clamp(36px,7vw,100px);align-items:start}.quote-kicker{font-size:11px;letter-spacing:.2em;color:#65b5ff;font-weight:800}.quote-intro h1{font-size:clamp(38px,5.6vw,68px);line-height:1.03;letter-spacing:-.05em;margin:25px 0}.quote-intro h1 em{font-style:normal;color:#6cbcff}.quote-intro>p:not(.quote-kicker){color:#aab8cd;line-height:1.8;max-width:460px}.quote-note{margin-top:42px;padding:20px;border-left:2px solid #4ba9ff;background:#ffffff08;display:grid;gap:8px;max-width:400px}.quote-note span{font-size:13px;line-height:1.6;color:#aab8cd}.quote-card{background:#111a2a;border:1px solid #ffffff18;border-radius:18px;padding:clamp(22px,4vw,34px);box-shadow:0 25px 80px #0005}.quote-form{display:grid;gap:17px}.quote-form label{display:grid;gap:8px;color:#dce6f4;font-size:13px;font-weight:650}.quote-form input,.quote-form select,.quote-form textarea{width:100%;background:#0b1321;border:1px solid #34435a;border-radius:9px;padding:13px;color:#fff;font:inherit;outline:none}.quote-form input:focus,.quote-form select:focus,.quote-form textarea:focus{border-color:#5bb3ff;box-shadow:0 0 0 3px #5bb3ff20}.quote-form textarea{resize:vertical}.quote-form button{border:0;border-radius:9px;background:#2588ed;color:white;padding:15px 18px;font-weight:800;font-size:14px;cursor:pointer;display:flex;justify-content:space-between}.quote-form button:hover{background:#1474d5}.quote-form>small{color:#8999af;line-height:1.5}.quote-alert{padding:12px 14px;border-radius:8px;font-size:13px;line-height:1.5;margin:0 0 16px}.quote-alert.success{background:#123b32;color:#9af0cf}.quote-alert.error{background:#49252a;color:#ffc0c7}.quote-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}.quote-footer{max-width:1160px;margin:0 auto;border-top:1px solid #ffffff18;padding:24px 0;display:flex;justify-content:space-between;gap:20px;color:#8999af;font-size:12px}.quote-footer a{text-decoration:none}@media(max-width:800px){.quote-wrap{grid-template-columns:1fr;padding:48px 0}.quote-note{margin-top:25px}.quote-footer{flex-wrap:wrap}}
+/* +VENDAS Prism Pulse quote journey */
+.quote-page{background:radial-gradient(ellipse at 8% 20%,#ff6c5930,transparent 30%),radial-gradient(ellipse at 85% 8%,#8067ff30,transparent 33%),linear-gradient(140deg,#0c1020,#151a36 65%,#1d1b40)}
+.quote-logo{display:inline-flex;align-items:center;gap:8px;color:#fff}
+.quote-logo .brand-symbol{flex:none}
+.quote-logo>span:not(.brand-symbol){color:#ff9a3d}
+.quote-wrap{padding:82px 0}
+.quote-kicker{color:#d8f36a;font-size:9px}
+.quote-intro h1{font-size:clamp(43px,5.6vw,72px);letter-spacing:-.07em}
+.quote-intro h1 em{background:linear-gradient(115deg,#ff5b48,#ff9a3d 28%,#ff70b8 52%,#8067ff 76%,#43b8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.quote-intro>p:not(.quote-kicker){font-size:13px;color:#c0c3d9}
+.quote-note{border:1px solid #ffffff22;border-left:3px solid #ff5b48;border-radius:0 13px 13px 0;background:#ffffff0a}
+.quote-note span{color:#bfc2d8;font-size:11px}
+.quote-steps{display:flex;align-items:center;gap:10px;margin-top:42px;color:#777b9c;font-size:7px;letter-spacing:.13em}
+.quote-steps span{display:flex;align-items:center;gap:5px}
+.quote-steps span.active{color:#d8f36a}
+.quote-steps i{width:25px;height:1px;background:#ffffff38}
+.quote-card{border:1px solid #ffffff25;border-radius:22px;background:linear-gradient(150deg,#ffffff18,#ffffff08);backdrop-filter:blur(18px);box-shadow:0 30px 90px #0005}
+.quote-form-kicker{font-size:8px;letter-spacing:.17em;font-weight:900;color:#d8f36a;margin:0 0 2px}
+.quote-form label{font-size:10px}
+.quote-form input,.quote-form select,.quote-form textarea{border:1px solid #ffffff28;border-radius:11px;background:#0b1024cc;font-size:11px;padding:14px}
+.quote-form input:focus,.quote-form select:focus,.quote-form textarea:focus{border-color:#8067ff;box-shadow:0 0 0 4px #8067ff25}
+.quote-form button{border-radius:999px;background:linear-gradient(110deg,#ff5b48,#ff9a3d);padding:16px 20px;box-shadow:0 12px 25px #ff704533}
+.quote-form button:hover{background:linear-gradient(110deg,#ff705c,#ffac50)}
+.quote-form>small{font-size:9px}
+.quote-footer{border-color:#ffffff20}
+.quote-footer span{font-size:8px;letter-spacing:.12em}
+@media(max-width:700px){.quote-wrap{padding:48px 0}.quote-intro h1{font-size:46px}.quote-card{padding:20px;border-radius:17px}.quote-steps{gap:6px}.quote-steps i{width:13px}}
