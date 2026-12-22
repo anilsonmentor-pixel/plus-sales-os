@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { verifyTurnstile } from "@/lib/turnstile";
 
 const PLUS_VENDAS_ORG = "fad0446d-89c5-4d6d-8070-7df427ed614c";
 const MAX_FILES = 5;
@@ -23,6 +24,10 @@ const reasonLabels: Record<string,string> = {
 
 export async function submitInquiry(formData: FormData) {
   if (String(formData.get("website") ?? "").trim()) redirect("/solicitar-orcamento?success=1");
+
+  const humanToken = String(formData.get("turnstileToken") ?? "");
+  const isHuman = await verifyTurnstile(humanToken, "inquiry");
+  if (!isHuman) redirect("/solicitar-orcamento?error=human");
 
   const fullName = String(formData.get("full_name") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
