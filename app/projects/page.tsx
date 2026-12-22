@@ -21,9 +21,11 @@ export default async function ProjectsPage({searchParams}:{searchParams:Promise<
  const [{data:projects},{data:contacts},{data:deals},{data:contracts}]=await Promise.all([
   supabase.from("projects").select("id,title,service,status,start_date,due_date,notes,created_at,contacts(first_name,last_name),deals(title),project_deliverables(id,title,description,status,due_date)").eq("organization_id",orgId).order("updated_at",{ascending:false}).limit(100),
   supabase.from("contacts").select("id,first_name,last_name,company").eq("organization_id",orgId).order("created_at",{ascending:false}).limit(100),
-  supabase.from("deals").select("id,title,amount,currency").eq("organization_id",orgId).order("created_at",{ascending:false}).limit(100)
+  supabase.from("deals").select("id,title,amount,currency").eq("organization_id",orgId).order("created_at",{ascending:false}).limit(100),
+  supabase.from("proposals").select("id,project_id,title,amount,currency,delivery_deadline,scope").eq("organization_id",orgId).eq("status","accepted").not("project_id","is",null).order("accepted_at",{ascending:false}).limit(200)
  ]);
  const rows=projects??[];
+ const contractByProject=new Map((contracts??[]).filter(p=>p.project_id).map(p=>[p.project_id,p]));
  const active=rows.filter(p=>p.status==="active").length;
  const complete=rows.filter(p=>p.status==="completed").length;
  const pending=rows.reduce((n,p)=>n+(p.project_deliverables??[]).filter(d=>d.status!=="delivered").length,0);
