@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { createInquiryAdminClient } from "@/lib/supabase/inquiry-admin";
 import { verifyTurnstile } from "@/lib/turnstile";
 
 const PLUS_VENDAS_ORG = "fad0446d-89c5-4d6d-8070-7df427ed614c";
@@ -25,6 +25,9 @@ const reasonLabels: Record<string,string> = {
 export async function submitInquiry(formData: FormData) {
   if (String(formData.get("website") ?? "").trim()) redirect("/solicitar-orcamento?success=1");
 
+  if (!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || !process.env.TURNSTILE_SECRET_KEY) {
+    redirect("/solicitar-orcamento?error=configuration");
+  }
   const humanToken = String(formData.get("turnstileToken") ?? "");
   const isHuman = await verifyTurnstile(humanToken, "inquiry");
   if (!isHuman) redirect("/solicitar-orcamento?error=human");
@@ -47,9 +50,27 @@ export async function submitInquiry(formData: FormData) {
     redirect("/solicitar-orcamento?error=validation");
   }
 
-  const supabase = await createClient();
+  const supabase = createInquiryAdminClient();
+  if (!supabase) redirect("/solicitar-orcamento?error=configuration");
+
   const inquiryId = crypto.randomUUID();
   const uploaded: { name: string; path: string; size: number; type: string }[] = [];
+  const initialMessage = [
+    `Motivo do contacto: ${reasonLabel}.`,
+    `Objectivo / contexto: ${message}`,
+  ].join("\n\n");
+
+  const { error: inquiryError } = await supabase.from("public_inquiries").insert({
+    id: inquiryId,
+    organization_id: PLUS_VENDAS_ORG,
+    full_name: fullName,
+    email,
+    phone: phone || null,
+    service,
+    message: initialMessage,
+    status: "new",
+  });
+  if (inquiryError) redirect("/solicitar-orcamento?error=save");
 
   for (const file of files) {
     const safeName = file.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g, "_").slice(-100) || "document";
@@ -59,27 +80,28 @@ export async function submitInquiry(formData: FormData) {
       cacheControl: "3600",
       upsert: false,
     });
-    if (uploadError) redirect("/solicitar-orcamento?error=upload");
+    if (uploadError) {
+      if (uploaded.length) await supabase.storage.from("client-briefs").remove(uploaded.map(item => item.path));
+      await supabase.from("public_inquiries").delete().eq("id", inquiryId).eq("organization_id", PLUS_VENDAS_ORG);
+      redirect("/solicitar-orcamento?error=upload");
+    }
     uploaded.push({ name: safeName, path, size: file.size, type: file.type });
   }
 
-  const fullMessage = [
-    `Motivo do contacto: ${reasonLabel}.`,
-    `Objectivo / contexto: ${message}`,
-    uploaded.length ? `\nFICHEIROS ANEXADOS (armazenamento privado):\n${uploaded.map(file => `- ${file.name} | ${file.path} | ${file.size} bytes | ${file.type}`).join("\n")}` : "",
-  ].filter(Boolean).join("\n\n");
-
-  const { error } = await supabase.from("public_inquiries").insert({
-    id: inquiryId,
-    organization_id: PLUS_VENDAS_ORG,
-    full_name: fullName,
-    email,
-    phone: phone || null,
-    service,
-    message: fullMessage,
-    status: "new",
-  });
-
-  if (error) redirect("/solicitar-orcamento?error=save");
+  if (uploaded.length) {
+    const fullMessage = [
+      initialMessage,
+      `FICHEIROS ANEXADOS (armazenamento privado):\n${uploaded.map(file => `- ${file.name} | ${file.path} | ${file.size} bytes | ${file.type}`).join("\n")}`,
+    ].join("\n\n");
+    const { error: updateError } = await supabase.from("public_inquiries")
+      .update({ message: fullMessage })
+      .eq("id", inquiryId)
+      .eq("organization_id", PLUS_VENDAS_ORG);
+    if (updateError) {
+      await supabase.storage.from("client-briefs").remove(uploaded.map(item => item.path));
+      await supabase.from("public_inquiries").delete().eq("id", inquiryId).eq("organization_id", PLUS_VENDAS_ORG);
+      redirect("/solicitar-orcamento?error=save");
+    }
+  }
   redirect("/solicitar-orcamento?success=1");
 }
