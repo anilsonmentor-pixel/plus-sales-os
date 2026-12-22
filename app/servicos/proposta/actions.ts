@@ -30,20 +30,42 @@ export async function updateProposalStatus(formData:FormData){
  if(!/^[0-9a-f-]{36}$/i.test(id)||!["sent","accepted","rejected","expired"].includes(status)) redirect("/servicos/proposta?error=validation");
  const {supabase,user,organizationId,role}=await workspace();
  if(status==="accepted"&&!["owner","admin","manager"].includes(role)) redirect("/servicos/proposta?error=permission");
- const {data:p}=await supabase.from("proposals").select("id,title,contact_id,deal_id,service,scope,delivery_deadline,status").eq("id",id).eq("organization_id",organizationId).maybeSingle();
+ const {data:p}=await supabase.from("proposals").select("id,title,client_name,contact_id,deal_id,service,amount,currency,scope,delivery_deadline,status").eq("id",id).eq("organization_id",organizationId).maybeSingle();
  if(!p) redirect("/servicos/proposta?error=missing");
  if(p.status==="accepted"&&status!=="accepted") redirect("/servicos/proposta?error=accepted");
  if(status==="accepted"&&p.status!=="accepted"){
+  const deadlineDate=/^\\d{4}-\\d{2}-\\d{2}$/.test(p.delivery_deadline)?p.delivery_deadline:null;
+  const deliverableTitle=("Entrega contratada: "+p.service).slice(0,160);
+  const projectNotes=[
+   "Projecto criado a partir da proposta aceite.",
+   "Cliente: "+p.client_name,
+   "Valor contratado: "+new Intl.NumberFormat("pt-PT",{maximumFractionDigits:2}).format(Number(p.amount))+" "+p.currency,
+   "Prazo acordado: "+p.delivery_deadline,
+   "Escopo contratado:",
+   p.scope
+  ].join("\\n");
   const {data:existingProject}=await supabase.from("projects").select("id").eq("proposal_id",p.id).eq("organization_id",organizationId).maybeSingle();
   let projectId=existingProject?.id;
   if(!projectId){
-   const {data:createdProject,error:projectError}=await supabase.from("projects").insert({organization_id:organizationId,contact_id:p.contact_id,deal_id:p.deal_id,proposal_id:p.id,title:p.title,service:p.service,status:"planning",notes:"Criado a partir da proposta aceite. Âmbito: "+p.scope+" | Prazo: "+p.delivery_deadline,owner_id:user.id}).select("id").single();
+   const {data:createdProject,error:projectError}=await supabase.from("projects").insert({
+    organization_id:organizationId,contact_id:p.contact_id,deal_id:p.deal_id,proposal_id:p.id,
+    title:p.title,service:p.service,status:"planning",due_date:deadlineDate,notes:projectNotes,owner_id:user.id
+   }).select("id").single();
    if(projectError||!createdProject){
     const {data:recoveredProject}=await supabase.from("projects").select("id").eq("proposal_id",p.id).eq("organization_id",organizationId).maybeSingle();
     projectId=recoveredProject?.id;
    }else projectId=createdProject.id;
   }
   if(!projectId) redirect("/servicos/proposta?error=project");
+  const {data:existingDeliverable}=await supabase.from("project_deliverables")
+   .select("id").eq("project_id",projectId).eq("organization_id",organizationId).eq("title",deliverableTitle).maybeSingle();
+  if(!existingDeliverable){
+   const {error:deliverableError}=await supabase.from("project_deliverables").insert({
+    organization_id:organizationId,project_id:projectId,title:deliverableTitle,
+    description:p.scope,due_date:deadlineDate,status:"pending"
+   });
+   if(deliverableError) redirect("/servicos/proposta?error=project");
+  }
   const {error}=await supabase.from("proposals").update({status:"accepted",accepted_at:new Date().toISOString(),project_id:projectId,updated_at:new Date().toISOString()}).eq("id",id).eq("organization_id",organizationId);
   if(error) redirect("/servicos/proposta?error=save");
   if(p.deal_id) await supabase.from("deals").update({stage:"won"}).eq("id",p.deal_id).eq("organization_id",organizationId);
