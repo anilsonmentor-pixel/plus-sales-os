@@ -161,44 +161,50 @@ export async function createPayment(formData: FormData) {
   const method = String(formData.get("method") ?? "");
   const reference = String(formData.get("reference") ?? "").trim();
   const proposalId = String(formData.get("proposal_id") ?? "");
+  const returnTo = String(formData.get("return_to") ?? "/crm");
+  const returnPath = returnTo === "/finance" ? "/finance" : "/crm";
   if (!Number.isFinite(amount) || amount <= 0 || !["AOA", "USD", "EUR"].includes(currency) ||
       !["multicaixa_express", "bank_transfer", "visa", "mastercard", "other"].includes(method) ||
       reference.length > 120 || !/^[0-9a-f-]{36}$/i.test(proposalId)) {
-    redirect("/crm?error=payment");
+    redirect(returnPath+"?error=payment");
   }
   const { supabase, organizationId, role } = await getWorkspace();
-  if (role !== "owner" && role !== "admin") redirect("/crm?error=payment_permission");
+  if (role !== "owner" && role !== "admin") redirect(returnPath+"?error=payment_permission");
   const { data: proposal } = await supabase.from("proposals")
     .select("id,contact_id,amount,currency,status")
     .eq("id", proposalId).eq("organization_id", organizationId).maybeSingle();
-  if (!proposal || proposal.status !== "accepted" || proposal.currency !== currency) redirect("/crm?error=payment_proposal");
+  if (!proposal || proposal.status !== "accepted" || proposal.currency !== currency) redirect(returnPath+"?error=payment_proposal");
   const { data: existing, error: lookupError } = await supabase.from("payments")
     .select("amount,status").eq("proposal_id", proposalId).eq("organization_id", organizationId);
   if (lookupError) redirect("/crm?error=payment");
   const allocated = (existing ?? []).filter(p => !["rejected","refunded"].includes(p.status)).reduce((sum,p)=>sum+Number(p.amount),0);
   const remaining = Number(proposal.amount) - allocated;
-  if (amount > remaining + 0.0001) redirect("/crm?error=payment_exceeds");
+  if (amount > remaining + 0.0001) redirect(returnPath+"?error=payment_exceeds");
   const { error } = await supabase.from("payments").insert({
     organization_id: organizationId, contact_id: proposal.contact_id, proposal_id: proposalId,
     amount, currency, method, reference: reference || null, status: "pending",
   });
   if (error) redirect("/crm?error=payment");
-  revalidatePath("/crm"); revalidatePath("/dashboard");
-  redirect("/crm?success=payment");
+  revalidatePath("/crm"); revalidatePath("/finance"); revalidatePath("/dashboard");
+  redirect(returnPath+"?success=payment");
 }
 export async function updatePaymentStatus(formData: FormData) {
   const id = String(formData.get("id") ?? "");
   const status = String(formData.get("status") ?? "");
-  if (!id || !["pending", "under_review", "confirmed", "rejected", "refunded"].includes(status)) redirect("/crm?error=payment");
+  const returnTo = String(formData.get("return_to") ?? "/crm");
+  const returnPath = returnTo === "/finance" ? "/finance" : "/crm";
+  if (!id || !["pending", "under_review", "confirmed", "rejected", "refunded"].includes(status)) redirect(returnPath+"?error=payment");
   const { supabase, organizationId, role } = await getWorkspace();
-  if (role !== "owner" && role !== "admin") redirect("/crm?error=payment_permission");
+  if (role !== "owner" && role !== "admin") redirect(returnPath+"?error=payment_permission");
   const { error } = await supabase.from("payments").update({
     status,
     paid_at: status === "confirmed" ? new Date().toISOString() : null,
   }).eq("id", id).eq("organization_id", organizationId);
-  if (error) redirect("/crm?error=payment_permission");
+  if (error) redirect(returnPath+"?error=payment_permission");
   revalidatePath("/crm");
+  revalidatePath("/finance");
   revalidatePath("/");
+  redirect(returnPath+"?success=payment_status");
 }
 
 export async function convertInquiry(formData: FormData) {
