@@ -201,3 +201,58 @@ export async function updatePaymentStatus(formData: FormData) {
   revalidatePath("/crm");
   revalidatePath("/");
 }
+
+export async function convertInquiry(formData: FormData) {
+  const id = String(formData.get("id") ?? "").trim();
+  if (!/^[0-9a-f-]{36}$/i.test(id)) redirect("/crm?error=inquiry");
+
+  const { supabase, user, organizationId, role } = await getWorkspace();
+  if (!["owner", "admin", "manager", "sales"].includes(role)) redirect("/crm?error=inquiry_permission");
+
+  const { data: inquiry, error: inquiryError } = await supabase
+    .from("public_inquiries")
+    .select("id,full_name,email,phone,status")
+    .eq("id", id)
+    .eq("organization_id", organizationId)
+    .maybeSingle();
+
+  if (inquiryError || !inquiry) redirect("/crm?error=inquiry");
+  if (inquiry.status === "converted") redirect("/crm?success=inquiry");
+
+  const { data: existingContact, error: contactLookupError } = await supabase
+    .from("contacts")
+    .select("id")
+    .eq("organization_id", organizationId)
+    .eq("email", inquiry.email)
+    .limit(1)
+    .maybeSingle();
+
+  if (contactLookupError) redirect("/crm?error=inquiry");
+  if (!existingContact) {
+    const parts = inquiry.full_name.trim().split(/\s+/);
+    const firstName = parts.shift() ?? inquiry.full_name;
+    const lastName = parts.join(" ");
+    const { error: createError } = await supabase.from("contacts").insert({
+      organization_id: organizationId,
+      first_name: firstName,
+      last_name: lastName || null,
+      email: inquiry.email,
+      phone: inquiry.phone,
+      source: "Formulário do site +SALES",
+      status: "lead",
+      created_by: user.id,
+    });
+    if (createError) redirect("/crm?error=inquiry");
+  }
+
+  const { error: updateError } = await supabase
+    .from("public_inquiries")
+    .update({ status: "converted" })
+    .eq("id", id)
+    .eq("organization_id", organizationId);
+  if (updateError) redirect("/crm?error=inquiry");
+
+  revalidatePath("/crm");
+  revalidatePath("/dashboard");
+  redirect("/crm?success=inquiry");
+}
