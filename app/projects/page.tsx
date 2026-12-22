@@ -6,7 +6,8 @@ import "./projects.css";
 
 const projectStatus:Record<string,string>={planning:"Planeamento",active:"Em execução",on_hold:"Em pausa",completed:"Concluído",cancelled:"Cancelado"};
 const deliverableStatus:Record<string,string>={pending:"Por iniciar",in_progress:"Em execução",review:"Em revisão",delivered:"Entregue"};
-const dateLabel=(date:string|null)=>date?new Date(date+"T12:00:00").toLocaleDateString("pt-PT"):"Sem prazo";\nconst money=(amount:number,currency:string)=>new Intl.NumberFormat("pt-PT",{style:"currency",currency,maximumFractionDigits:2}).format(amount);
+const dateLabel=(date:string|null)=>date?new Date(date+"T12:00:00").toLocaleDateString("pt-PT"):"Sem prazo";
+const money=(amount:number,currency:string)=>new Intl.NumberFormat("pt-PT",{style:"currency",currency,maximumFractionDigits:2}).format(amount);
 
 export default async function ProjectsPage({searchParams}:{searchParams:Promise<{success?:string;error?:string}>}){
  const params=await searchParams;
@@ -50,7 +51,8 @@ export default async function ProjectsPage({searchParams}:{searchParams:Promise<
     <div className="project-card-top"><div><span className={"project-status status-"+p.status}>{projectStatus[p.status]??p.status}</span><h3>{p.title}</h3><p>{p.service}{contact?" · "+contact.first_name+" "+(contact.last_name??""):""}{deal?" · "+deal.title:""}</p></div>
     {canManage&&<form action={updateProjectStatus} className="project-status-form"><input type="hidden" name="id" value={p.id}/><select name="status" defaultValue={p.status}>{Object.entries(projectStatus).map(([v,l])=><option key={v} value={v}>{l}</option>)}</select><button type="submit">Actualizar</button></form>}
     </div>
-    <div className="project-meta"><span>Início: {dateLabel(p.start_date)}</span><span>Prazo: {dateLabel(p.due_date)}</span><span>{done}/{ds.length} entregáveis concluídos</span></div>\n    {contract&&<section className="project-contract"><div><small>CONTRATO ASSOCIADO</small><b>{money(Number(contract.amount),contract.currency)}</b><span>{contract.title} · Prazo acordado: {contract.delivery_deadline}</span></div><details><summary>Ver escopo contratado</summary><p>{contract.scope}</p></details></section>}
+    <div className="project-meta"><span>Início: {dateLabel(p.start_date)}</span><span>Prazo: {dateLabel(p.due_date)}</span><span>{done}/{ds.length} entregáveis concluídos</span></div>
+    {contract&&<section className="project-contract"><div><small>CONTRATO ASSOCIADO</small><b>{money(Number(contract.amount),contract.currency)}</b><span>{contract.title} · Prazo acordado: {contract.delivery_deadline}</span></div><details><summary>Ver escopo contratado</summary><p>{contract.scope}</p></details></section>}
     {ds.length>0&&<div className="project-progress"><span style={{width:(Math.round(done/ds.length*100))+"%"}}/></div>}
     {p.notes&&<p className="project-notes">{p.notes}</p>}
     <div className="deliverables-head"><b>Entregáveis</b><small>{ds.length} itens</small></div>
