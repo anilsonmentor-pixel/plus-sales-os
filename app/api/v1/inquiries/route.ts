@@ -43,11 +43,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Rate limit exceeded. Maximum 60 requests per minute." }, { status: 429, headers: { "Retry-After": "60" } });
   }
 
-  const length = Number(request.headers.get("content-length") ?? 0);
-  if (length > 20_000) return jsonError("Request body is too large.", 413);
+  const rawBody = await request.text();
+  if (new TextEncoder().encode(rawBody).byteLength > 20_000) return jsonError("Request body is too large.", 413);
 
   let body: { full_name?: string; email?: string; phone?: string; service?: string; message?: string };
-  try { body = await request.json(); } catch { return jsonError("Invalid JSON body.", 400); }
+  try { body = JSON.parse(rawBody); } catch { return jsonError("Invalid JSON body.", 400); }
 
   const fullName = String(body.full_name ?? "").trim();
   const email = String(body.email ?? "").trim().toLowerCase();
