@@ -8,7 +8,7 @@ async function workspace(){
  const {data:member}=await supabase.from("organization_members").select("organization_id,role").eq("user_id",user.id).limit(1).maybeSingle();
  if(!member) redirect("/onboarding");
  if(!["owner","admin","manager","sales"].includes(member.role)) redirect("/dashboard");
- return {supabase,user,organizationId:member.organization_id};
+ return {supabase,user,organizationId:member.organization_id,role:member.role};
 }
 export async function createProposal(formData:FormData){
  const title=String(formData.get("title")??"").trim(), clientName=String(formData.get("client_name")??"").trim();
@@ -28,7 +28,8 @@ export async function createProposal(formData:FormData){
 export async function updateProposalStatus(formData:FormData){
  const id=String(formData.get("id")??""),status=String(formData.get("status")??"");
  if(!/^[0-9a-f-]{36}$/i.test(id)||!["sent","accepted","rejected","expired"].includes(status)) redirect("/servicos/proposta?error=validation");
- const {supabase,user,organizationId}=await workspace();
+ const {supabase,user,organizationId,role}=await workspace();
+ if(status==="accepted"&&!["owner","admin","manager"].includes(role)) redirect("/servicos/proposta?error=permission");
  const {data:p}=await supabase.from("proposals").select("id,title,contact_id,deal_id,service,scope,delivery_deadline,status").eq("id",id).eq("organization_id",organizationId).maybeSingle();
  if(!p) redirect("/servicos/proposta?error=missing");
  if(p.status==="accepted"&&status!=="accepted") redirect("/servicos/proposta?error=accepted");
