@@ -22,7 +22,7 @@ const statuses: Record<string, string> = {
 
 function dateLabel(value: string | null) {
   if (!value) return "Sem data definida";
-  return new Intl.DateTimeFormat("pt-AO", { dateStyle: "medium", timeStyle: "short" }).format(new Date(value));
+  return new Intl.DateTimeFormat("pt-AO", { dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Luanda" }).format(new Date(value));
 }
 
 export default async function MarketingPage({ searchParams }: { searchParams: Promise<{ success?: string; error?: string }> }) {
