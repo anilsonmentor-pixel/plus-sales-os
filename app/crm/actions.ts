@@ -21,6 +21,21 @@ async function getWorkspace() {
   return { supabase, user, organizationId: membership.organization_id };
 }
 
+async function contactBelongsToWorkspace(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  contactId: string,
+  organizationId: string,
+) {
+  if (!contactId) return true;
+  const { data, error } = await supabase
+    .from("contacts")
+    .select("id")
+    .eq("id", contactId)
+    .eq("organization_id", organizationId)
+    .maybeSingle();
+  return !error && Boolean(data);
+}
+
 export async function createContact(formData: FormData) {
   const firstName = String(formData.get("first_name") ?? "").trim();
   const lastName = String(formData.get("last_name") ?? "").trim();
@@ -28,7 +43,10 @@ export async function createContact(formData: FormData) {
   const phone = String(formData.get("phone") ?? "").trim();
   const company = String(formData.get("company") ?? "").trim();
   const source = String(formData.get("source") ?? "").trim();
-  if (firstName.length < 2 || firstName.length > 80) redirect("/crm?error=contact");
+  if (firstName.length < 2 || firstName.length > 80 || lastName.length > 80 ||
+      email.length > 254 || phone.length > 40 || company.length > 120 || source.length > 80) {
+    redirect("/crm?error=contact");
+  }
 
   const { supabase, user, organizationId } = await getWorkspace();
   const { error } = await supabase.from("contacts").insert({
@@ -60,6 +78,9 @@ export async function createDeal(formData: FormData) {
   }
 
   const { supabase, user, organizationId } = await getWorkspace();
+  if (!(await contactBelongsToWorkspace(supabase, contactId, organizationId))) {
+    redirect("/crm?error=contact");
+  }
   const { error } = await supabase.from("deals").insert({
     organization_id: organizationId,
     title,
@@ -102,14 +123,18 @@ export async function createTask(formData: FormData) {
   const title = String(formData.get("title") ?? "").trim();
   const description = String(formData.get("description") ?? "").trim();
   const dueValue = String(formData.get("due_at") ?? "").trim();
-  if (title.length < 2 || title.length > 160) redirect("/crm?error=task");
+  const dueDate = dueValue ? new Date(dueValue) : null;
+  if (title.length < 2 || title.length > 160 || description.length > 500 ||
+      (dueDate && Number.isNaN(dueDate.getTime()))) {
+    redirect("/crm?error=task");
+  }
 
   const { supabase, user, organizationId } = await getWorkspace();
   const { error } = await supabase.from("tasks").insert({
     organization_id: organizationId,
     title,
     description: description || null,
-    due_at: dueValue ? new Date(dueValue).toISOString() : null,
+    due_at: dueDate ? dueDate.toISOString() : null,
     assigned_to: user.id,
     created_by: user.id,
   });
@@ -137,11 +162,15 @@ export async function createPayment(formData: FormData) {
   const reference = String(formData.get("reference") ?? "").trim();
   const contactId = String(formData.get("contact_id") ?? "").trim();
   if (!Number.isFinite(amount) || amount <= 0 || !["AOA", "USD", "EUR"].includes(currency) ||
-      !["multicaixa_express", "bank_transfer", "visa", "mastercard", "other"].includes(method)) {
+      !["multicaixa_express", "bank_transfer", "visa", "mastercard", "other"].includes(method) ||
+      reference.length > 120) {
     redirect("/crm?error=payment");
   }
 
   const { supabase, organizationId } = await getWorkspace();
+  if (!(await contactBelongsToWorkspace(supabase, contactId, organizationId))) {
+    redirect("/crm?error=contact");
+  }
   const { error } = await supabase.from("payments").insert({
     organization_id: organizationId,
     contact_id: contactId || null,
