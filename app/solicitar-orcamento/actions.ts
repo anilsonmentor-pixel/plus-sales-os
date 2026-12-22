@@ -4,6 +4,12 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
 const PLUS_SALES_ORG = "fad0446d-89c5-4d6d-8070-7df427ed614c";
+const reasonLabels: Record<string,string> = {
+  launch: "Quero lançar uma ideia ou negócio",
+  grow: "Quero atrair clientes e vender mais",
+  organize: "Quero organizar a minha operação",
+  explore: "Ainda estou a explorar possibilidades",
+};
 
 export async function submitInquiry(formData: FormData) {
   // Honeypot: quietly accept bot submissions without storing them.
@@ -12,13 +18,16 @@ export async function submitInquiry(formData: FormData) {
   const fullName = String(formData.get("full_name") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const phone = String(formData.get("phone") ?? "").trim();
+  const reason = String(formData.get("reason") ?? "");
   const service = String(formData.get("service") ?? "").trim();
   const message = String(formData.get("message") ?? "").trim();
+  const reasonLabel = reasonLabels[reason];
 
   const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const fullMessage = reasonLabel ? `Motivo do contacto: ${reasonLabel}.\n\nObjectivo / contexto: ${message}` : message;
   if (fullName.length < 2 || fullName.length > 120 || !validEmail || email.length > 254 ||
-      phone.length > 40 || service.length < 2 || service.length > 100 ||
-      message.length < 10 || message.length > 2000) {
+      phone.length > 40 || !reasonLabel || service.length < 2 || service.length > 100 ||
+      message.length < 10 || message.length > 1800 || fullMessage.length > 2000) {
     redirect("/solicitar-orcamento?error=validation");
   }
 
@@ -29,7 +38,7 @@ export async function submitInquiry(formData: FormData) {
     email,
     phone: phone || null,
     service,
-    message,
+    message: fullMessage,
     status: "new",
   });
 
