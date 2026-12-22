@@ -34,9 +34,17 @@ export async function updateProposalStatus(formData:FormData){
  if(!p) redirect("/servicos/proposta?error=missing");
  if(p.status==="accepted"&&status!=="accepted") redirect("/servicos/proposta?error=accepted");
  if(status==="accepted"&&p.status!=="accepted"){
-  const {data:project,error:projectError}=await supabase.from("projects").insert({organization_id:organizationId,contact_id:p.contact_id,deal_id:p.deal_id,proposal_id:p.id,title:p.title,service:p.service,status:"planning",notes:"Criado a partir da proposta aceite. Âmbito: "+p.scope+" | Prazo: "+p.delivery_deadline,owner_id:user.id}).select("id").single();
-  if(projectError||!project) redirect("/servicos/proposta?error=project");
-  const {error}=await supabase.from("proposals").update({status:"accepted",accepted_at:new Date().toISOString(),project_id:project.id,updated_at:new Date().toISOString()}).eq("id",id).eq("organization_id",organizationId);
+  const {data:existingProject}=await supabase.from("projects").select("id").eq("proposal_id",p.id).eq("organization_id",organizationId).maybeSingle();
+  let projectId=existingProject?.id;
+  if(!projectId){
+   const {data:createdProject,error:projectError}=await supabase.from("projects").insert({organization_id:organizationId,contact_id:p.contact_id,deal_id:p.deal_id,proposal_id:p.id,title:p.title,service:p.service,status:"planning",notes:"Criado a partir da proposta aceite. Âmbito: "+p.scope+" | Prazo: "+p.delivery_deadline,owner_id:user.id}).select("id").single();
+   if(projectError||!createdProject){
+    const {data:recoveredProject}=await supabase.from("projects").select("id").eq("proposal_id",p.id).eq("organization_id",organizationId).maybeSingle();
+    projectId=recoveredProject?.id;
+   }else projectId=createdProject.id;
+  }
+  if(!projectId) redirect("/servicos/proposta?error=project");
+  const {error}=await supabase.from("proposals").update({status:"accepted",accepted_at:new Date().toISOString(),project_id:projectId,updated_at:new Date().toISOString()}).eq("id",id).eq("organization_id",organizationId);
   if(error) redirect("/servicos/proposta?error=save");
   if(p.deal_id) await supabase.from("deals").update({stage:"won"}).eq("id",p.deal_id).eq("organization_id",organizationId);
  }else{
