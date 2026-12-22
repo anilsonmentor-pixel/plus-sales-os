@@ -3,34 +3,70 @@
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
-export default function LoginPage() {
-  const [message, setMessage] = useState("");
-  const [busy, setBusy] = useState(false);
+type Mode = "signin" | "signup";
 
-  async function signInWithGoogle() {
-    setBusy(true);
-    setMessage("");
+export default function LoginPage() {
+  const [mode, setMode] = useState<Mode>("signin");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [isError, setIsError] = useState(false);
+
+  async function signInWithProvider(provider: "google" | "facebook") {
+    setBusy(true); setMessage(""); setIsError(false);
     try {
       const supabase = createClient();
       const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
+        provider,
         options: { redirectTo: window.location.origin + "/auth/callback" },
       });
       if (error) throw error;
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Não foi possível iniciar o acesso Google.");
-      setBusy(false);
+      setMessage(error instanceof Error ? error.message : "Não foi possível iniciar a autenticação.");
+      setIsError(true); setBusy(false);
     }
+  }
+
+  async function handleEmail(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setBusy(true); setMessage(""); setIsError(false);
+    try {
+      const supabase = createClient();
+      if (mode === "signup") {
+        const { data, error } = await supabase.auth.signUp({
+          email: email.trim(),
+          password,
+          options: { emailRedirectTo: window.location.origin + "/auth/callback" },
+        });
+        if (error) throw error;
+        if (data.session) { window.location.assign("/"); return; }
+        setMessage("Conta criada. Verifica a tua caixa de email para confirmares o endereço antes de entrar.");
+      } else {
+        const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+        if (error) throw error;
+        window.location.assign("/");
+        return;
+      }
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Não foi possível concluir a operação.");
+      setIsError(true);
+    } finally { setBusy(false); }
   }
 
   return <main className="auth-shell"><section className="auth-card">
     <a className="brand auth-brand" href="/"><span>+</span>SALES<small>MARKETING & CRESCIMENTO EMPRESARIAL</small></a>
-    <h1>Entra na +SALES.</h1>
-    <p className="auth-sub">Acede ao teu espaço de trabalho com a tua conta Google.</p>
-    <button className="oauth google-only" disabled={busy} onClick={signInWithGoogle}>
-      <span className="google-mark">G</span>{busy ? "A redirecionar…" : "Continuar com Google"}
-    </button>
-    <p className="auth-error" role="alert">{message}</p>
-    <p className="auth-foot">O início de sessão Google será ativado assim que configurares as credenciais OAuth no Supabase.</p>
+    <h1>{mode === "signin" ? "Entra na +SALES." : "Cria a tua conta."}</h1>
+    <p className="auth-sub">Acede ao teu espaço de trabalho com o método que preferires.</p>
+    <button className="oauth" disabled={busy} onClick={() => signInWithProvider("google")}><span className="google-mark">G</span> Continuar com Google</button>
+    <button className="oauth" disabled={busy} onClick={() => signInWithProvider("facebook")}><span className="facebook-mark">f</span> Continuar com Facebook</button>
+    <div className="separator">ou usa o teu email</div>
+    <form onSubmit={handleEmail}>
+      <label>Email<input type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="nome@empresa.com" /></label>
+      <label>Palavra-passe<input type="password" autoComplete={mode === "signin" ? "current-password" : "new-password"} minLength={6} required value={password} onChange={e => setPassword(e.target.value)} placeholder="Mínimo de 6 caracteres" /></label>
+      <button className="auth-submit" type="submit" disabled={busy}>{busy ? "A processar…" : mode === "signin" ? "Entrar com email" : "Criar conta"}</button>
+    </form>
+    <p className="auth-switch">{mode === "signin" ? "Ainda não tens conta?" : "Já tens uma conta?"}{" "}<button className="text-link" onClick={() => { setMode(mode === "signin" ? "signup" : "signin"); setMessage(""); }}>{mode === "signin" ? "Criar conta" : "Iniciar sessão"}</button></p>
+    <p className={isError ? "auth-error" : "auth-notice"} role="status">{message}</p>
+    <p className="auth-foot">Ao continuares, aceitas utilizar a plataforma de acordo com os seus termos. A confirmação de email pode ser exigida pelo sistema.</p>
   </section></main>;
 }
