@@ -58,7 +58,7 @@ export async function submitInquiry(formData: FormData) {
   const initialMessage = [
     `Motivo do contacto: ${reasonLabel}.`,
     `Objectivo / contexto: ${message}`,
-  ].join("\\n\\n");
+  ].join("\n\n");
 
   const { error: inquiryError } = await supabase.from("public_inquiries").insert({
     id: inquiryId,
@@ -91,8 +91,8 @@ export async function submitInquiry(formData: FormData) {
   if (uploaded.length) {
     const fullMessage = [
       initialMessage,
-      `FICHEIROS ANEXADOS (armazenamento privado):\\n${uploaded.map(file => `- ${file.name} | ${file.path} | ${file.size} bytes | ${file.type}`).join("\\n")}`,
-    ].join("\\n\\n");
+      `FICHEIROS ANEXADOS (armazenamento privado):\n${uploaded.map(file => `- ${file.name} | ${file.path} | ${file.size} bytes | ${file.type}`).join("\n")}`,
+    ].join("\n\n");
     const { error: updateError } = await supabase.from("public_inquiries")
       .update({ message: fullMessage })
       .eq("id", inquiryId)
