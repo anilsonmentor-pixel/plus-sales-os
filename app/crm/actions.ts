@@ -129,3 +129,44 @@ export async function updateTaskStatus(formData: FormData) {
   revalidatePath("/crm");
   revalidatePath("/");
 }
+
+export async function createPayment(formData: FormData) {
+  const amount = Number(formData.get("amount") ?? 0);
+  const currency = String(formData.get("currency") ?? "AOA");
+  const method = String(formData.get("method") ?? "");
+  const reference = String(formData.get("reference") ?? "").trim();
+  const contactId = String(formData.get("contact_id") ?? "").trim();
+  if (!Number.isFinite(amount) || amount <= 0 || !["AOA", "USD", "EUR"].includes(currency) ||
+      !["multicaixa_express", "bank_transfer", "visa", "mastercard", "other"].includes(method)) {
+    redirect("/crm?error=payment");
+  }
+
+  const { supabase, organizationId } = await getWorkspace();
+  const { error } = await supabase.from("payments").insert({
+    organization_id: organizationId,
+    contact_id: contactId || null,
+    amount,
+    currency,
+    method,
+    reference: reference || null,
+    status: "pending",
+  });
+  if (error) redirect("/crm?error=payment_permission");
+  revalidatePath("/crm");
+  revalidatePath("/");
+  redirect("/crm?success=payment");
+}
+
+export async function updatePaymentStatus(formData: FormData) {
+  const id = String(formData.get("id") ?? "");
+  const status = String(formData.get("status") ?? "");
+  if (!id || !["pending", "under_review", "confirmed", "rejected", "refunded"].includes(status)) redirect("/crm?error=payment");
+  const { supabase, organizationId } = await getWorkspace();
+  const { error } = await supabase.from("payments").update({
+    status,
+    paid_at: status === "confirmed" ? new Date().toISOString() : null,
+  }).eq("id", id).eq("organization_id", organizationId);
+  if (error) redirect("/crm?error=payment_permission");
+  revalidatePath("/crm");
+  revalidatePath("/");
+}
