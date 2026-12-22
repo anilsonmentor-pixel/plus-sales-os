@@ -43,11 +43,11 @@ export default async function CRMPage({ searchParams }: { searchParams: Promise<
     const markerIndex = inquiry.message.indexOf(marker);
     const message = markerIndex >= 0 ? inquiry.message.slice(0, markerIndex).trim() : inquiry.message;
     const attachmentSection = markerIndex >= 0 ? inquiry.message.slice(markerIndex + marker.length) : "";
-    const attachmentLines = Array.from(attachmentSection.matchAll(/^- (.+?) \\| (.+?) \\| (\\d+) bytes \\| ([^\\r\\n]+)$/gm));
+    const attachmentLines = Array.from(attachmentSection.matchAll(/^- (.+?) \| (.+?) \| (\d+) bytes \| ([^\r\n]+)$/gm));
     const attachments = await Promise.all(attachmentLines.map(async match => {
       const [, name, path, size, type] = match;
       const { data, error } = await supabase.storage.from("client-briefs").createSignedUrl(path.trim(), 15 * 60);
-      return { name: name.trim(), size: Number(size), type: type.trim(), url: error ? null : data.signedUrl };
+      return { name: name.trim(), size: Number(size), type: type.trim(), url: error || !data ? null : data.signedUrl };
     }));
     return [inquiry.id, { message, attachments }] as const;
   }));
