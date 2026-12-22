@@ -8,8 +8,10 @@ export async function middleware(request: NextRequest) {
   const isOnboarding = pathname.startsWith("/onboarding");
   const isPlans = pathname.startsWith("/planos");
   const isPublicInquiry = pathname.startsWith("/solicitar-orcamento");
+  const publicPrefixes = ["/produto", "/solucoes", "/precos", "/sobre", "/contacto"];
+  const isPublicPage = publicPrefixes.some((prefix) => pathname === prefix || pathname.startsWith(prefix + "/"));
 
-  if (pathname === "/" || isAuthRoute || isPublicInquiry) return NextResponse.next({ request });
+  if (pathname === "/" || isAuthRoute || isPublicInquiry || isPublicPage) return NextResponse.next({ request });
 
   let response = NextResponse.next({ request });
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
