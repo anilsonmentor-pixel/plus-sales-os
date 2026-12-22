@@ -2,8 +2,6 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 
-const money = (amount: number) => new Intl.NumberFormat("pt-AO", { style: "currency", currency: "AOA", maximumFractionDigits: 0 }).format(amount);
-
 export default async function Home() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -19,17 +17,25 @@ export default async function Home() {
   if (!membership) redirect("/onboarding");
   const org = Array.isArray(membership.organizations) ? membership.organizations[0] : membership.organizations;
 
-  const [{ data: contacts }, { data: deals }, { data: payments }, { data: tasks }] = await Promise.all([
+  const [{ data: contacts }, { data: deals }, { data: payments }, { data: tasks }, { count: openDealCount }] = await Promise.all([
     supabase.from("contacts").select("id,status").eq("organization_id", membership.organization_id),
     supabase.from("deals").select("id,title,amount,currency,stage").eq("organization_id", membership.organization_id).order("created_at", { ascending: false }).limit(5),
-    supabase.from("payments").select("amount").eq("organization_id", membership.organization_id).eq("status", "confirmed"),
+    supabase.from("payments").select("amount,currency").eq("organization_id", membership.organization_id).eq("status", "confirmed"),
     supabase.from("tasks").select("id,title,due_at,status").eq("organization_id", membership.organization_id).neq("status", "done").order("due_at", { ascending: true }).limit(5),
+    supabase.from("deals").select("id", { count: "exact", head: true }).eq("organization_id", membership.organization_id).neq("stage", "won").neq("stage", "lost"),
   ]);
 
   const contactRows = contacts ?? [];
   const dealRows = deals ?? [];
-  const paymentTotal = (payments ?? []).reduce((sum, payment) => sum + Number(payment.amount), 0);
-  const openDeals = dealRows.filter(deal => !["won", "lost"].includes(deal.stage));
+  const paymentTotals = (payments ?? []).reduce<Record<string, number>>((totals, payment) => {
+    const currency = payment.currency ?? "AOA";
+    totals[currency] = (totals[currency] ?? 0) + Number(payment.amount);
+    return totals;
+  }, {});
+  const paymentSummary = ["AOA", "USD", "EUR"]
+    .filter(currency => paymentTotals[currency] > 0)
+    .map(currency => new Intl.NumberFormat("pt-PT", { style: "currency", currency, maximumFractionDigits: 0 }).format(paymentTotals[currency]))
+    .join(" · ") || "0 AOA";
   const displayName = user.user_metadata?.full_name ?? user.email ?? "Utilizador";
   const dateLabel = new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
 
@@ -42,8 +48,8 @@ export default async function Home() {
       <div className="metrics">
         <article className="metric"><div className="metric-top"><span>Leads</span><span className="metric-icon">↗</span></div><strong>{contactRows.filter(c=>c.status==="lead").length}</strong><small>Contactos em fase de lead</small></article>
         <article className="metric"><div className="metric-top"><span>Contactos</span><span className="metric-icon">♙</span></div><strong>{contactRows.length}</strong><small>Registos na base de clientes</small></article>
-        <article className="metric"><div className="metric-top"><span>Oportunidades abertas</span><span className="metric-icon">◫</span></div><strong>{openDeals.length}</strong><small>Últimas cinco oportunidades</small></article>
-        <article className="metric"><div className="metric-top"><span>Receita confirmada</span><span className="metric-icon">Kz</span></div><strong className="metric-money">{money(paymentTotal)}</strong><small>Pagamentos confirmados</small></article>
+        <article className="metric"><div className="metric-top"><span>Oportunidades abertas</span><span className="metric-icon">◫</span></div><strong>{openDealCount ?? 0}</strong><small>Últimas cinco oportunidades</small></article>
+        <article className="metric"><div className="metric-top"><span>Receita confirmada</span><span className="metric-icon">Kz</span></div><strong className="metric-money">{paymentSummary}</strong><small>Pagamentos confirmados</small></article>
       </div>
       <div className="lower"><article className="panel pipeline"><div className="panel-head"><div><h2>Pipeline de vendas</h2><p>Oportunidades recentes</p></div><Link href="/crm">Abrir CRM ↗</Link></div>{dealRows.length ? <div className="dash-deals">{dealRows.map(d=><div className="dash-deal" key={d.id}><div><b>{d.title}</b><small>{({new:"Novo",qualified:"Qualificado",proposal:"Proposta",negotiation:"Negociação",won:"Ganho",lost:"Perdido"} as Record<string,string>)[d.stage] ?? d.stage}</small></div><strong>{new Intl.NumberFormat("pt-PT",{style:"currency",currency:d.currency==="AOA"?"AOA":d.currency,maximumFractionDigits:0}).format(Number(d.amount))}</strong></div>)}</div>:<div className="empty"><div className="empty-icon">◫</div><b>Ainda não existem oportunidades</b><p>Adiciona o primeiro negócio para acompanhares o pipeline.</p><Link className="outline action-link" href="/crm">＋ Adicionar oportunidade</Link></div>}</article><article className="panel tasks"><div className="panel-head"><div><h2>Próximas tarefas</h2><p>O que precisa da tua atenção</p></div><Link href="/crm">Ver CRM ↗</Link></div>{tasks?.length ? <div className="dash-tasks">{tasks.map(t=><div className="dash-task" key={t.id}><span className="task-dot"/><div><b>{t.title}</b><small>{t.due_at ? new Date(t.due_at).toLocaleString("pt-PT") : "Sem data definida"}</small></div></div>)}</div>:<div className="task-empty"><span>✓</span><p>Sem tarefas pendentes.</p></div>}<Link className="outline full action-link" href="/crm">Abrir gestão comercial</Link></article></div>
       <footer>+SALES OS <span>MARKETING & CRESCIMENTO EMPRESARIAL</span><span>Versão 0.2.0 · CRM activo</span></footer>
