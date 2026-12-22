@@ -39,7 +39,8 @@ begin
   select p.id,p.contact_id,p.amount,p.currency,p.status
   into proposal_row
   from public.proposals p
-  where p.id = target_proposal_id and p.organization_id = target_organization_id;
+  where p.id = target_proposal_id and p.organization_id = target_organization_id
+  for update;
 
   if not found or proposal_row.status <> 'accepted' then raise exception 'Proposal is not accepted'; end if;
   if proposal_row.currency <> payment_currency then raise exception 'Payment currency does not match proposal'; end if;
@@ -111,7 +112,8 @@ begin
   if next_status = 'confirmed' then
     select p.id,p.amount,p.currency,p.status into proposal_row
     from public.proposals p
-    where p.id = payment_row.proposal_id and p.organization_id = target_organization_id;
+    where p.id = payment_row.proposal_id and p.organization_id = target_organization_id
+    for update;
     if not found or proposal_row.status <> 'accepted' then raise exception 'Payment proposal is not accepted'; end if;
     if proposal_row.currency <> payment_row.currency then raise exception 'Payment currency does not match proposal'; end if;
 
