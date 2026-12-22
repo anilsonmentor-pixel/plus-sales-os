@@ -2,15 +2,21 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 export async function middleware(request: NextRequest) {
-  // Homepage is public and static; avoid a Supabase auth round-trip.
-  if (request.nextUrl.pathname === "/") return NextResponse.next({ request });
+  const pathname = request.nextUrl.pathname;
+  const isLogin = pathname.startsWith("/login");
+  const isAuthRoute = pathname.startsWith("/auth/");
+  const isOnboarding = pathname.startsWith("/onboarding");
+  const isPlans = pathname.startsWith("/planos");
+  const isPublicInquiry = pathname.startsWith("/solicitar-orcamento");
+
+  if (pathname === "/" || isAuthRoute || isPublicInquiry) return NextResponse.next({ request });
 
   let response = NextResponse.next({ request });
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!supabaseUrl || !supabaseKey) {
-    if (request.nextUrl.pathname === "/login" || request.nextUrl.pathname === "/") return response;
+    if (isLogin) return response;
     return NextResponse.redirect(new URL("/login?error=configuration", request.url));
   }
 
@@ -26,19 +32,56 @@ export async function middleware(request: NextRequest) {
   });
 
   const { data, error } = await supabase.auth.getClaims();
-  const isLogin = request.nextUrl.pathname.startsWith("/login");
-  const isPublicHome = request.nextUrl.pathname === "/";
-  const isAuthRoute = request.nextUrl.pathname.startsWith("/auth/");
-  if ((!data?.claims || error) && !isLogin && !isAuthRoute && !isPublicHome) {
+  const claims = data?.claims as { sub?: string } | undefined;
+
+  if ((!claims?.sub || error) && !isLogin) {
     const url = new URL("/login", request.url);
-    url.searchParams.set("next", request.nextUrl.pathname + request.nextUrl.search);
+    url.searchParams.set("next", pathname + request.nextUrl.search);
     return NextResponse.redirect(url);
   }
-  if (data?.claims && isLogin) {
-    const next = request.nextUrl.searchParams.get("next");
-    const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
-    return NextResponse.redirect(new URL(safeNext, request.url));
+
+  if (claims?.sub && isLogin) {
+    return NextResponse.redirect(new URL("/dashboard", request.url));
   }
+
+  if (!claims?.sub || isOnboarding || isPlans) return response;
+
+  const { data: membership, error: membershipError } = await supabase
+    .from("organization_members")
+    .select("organization_id")
+    .eq("user_id", claims.sub)
+    .limit(1)
+    .maybeSingle();
+
+  if (membershipError) {
+    return NextResponse.redirect(new URL("/planos?error=workspace", request.url));
+  }
+  if (!membership) {
+    return NextResponse.redirect(new URL("/onboarding", request.url));
+  }
+
+  const { data: subscription, error: subscriptionError } = await supabase
+    .from("organization_subscriptions")
+    .select("plan_key,status,trial_ends_at,current_period_end")
+    .eq("organization_id", membership.organization_id)
+    .maybeSingle();
+
+  if (subscriptionError || !subscription) {
+    return NextResponse.redirect(new URL("/planos", request.url));
+  }
+
+  const now = Date.now();
+  const trialValid = subscription.plan_key === "free_trial"
+    && subscription.status === "trialing"
+    && !!subscription.trial_ends_at
+    && new Date(subscription.trial_ends_at).getTime() > now;
+  const paidValid = subscription.status === "active"
+    && (!subscription.current_period_end || new Date(subscription.current_period_end).getTime() > now);
+
+  if (!trialValid && !paidValid) {
+    return NextResponse.redirect(new URL("/planos?expired=1", request.url));
+  }
+
   return response;
 }
 

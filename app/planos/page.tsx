@@ -1,0 +1,101 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import { startFreeTrial } from "./actions";
+import "./planos.css";
+
+type SearchParams = Promise<{ expired?: string; error?: string }>;
+
+export default async function PlansPage({ searchParams }: { searchParams: SearchParams }) {
+  const params = await searchParams;
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/login");
+
+  const { data: membership } = await supabase
+    .from("organization_members")
+    .select("organization_id,role,organizations(name)")
+    .eq("user_id", user.id)
+    .limit(1)
+    .maybeSingle();
+
+  if (!membership) redirect("/onboarding");
+
+  const { data: subscription } = await supabase
+    .from("organization_subscriptions")
+    .select("plan_key,status,trial_started_at,trial_ends_at,current_period_end")
+    .eq("organization_id", membership.organization_id)
+    .maybeSingle();
+
+  const org = Array.isArray(membership.organizations) ? membership.organizations[0] : membership.organizations;
+  const trialActive = subscription?.plan_key === "free_trial"
+    && subscription.status === "trialing"
+    && !!subscription.trial_ends_at
+    && new Date(subscription.trial_ends_at).getTime() > Date.now();
+
+  if (subscription?.status === "active" && (!subscription.current_period_end || new Date(subscription.current_period_end).getTime() > Date.now())) {
+    redirect("/dashboard");
+  }
+
+  const date = subscription?.trial_ends_at
+    ? new Intl.DateTimeFormat("pt-PT", { dateStyle: "long", timeStyle: "short" }).format(new Date(subscription.trial_ends_at))
+    : null;
+
+  const errorMessages: Record<string, string> = {
+    owner: "Apenas o proprietário do espaço pode ativar o período experimental.",
+    used: "Este espaço já utilizou o período experimental. Escolhe um plano pago para continuar.",
+    start: "Não foi possível ativar o período experimental. Tenta novamente.",
+    workspace: "Não foi possível verificar o teu espaço de trabalho.",
+  };
+
+  return <main className="plans-page">
+    <header className="plans-top">
+      <Link href="/" className="plans-brand"><span className="plans-mark">+</span>VENDAS</Link>
+      <span>PLANOS &amp; SUBSCRIÇÃO</span>
+      <form action="/auth/signout" method="post"><button type="submit">Terminar sessão</button></form>
+    </header>
+
+    <section className="plans-intro">
+      <p className="plans-eyebrow">O PRÓXIMO PASSO DA TUA OPERAÇÃO</p>
+      <h1>Escolhe como queres<br/><em>fazer crescer o negócio.</em></h1>
+      <p>O teu espaço {org?.name ? <strong>{org.name}</strong> : ""} está preparado. Seleciona o período experimental ou consulta as opções de subscrição.</p>
+    </section>
+
+    {params.expired === "1" && <div className="plans-alert">O período de acesso terminou. Os teus dados continuam guardados; seleciona uma subscrição para voltar a utilizar o workspace.</div>}
+    {params.error && <div className="plans-alert">{errorMessages[params.error] ?? "Ocorreu um problema. Tenta novamente."}</div>}
+
+    <section className="plans-grid">
+      <article className="plan-card plan-trial">
+        <div className="plan-card-head"><span className="plan-label">EXPERIMENTA</span><span className="plan-tag">14 DIAS</span></div>
+        <h2>Free Trial</h2>
+        <p className="plan-price">Grátis <small>/ 14 dias</small></p>
+        <p className="plan-description">Experimenta o workspace +VENDAS durante duas semanas, sem cobrança nesta fase.</p>
+        <ul>
+          <li>14 dias de acesso experimental</li>
+          <li>Workspace e ferramentas disponíveis</li>
+          <li>Sem cobrança automática</li>
+          <li>Os teus dados permanecem guardados após o fim do trial</li>
+        </ul>
+        {trialActive ? <div className="trial-running"><strong>Período experimental activo</strong><span>Termina em {date}</span><Link href="/dashboard">Entrar no workspace ↗</Link></div>
+          : subscription?.plan_key === "free_trial" ? <div className="trial-running expired"><strong>Trial terminado</strong><span>Terminou em {date}</span><span>Este espaço não pode iniciar outro trial.</span></div>
+          : <form action={startFreeTrial}><button className="plan-cta" type="submit" disabled={membership.role !== "owner"}>Activar 14 dias grátis <span>↗</span></button>{membership.role !== "owner" && <small className="plan-note">Pede ao proprietário do workspace para ativar o trial.</small>}</form>}
+      </article>
+
+      <article className="plan-card plan-paid">
+        <div className="plan-card-head"><span className="plan-label">CONTINUIDADE</span><span className="plan-tag muted">SUBSCRIÇÃO</span></div>
+        <h2>Planos pagos</h2>
+        <p className="plan-price">À medida <small>/ mensal ou anual</small></p>
+        <p className="plan-description">Continua a utilizar a +VENDAS depois do período experimental, com um plano adequado à tua operação.</p>
+        <ul>
+          <li>Subscrição para manter o acesso</li>
+          <li>Opções de pagamento a definir</li>
+          <li>Histórico e dados do workspace preservados</li>
+          <li>Ativação após confirmação do pagamento</li>
+        </ul>
+        <div className="payment-unavailable"><strong>Pagamentos online ainda não ligados</strong><span>Não vamos simular uma cobrança. A ligação ao gateway e os preços precisam de ser configurados antes de aceitar pagamentos.</span></div>
+      </article>
+    </section>
+
+    <footer className="plans-footer"><span>+VENDAS WORKSPACE</span><span>ACESSO SEGURO · ANGOLA</span></footer>
+  </main>;
+}

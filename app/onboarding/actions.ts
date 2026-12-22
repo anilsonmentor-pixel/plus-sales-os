@@ -24,7 +24,6 @@ export async function createWorkspace(formData: FormData) {
   });
   if (error) redirect("/onboarding?error=workspace");
 
-  // Store this lightweight onboarding preference on the user's own profile.
   await supabase.auth.updateUser({ data: { onboarding_intent: intent } });
-  redirect("/dashboard");
+  redirect("/planos");
 }
