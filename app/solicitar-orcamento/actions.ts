@@ -34,7 +34,7 @@ export async function submitInquiry(formData: FormData) {
   const files = formData.getAll("attachments").filter((value): value is File => value instanceof File && value.size > 0);
   const totalBytes = files.reduce((sum, file) => sum + file.size, 0);
 
-  const validEmail = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   if (fullName.length < 2 || fullName.length > 120 || !validEmail || email.length > 254 ||
       phone.length > 40 || !reasonLabel || service.length < 2 || service.length > 100 ||
       message.length < 10 || message.length > 1600 || files.length > MAX_FILES ||
@@ -61,8 +61,8 @@ export async function submitInquiry(formData: FormData) {
   const fullMessage = [
     `Motivo do contacto: ${reasonLabel}.`,
     `Objectivo / contexto: ${message}`,
-    uploaded.length ? `\\nFICHEIROS ANEXADOS (armazenamento privado):\\n${uploaded.map(file => `- ${file.name} | ${file.path} | ${file.size} bytes | ${file.type}`).join("\\n")}` : "",
-  ].filter(Boolean).join("\\n\\n");
+    uploaded.length ? `\nFICHEIROS ANEXADOS (armazenamento privado):\n${uploaded.map(file => `- ${file.name} | ${file.path} | ${file.size} bytes | ${file.type}`).join("\n")}` : "",
+  ].filter(Boolean).join("\n\n");
 
   const { error } = await supabase.from("public_inquiries").insert({
     id: inquiryId,
