@@ -16,7 +16,7 @@
 .crm-payment-form{margin-bottom:20px}.payment-status{display:flex;align-items:center;gap:5px}.payment-status select{border:1px solid #e3e3e6;border-radius:5px;padding:7px;font-size:9px;background:#fff}.payment-readonly{font-size:11px;color:#777;background:#f7f7f8;padding:12px;border-radius:7px}
 
 
-/* +SALES visual refresh — energetic, premium, high-contrast */
+/* +VENDAS visual refresh — energetic, premium, high-contrast */
 :root{
   --ink:#111827;--muted:#68738a;--line:#e5e9f2;--red:#f04452;
   --bg:#f3f5fb;--white:#fff;--accent:#ff5b4d;--violet:#7657f6;
@@ -112,9 +112,9 @@ footer span{color:#929bad}
 @media(max-width:480px){.crm-top nav{gap:9px}.crm-top nav a,.crm-top nav button{font-size:10px}.crm-brand{font-size:19px}}
 
 
-/* +SALES OS — interactive product experience */
+/* +VENDAS OS — interactive product experience */
 
-/* +SALES OS product-led landing */
+/* +VENDAS OS product-led landing */
 .site-home{--red:#ed1c2e;--ink:#15171c;background:#f7f7f5;color:var(--ink);min-height:100vh;overflow:hidden}.site-home a{text-decoration:none;color:inherit}.site-home button{font:inherit;cursor:pointer}
 .site-home .home-nav{height:80px;padding:0 max(5vw,calc((100vw - 1320px)/2));display:flex;align-items:center;justify-content:space-between;background:#f7f7f5;border-bottom:1px solid #e6e6e3;position:relative;z-index:3}
 .home-brand{font-size:22px;font-weight:900;letter-spacing:2px;line-height:1}.home-brand>span{color:var(--red)}.home-brand small{display:block;font-size:7px;letter-spacing:2px;color:#898c92;margin-top:7px}.home-nav nav{display:flex;gap:32px}.home-nav nav a,.home-signin{font-size:10px;color:#60646c;font-weight:700}.home-nav-right{display:flex;align-items:center;gap:20px}.home-nav-cta,.home-primary{display:inline-flex;gap:22px;align-items:center;background:var(--red);color:#fff!important;padding:14px 17px;font-size:9px;font-weight:850;border-radius:3px}.home-hero{max-width:1320px;margin:auto;padding:85px 35px 72px;display:grid;grid-template-columns:.82fr 1.18fr;gap:5%;align-items:center;min-height:670px}
@@ -142,7 +142,7 @@ footer span{color:#929bad}
 @media(max-width:900px){.marketing-filters{grid-template-columns:1fr 1fr}.marketing-filters label:first-child{grid-column:1/-1}}
 @media(max-width:520px){.marketing-filters{grid-template-columns:1fr}.marketing-filters label:first-child{grid-column:auto}}
 
-/* +SALES agency positioning */
+/* +VENDAS agency positioning */
 .agency-home{--a-red:#ed3548;--a-ink:#171a24;background:#f7f7f5;color:var(--a-ink);min-height:100vh;overflow:hidden}
 .agency-home a{text-decoration:none;color:inherit}
 .agency-nav{height:82px;padding:0 max(5vw,calc((100vw - 1320px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e6e6e3;gap:22px}
