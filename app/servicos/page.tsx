@@ -22,7 +22,7 @@ const packages = [
 
 export default function ServicesPage() {
   return <main className="sales-services">
-    <header className="ss-nav"><Link href="/" className="ss-logo"><span>+</span>SALES</Link><nav className="ss-actions"><Link href="/#servicos">Áreas de serviço</Link><Link href="/#pacotes">Pacotes</Link><Link href="/login">Área interna ↗</Link></nav></header>
+    <header className="ss-nav"><Link href="/" className="ss-logo"><span className="brand-symbol" aria-hidden="true"><i/><b/><em/></span>+VENDAS</Link><nav className="ss-actions"><Link href="/#servicos">Áreas de serviço</Link><Link href="/#pacotes">Pacotes</Link><Link href="/login">Área interna ↗</Link></nav></header>
     <section className="ss-hero"><p className="ss-kicker">+VENDAS / BUSINESS &amp; TECHNOLOGY SOLUTIONS</p><h1>Tecnologia e marketing<br/><em>para fazer avançar.</em></h1><p>Apoiamos pequenas empresas a melhorar a sua presença digital, organizar vendas e acompanhar o desempenho do negócio.</p><a href="#ofertas" className="ss-button">Explorar serviços ↓</a> <Link href="/solicitar-orcamento" className="ss-button">Solicitar orçamento ↗</Link></section>
     <section className="ss-content" id="ofertas"><p className="ss-kicker">AS NOSSAS ÁREAS</p><h2>Serviços empresariais</h2><p>O âmbito, os prazos e os entregáveis são confirmados antes de qualquer trabalho começar.</p>
     <div className="ss-grid">{services.map(s=><article key={s.n}><small>{s.n} / SERVIÇO</small><h3>{s.title}</h3><p>{s.text}</p><div className="ss-output"><b>ENTREGA</b><br/>{s.output}</div><Link href="/solicitar-orcamento" className="ss-service-link">Pedir este serviço ↗</Link></article>)}</div></section>
