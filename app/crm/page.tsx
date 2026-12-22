@@ -57,7 +57,7 @@ export default async function CRMPage({ searchParams }: { searchParams: Promise<
   }
   const financeRows = Array.from(financeMap.values());
   return <main className="crm-shell">
-    <header className="crm-top"><Link href="/" className="crm-brand"><span>+</span>SALES <small>OS</small></Link><nav><Link href="/dashboard">Visão geral</Link><Link className="selected" href="/crm">CRM</Link><form action="/auth/signout" method="post"><button type="submit">Sair</button></form></nav></header>
+    <header className="crm-top"><Link href="/" className="crm-brand"><span className="brand-symbol" aria-hidden="true"><i/><b/><em/></span>+VENDAS <small>OS</small></Link><nav><Link href="/dashboard">Visão geral</Link><Link className="selected" href="/crm">CRM</Link><form action="/auth/signout" method="post"><button type="submit">Sair</button></form></nav></header>
     <section className="crm-content">
       <div className="crm-heading"><div><p className="eyebrow">GESTÃO COMERCIAL</p><h1>CRM<span>.</span></h1><p className="sub">Contactos, oportunidades e evolução das vendas num só lugar.</p></div><Link className="crm-back" href="/dashboard">← Painel</Link></div>
       {params.success && <p className="crm-alert success">{params.success === "contact" ? "Contacto criado." : params.success === "task" ? "Tarefa criada." : params.success === "payment" ? "Pagamento registado para validação." : params.success === "inquiry" ? "Pedido convertido em lead no CRM (ou contacto já existente associado)." : "Oportunidade criada."}</p>}
