@@ -160,33 +160,32 @@ export async function createPayment(formData: FormData) {
   const currency = String(formData.get("currency") ?? "AOA");
   const method = String(formData.get("method") ?? "");
   const reference = String(formData.get("reference") ?? "").trim();
-  const contactId = String(formData.get("contact_id") ?? "").trim();
+  const proposalId = String(formData.get("proposal_id") ?? "");
   if (!Number.isFinite(amount) || amount <= 0 || !["AOA", "USD", "EUR"].includes(currency) ||
       !["multicaixa_express", "bank_transfer", "visa", "mastercard", "other"].includes(method) ||
-      reference.length > 120) {
+      reference.length > 120 || !/^[0-9a-f-]{36}$/i.test(proposalId)) {
     redirect("/crm?error=payment");
   }
-
   const { supabase, organizationId, role } = await getWorkspace();
   if (role !== "owner" && role !== "admin") redirect("/crm?error=payment_permission");
-  if (!(await contactBelongsToWorkspace(supabase, contactId, organizationId))) {
-    redirect("/crm?error=contact");
-  }
+  const { data: proposal } = await supabase.from("proposals")
+    .select("id,contact_id,amount,currency,status")
+    .eq("id", proposalId).eq("organization_id", organizationId).maybeSingle();
+  if (!proposal || proposal.status !== "accepted" || proposal.currency !== currency) redirect("/crm?error=payment_proposal");
+  const { data: existing, error: lookupError } = await supabase.from("payments")
+    .select("amount,status").eq("proposal_id", proposalId).eq("organization_id", organizationId);
+  if (lookupError) redirect("/crm?error=payment");
+  const allocated = (existing ?? []).filter(p => !["rejected","refunded"].includes(p.status)).reduce((sum,p)=>sum+Number(p.amount),0);
+  const remaining = Number(proposal.amount) - allocated;
+  if (amount > remaining + 0.0001) redirect("/crm?error=payment_exceeds");
   const { error } = await supabase.from("payments").insert({
-    organization_id: organizationId,
-    contact_id: contactId || null,
-    amount,
-    currency,
-    method,
-    reference: reference || null,
-    status: "pending",
+    organization_id: organizationId, contact_id: proposal.contact_id, proposal_id: proposalId,
+    amount, currency, method, reference: reference || null, status: "pending",
   });
-  if (error) redirect("/crm?error=payment_permission");
-  revalidatePath("/crm");
-  revalidatePath("/");
+  if (error) redirect("/crm?error=payment");
+  revalidatePath("/crm"); revalidatePath("/dashboard");
   redirect("/crm?success=payment");
 }
-
 export async function updatePaymentStatus(formData: FormData) {
   const id = String(formData.get("id") ?? "");
   const status = String(formData.get("status") ?? "");
