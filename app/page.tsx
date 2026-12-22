@@ -1,29 +1,51 @@
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 
-const navigation = ["Visão geral", "CRM", "Pipeline", "Marketing", "Redes sociais", "Conteúdos IA", "Automações", "Analytics", "Clientes & pagamentos", "Definições"];
-const metrics = [{label:"Leads",value:"—",note:"A ligar ao CRM"},{label:"Clientes",value:"—",note:"A ligar ao CRM"},{label:"Oportunidades",value:"—",note:"Pipeline comercial"},{label:"Receita",value:"—",note:"Pagamentos por validar"}];
+const money = (amount: number) => new Intl.NumberFormat("pt-AO", { style: "currency", currency: "AOA", maximumFractionDigits: 0 }).format(amount);
+
 export default async function Home() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
-  const { data: memberships, error } = await supabase
+
+  const { data: membership, error: memberError } = await supabase
     .from("organization_members")
     .select("organization_id, role, organizations(name)")
     .eq("user_id", user.id)
-    .limit(1);
-  if (error) throw new Error("Não foi possível carregar o espaço de trabalho.");
-  if (!memberships?.length) redirect("/onboarding");
-  const membership = memberships[0];
-  const organization = Array.isArray(membership.organizations) ? membership.organizations[0] : membership.organizations;
+    .limit(1)
+    .maybeSingle();
+  if (memberError) throw new Error("Não foi possível carregar o espaço de trabalho.");
+  if (!membership) redirect("/onboarding");
+  const org = Array.isArray(membership.organizations) ? membership.organizations[0] : membership.organizations;
+
+  const [{ data: contacts }, { data: deals }, { data: payments }, { data: tasks }] = await Promise.all([
+    supabase.from("contacts").select("id,status").eq("organization_id", membership.organization_id),
+    supabase.from("deals").select("id,title,amount,currency,stage").eq("organization_id", membership.organization_id).order("created_at", { ascending: false }).limit(5),
+    supabase.from("payments").select("amount").eq("organization_id", membership.organization_id).eq("status", "confirmed"),
+    supabase.from("tasks").select("id,title,due_at,status").eq("organization_id", membership.organization_id).neq("status", "done").order("due_at", { ascending: true }).limit(5),
+  ]);
+
+  const contactRows = contacts ?? [];
+  const dealRows = deals ?? [];
+  const paymentTotal = (payments ?? []).reduce((sum, payment) => sum + Number(payment.amount), 0);
+  const openDeals = dealRows.filter(deal => !["won", "lost"].includes(deal.stage));
+  const displayName = user.user_metadata?.full_name ?? user.email ?? "Utilizador";
+  const dateLabel = new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
+
   return <main className="shell">
-    <aside className="sidebar"><a className="brand" href="#"><span>+</span>SALES<small>OS · WORKSPACE</small></a><div className="workspace"><span className="avatar">S</span><div><b>{organization?.name ?? "Minha empresa"}</b><small>Espaço de trabalho</small></div><span className="chevron">⌄</span></div><p className="nav-label">WORKSPACE</p><nav>{navigation.map((item,i)=><a className={i===0?"active":""} href="#" key={item}><span className="nav-icon">{["⌂","▦","◫","✳","◎","✎","↗","▥","◷","⚙"][i]}</span>{item}{i===4||i===6?<i className="soon">breve</i>:null}</a>)}</nav><div className="sidebar-bottom"><div className="help">Precisas de ajuda?<small>Centro de suporte +SALES</small></div><div className="profile"><span className="avatar red">A</span><div><b>{user.user_metadata?.full_name ?? user.email ?? "Utilizador"}</b><small>Plano de demonstração</small></div><span>•••</span></div></div></aside>
-    <section className="main"><header><div className="crumb">Workspace <span>/</span> Visão geral</div><div className="header-actions"><form action="/auth/signout" method="post"><button type="submit" aria-label="Terminar sessão">Sair</button></form><button aria-label="Pesquisar">⌕</button><button aria-label="Notificações">♧</button><span className="avatar red">A</span></div></header>
-      <div className="content"><div className="welcome"><div><p className="eyebrow">SEGUNDA-FEIRA · PAINEL DE CONTROLO</p><h1>Visão geral<span>.</span></h1><p className="sub">Acompanha o crescimento do teu negócio num só lugar.</p></div><button className="primary">＋ Nova atividade</button></div>
-      <div className="notice"><span>✦</span><div><b>O teu espaço de trabalho está pronto para configurar.</b><p>Conecta o CRM e as fontes de dados para começares a acompanhar resultados reais.</p></div><span className="notice-tag">CONFIGURAÇÃO INICIAL</span></div>
-      <div className="section-head"><div><h2>Indicadores principais</h2><p>Resumo do desempenho comercial</p></div><button className="period">Últimos 30 dias　⌄</button></div>
-      <div className="metrics">{metrics.map((m,i)=><article className="metric" key={m.label}><div className="metric-top"><span>{m.label}</span><span className="metric-icon">{["↗","♙","◫","Kz"][i]}</span></div><strong>{m.value}</strong><small>{m.note}</small></article>)}</div>
-      <div className="lower"><article className="panel pipeline"><div className="panel-head"><div><h2>Pipeline de vendas</h2><p>Oportunidades por etapa</p></div><a href="#">Abrir CRM ↗</a></div><div className="empty"><div className="empty-icon">◫</div><b>Ainda não existem oportunidades</b><p>Adiciona o primeiro lead para começares a gerir o teu pipeline.</p><button className="outline">＋ Adicionar lead</button></div></article><article className="panel tasks"><div className="panel-head"><div><h2>Próximas tarefas</h2><p>O que precisa da tua atenção</p></div><a href="#">Ver todas ↗</a></div><div className="task-empty"><span>✓</span><p>Sem tarefas agendadas.</p></div><button className="outline full">＋ Criar tarefa</button></article></div>
-      <footer>+SALES OS <span>MARKETING & CRESCIMENTO EMPRESARIAL</span><span>Versão 0.1.0 · Ambiente de demonstração</span></footer>
+    <aside className="sidebar"><Link className="brand" href="/"><span>+</span>SALES<small>OS · WORKSPACE</small></Link><div className="workspace"><span className="avatar">S</span><div><b>{org?.name ?? "Minha empresa"}</b><small>Espaço de trabalho</small></div><span className="chevron">⌄</span></div><p className="nav-label">WORKSPACE</p><nav><Link className="active" href="/"><span className="nav-icon">⌂</span>Visão geral</Link><Link href="/crm"><span className="nav-icon">▦</span>CRM</Link><Link href="/crm"><span className="nav-icon">◫</span>Pipeline</Link><span className="nav-disabled"><span className="nav-icon">✳</span>Marketing <i className="soon">breve</i></span><span className="nav-disabled"><span className="nav-icon">◎</span>Redes sociais <i className="soon">breve</i></span><span className="nav-disabled"><span className="nav-icon">✎</span>Conteúdos IA <i className="soon">breve</i></span><span className="nav-disabled"><span className="nav-icon">↗</span>Automações <i className="soon">breve</i></span><span className="nav-disabled"><span className="nav-icon">▥</span>Analytics <i className="soon">breve</i></span><span className="nav-disabled"><span className="nav-icon">◷</span>Pagamentos <i className="soon">breve</i></span></nav><div className="sidebar-bottom"><div className="help">Precisas de ajuda?<small>Centro de suporte +SALES</small></div><div className="profile"><span className="avatar red">S</span><div><b>{displayName}</b><small>{membership.role}</small></div><span>•••</span></div></div></aside>
+    <section className="main"><header><div className="crumb">Workspace <span>/</span> Visão geral</div><div className="header-actions"><form action="/auth/signout" method="post"><button type="submit" aria-label="Terminar sessão">Sair</button></form><span className="avatar red">S</span></div></header>
+      <div className="content"><div className="welcome"><div><p className="eyebrow">{dateLabel.toLocaleUpperCase("pt-PT")}</p><h1>Visão geral<span>.</span></h1><p className="sub">Acompanha o crescimento do teu negócio num só lugar.</p></div><Link className="primary action-link" href="/crm">＋ Gerir CRM</Link></div>
+      <div className="notice"><span>✦</span><div><b>Bem-vindo ao teu espaço {org?.name ?? ""}.</b><p>Os indicadores abaixo são calculados a partir dos dados registados no teu CRM.</p></div><span className="notice-tag">DADOS REAIS</span></div>
+      <div className="section-head"><div><h2>Indicadores principais</h2><p>Resumo do desempenho comercial</p></div></div>
+      <div className="metrics">
+        <article className="metric"><div className="metric-top"><span>Leads</span><span className="metric-icon">↗</span></div><strong>{contactRows.filter(c=>c.status==="lead").length}</strong><small>Contactos em fase de lead</small></article>
+        <article className="metric"><div className="metric-top"><span>Contactos</span><span className="metric-icon">♙</span></div><strong>{contactRows.length}</strong><small>Registos na base de clientes</small></article>
+        <article className="metric"><div className="metric-top"><span>Oportunidades abertas</span><span className="metric-icon">◫</span></div><strong>{openDeals.length}</strong><small>Últimas cinco oportunidades</small></article>
+        <article className="metric"><div className="metric-top"><span>Receita confirmada</span><span className="metric-icon">Kz</span></div><strong className="metric-money">{money(paymentTotal)}</strong><small>Pagamentos confirmados</small></article>
+      </div>
+      <div className="lower"><article className="panel pipeline"><div className="panel-head"><div><h2>Pipeline de vendas</h2><p>Oportunidades recentes</p></div><Link href="/crm">Abrir CRM ↗</Link></div>{dealRows.length ? <div className="dash-deals">{dealRows.map(d=><div className="dash-deal" key={d.id}><div><b>{d.title}</b><small>{({new:"Novo",qualified:"Qualificado",proposal:"Proposta",negotiation:"Negociação",won:"Ganho",lost:"Perdido"} as Record<string,string>)[d.stage] ?? d.stage}</small></div><strong>{new Intl.NumberFormat("pt-PT",{style:"currency",currency:d.currency==="AOA"?"AOA":d.currency,maximumFractionDigits:0}).format(Number(d.amount))}</strong></div>)}</div>:<div className="empty"><div className="empty-icon">◫</div><b>Ainda não existem oportunidades</b><p>Adiciona o primeiro negócio para acompanhares o pipeline.</p><Link className="outline action-link" href="/crm">＋ Adicionar oportunidade</Link></div>}</article><article className="panel tasks"><div className="panel-head"><div><h2>Próximas tarefas</h2><p>O que precisa da tua atenção</p></div><Link href="/crm">Ver CRM ↗</Link></div>{tasks?.length ? <div className="dash-tasks">{tasks.map(t=><div className="dash-task" key={t.id}><span className="task-dot"/><div><b>{t.title}</b><small>{t.due_at ? new Date(t.due_at).toLocaleString("pt-PT") : "Sem data definida"}</small></div></div>)}</div>:<div className="task-empty"><span>✓</span><p>Sem tarefas pendentes.</p></div>}<Link className="outline full action-link" href="/crm">Abrir gestão comercial</Link></article></div>
+      <footer>+SALES OS <span>MARKETING & CRESCIMENTO EMPRESARIAL</span><span>Versão 0.2.0 · CRM activo</span></footer>
       </div></section></main>;
 }
