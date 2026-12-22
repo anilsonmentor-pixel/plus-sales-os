@@ -35,3 +35,9 @@ A imagem/PDF do comprovativo não fica público. Os links de consulta são assin
 - A confirmação deve ocorrer apenas depois de verificar o crédito real na conta, não apenas com base na imagem enviada.
 - Os dados bancários devem pertencer à entidade responsável pela plataforma e ser geridos pelo responsável adulto autorizado.
 - Não colocar credenciais bancárias ou segredos em código, commits, mensagens ou variáveis públicas.
+
+## Conta que valida os pagamentos
+
+A revisão é feita por um **administrador da plataforma**, não pelo proprietário do workspace do cliente. O utilizador autorizado deve receber a claim confiável `app_metadata.platform_role = "admin"` através do processo administrativo seguro do projeto Supabase. Não usar `user_metadata`, pois é editável pelo próprio utilizador. Depois de alterar `app_metadata`, renovar a sessão para o JWT receber a claim.
+
+O acesso à área `/planos/validacao`, a leitura dos comprovativos e a RPC de confirmação verificam essa claim no servidor e nas políticas RLS.
