@@ -52,7 +52,7 @@ export default async function PlansPage({ searchParams }: { searchParams: Search
     <header className="plans-top">
       <Link href="/" className="plans-brand"><span className="plans-mark">+</span>VENDAS</Link>
       <span>PLANOS &amp; SUBSCRIÇÃO</span>
-      <form action="/auth/signout" method="post"><button type="submit">Terminar sessão</button></form>
+      <div className="plans-top-actions">{(membership.role === "owner" || membership.role === "admin") && <Link href="/planos/validacao">Validar pagamentos</Link>}<form action="/auth/signout" method="post"><button type="submit">Terminar sessão</button></form></div>
     </header>
 
     <section className="plans-intro">
@@ -92,7 +92,7 @@ export default async function PlansPage({ searchParams }: { searchParams: Search
           <li>Histórico e dados do workspace preservados</li>
           <li>Ativação após confirmação do pagamento</li>
         </ul>
-        <div className="payment-unavailable"><strong>Pagamentos online ainda não ligados</strong><span>Não vamos simular uma cobrança. A ligação ao gateway e os preços precisam de ser configurados antes de aceitar pagamentos.</span></div>
+        <div className="payment-unavailable"><strong>Pagamento por transferência ou Multicaixa</strong><span>Escolhe o plano, consulta os dados de recebimento e envia o comprovativo para validação administrativa.</span><Link className="plan-cta" href="/planos/pagamento">Continuar para pagamento <span>↗</span></Link></div>
       </article>
     </section>
 
