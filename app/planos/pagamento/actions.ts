@@ -71,23 +71,12 @@ export async function reviewManualPayment(formData: FormData) {
   if(readError||!request||request.status!=="pending")
     redirect("/planos/validacao?error=state");
 
-  const {error:updateError}=await supabase.from("subscription_payment_requests").update({
-    status,reviewed_by:user.id,reviewed_at:new Date().toISOString(),review_note:note||null,
-  }).eq("id",id).eq("organization_id",membership.organization_id).eq("status","pending");
-  if(updateError) redirect("/planos/validacao?error=save");
-
-  if(status==="confirmed") {
-    const now=new Date();
-    const end=new Date(now);
-    end.setDate(end.getDate()+30);
-    const {error:subscriptionError}=await supabase.from("organization_subscriptions").upsert({
-      organization_id:membership.organization_id,plan_key:request.plan_key,status:"active",
-      trial_started_at:null,trial_ends_at:null,current_period_start:now.toISOString(),
-      current_period_end:end.toISOString(),payment_provider:"manual",
-      provider_customer_id:null,provider_subscription_id:null,updated_at:now.toISOString(),
-    },{onConflict:"organization_id"});
-    if(subscriptionError) redirect("/planos/validacao?error=subscription");
-  }
+  const {error:reviewError}=await supabase.rpc("review_subscription_payment_request",{
+    target_request_id:id,
+    approve_payment:status==="confirmed",
+    internal_note:note||null,
+  });
+  if(reviewError) redirect("/planos/validacao?error=review");
 
   revalidatePath("/planos");
   revalidatePath("/planos/validacao");
