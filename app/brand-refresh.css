@@ -267,3 +267,44 @@ body{background:var(--v-paper);color:var(--v-ink)}
 .brand-symbol{background:transparent url('/brand-mark.svg') center/contain no-repeat!important;box-shadow:none!important}
 .brand-symbol:before,.brand-symbol i,.brand-symbol b,.brand-symbol em{display:none!important}
 .brand-symbol{overflow:visible!important}
+
+
+/* SITE-WIDE PRISM PULSE: shared treatment for every existing workspace route */
+:root{color-scheme:light;--red:var(--v-coral);--bg:var(--v-paper);--line:var(--v-line);--muted:var(--v-muted)}
+body{background:var(--v-paper);color:var(--v-ink)}
+.shell,.crm-shell,.sales-services,.quote-page{background:var(--v-paper)!important;color:var(--v-ink)}
+.sidebar{background:linear-gradient(165deg,#101426 0%,#191b38 62%,#292044 100%)!important;border-right:1px solid #ffffff12;box-shadow:12px 0 40px #17152b0c}
+.brand{display:flex;align-items:center;gap:8px;letter-spacing:.04em!important;padding:0 8px!important}
+.brand:before{content:"";width:29px;height:29px;display:inline-block;background:url('/brand-mark.svg') center/contain no-repeat}
+.brand span{color:var(--v-orange)!important}
+.workspace{background:#ffffff0b!important;border-color:#ffffff20!important;border-radius:13px!important}
+.sidebar nav a{border-radius:10px!important;transition:background .2s,color .2s,transform .2s}
+.sidebar nav a:hover{background:#ffffff12!important;color:#fff!important;transform:translateX(2px)}
+.sidebar nav a.active{background:linear-gradient(100deg,#8067ff48,#43b8ff1c)!important;color:#fff!important;box-shadow:inset 3px 0 var(--v-coral)}
+.main{background:transparent}
+.main>header{background:#ffffffd9!important;backdrop-filter:blur(16px);border-bottom:1px solid var(--v-line)!important}
+.content{max-width:1500px}
+.welcome h1 span{background:var(--v-gradient);background-clip:text;-webkit-background-clip:text;color:transparent}
+.metric,.panel,.crm-stats article,.crm-panel{border:1px solid var(--v-line)!important;border-radius:16px!important;box-shadow:0 12px 34px #20204408}
+.metric{position:relative;overflow:hidden}
+.metric:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--v-gradient)}
+.primary,.ss-button,.auth-submit{background:linear-gradient(110deg,var(--v-coral),var(--v-orange))!important;border:0!important;border-radius:999px!important;box-shadow:0 10px 24px #ff79512b;transition:transform .2s,box-shadow .2s}
+.primary:hover,.ss-button:hover,.auth-submit:hover{transform:translateY(-2px);box-shadow:0 14px 30px #ff795144}
+.notice{background:linear-gradient(110deg,#fff8f4,#f4f1ff)!important;border:1px solid #eee4f5!important;border-radius:14px!important}
+.crm-top{background:linear-gradient(110deg,#101426,#292044)!important}
+.crm-top nav .selected{border-color:var(--v-coral)!important}
+.crm-content{max-width:1440px}
+.crm-stats article,.crm-panel{background:#fff!important}
+.crm-table th{color:#777b91!important}
+.crm-table td{border-color:#f0eff6!important}
+.crm-form input,.crm-form select,.crm-table select,.ss-form input,.ss-form select,.ss-form textarea{border:1px solid #e4e3ef!important;border-radius:10px!important}
+.crm-form input:focus,.crm-form select:focus,.crm-table select:focus,.ss-form input:focus,.ss-form select:focus,.ss-form textarea:focus{outline:3px solid #8067ff20!important;border-color:var(--v-violet)!important}
+.sales-services .ss-nav,.quote-nav{background:#ffffffdf!important;backdrop-filter:blur(16px);border-bottom:1px solid var(--v-line)!important}
+.sales-services .ss-logo,.quote-logo{color:var(--v-ink)!important}
+.sales-services .ss-hero{background:radial-gradient(ellipse at 85% 12%,#8067ff20,transparent 35%),radial-gradient(ellipse at 8% 75%,#ff9a3d1b,transparent 30%),var(--v-paper)!important}
+.sales-services .ss-hero h1 em,.quote-intro h1 em{background:var(--v-gradient);background-clip:text;-webkit-background-clip:text;color:transparent}
+.sales-services .ss-grid article,.sales-services .ss-package-grid article,.quote-card{border:1px solid var(--v-line)!important;border-radius:18px!important;box-shadow:0 18px 45px #2020440b}
+.sales-services .ss-package-grid article.featured{border-color:#b9aaff!important;box-shadow:0 18px 50px #8067ff19}
+.sales-services .ss-kicker,.quote-kicker{color:var(--v-violet)!important}
+footer,.ss-footer,.quote-footer{border-color:var(--v-line)!important}
+@media(max-width:700px){.sidebar{position:relative!important;width:100%!important}.main{margin-left:0!important}.content{padding:24px 16px!important}}
