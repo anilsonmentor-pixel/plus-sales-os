@@ -28,7 +28,7 @@ export default function LandingClient() {
         <div className="hub-menu"><a href="/solucoes/pequenas-empresas">Soluções⌄</a><div className="hub-dropdown"><Link href="/solucoes/pequenas-empresas">Pequenas empresas</Link><Link href="/solucoes/equipas-comerciais">Equipas comerciais</Link><Link href="/solucoes/prestadores">Prestadores de serviços</Link></div></div>
         <Link href="/precos">Preços</Link><Link href="/solucoes/automacao">Recursos</Link><Link href="/solucoes/servicos">Sobre</Link>
       </nav>
-      <div className="agency-nav-actions"><Link href="/login" className="agency-login">Entrar</Link><Link href="/solicitar-orcamento" className="agency-nav-cta">Pedir demonstração <span>↗</span></Link></div>
+      <div className="agency-nav-actions"><Link href="/login" className="agency-login">Área privada</Link><Link href="/solicitar-orcamento" className="agency-nav-cta">Pedir demonstração <span>↗</span></Link></div>
     </header>
 
     <section className="hub-hero">
@@ -37,7 +37,7 @@ export default function LandingClient() {
         <h1>Organiza o teu negócio. <em>Cria procura. Fecha oportunidades.</em></h1>
         <p className="agency-lead">A +VENDAS liga marketing, vendas, clientes e operações para ajudar empresas a trabalhar com mais método e visão.</p>
         <div className="agency-actions"><Link href="/solicitar-orcamento" className="agency-primary">Pedir uma demonstração <b>↗</b></Link><Link href="/solucoes/servicos" className="agency-secondary">Explorar a plataforma <span>→</span></Link></div>
-        <p className="hub-hero-note">Serviços e informação pública disponíveis sem conta. Plataforma privada com acesso autenticado.</p>
+        <p className="hub-hero-note">Site público para conhecer soluções e contactar a equipa. Área privada com autenticação para clientes e administração.</p>
       </div>
       <div className="hub-hero-visual hub-hero-photo">
         <img data-site-image="hero" src="/images/business-documents.webp" alt="Profissional a analisar documentos numa mesa de trabalho" />
