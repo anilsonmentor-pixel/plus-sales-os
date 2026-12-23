@@ -1,5 +1,6 @@
 "use client";
 import {useEffect} from "react";
+import {usePathname} from "next/navigation";
 const KEY="plus-vendas-site-preferences";
 type Prefs={accent?:string;font?:string;motion?:boolean;heroImage?:string;teamImage?:string;analyticsImage?:string};
 function apply(){
@@ -14,6 +15,8 @@ function apply(){
  }catch{}
 }
 export default function SitePreferencesRuntime(){
- useEffect(()=>{apply();const handler=()=>apply();window.addEventListener("plus-vendas-preferences",handler);return()=>window.removeEventListener("plus-vendas-preferences",handler);},[]);
+ const pathname=usePathname();
+ useEffect(()=>{apply();},[pathname]);
+ useEffect(()=>{const handler=()=>apply();window.addEventListener("plus-vendas-preferences",handler);return()=>window.removeEventListener("plus-vendas-preferences",handler);},[]);
  return null;
 }
