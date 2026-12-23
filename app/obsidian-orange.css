@@ -1,6 +1,7 @@
 /* +VENDAS — Obsidian / Burnt Orange / White. Final site-wide identity layer. */
 :root{
- --brand-accent:var(--brand-accent);--brand-accent-hover:var(--brand-accent-hover);--brand-accent-soft:var(--brand-accent-soft);--brand-font:Inter,\"Avenir Next\",ui-sans-serif,system-ui,sans-serif;\n --v-ink:#090909!important;--v-paper:#090909!important;--v-muted:#b7b7b7!important;
+ --brand-accent:#b94d12;--brand-accent-hover:#d45a16;--brand-accent-soft:#d8753b;--brand-font:Inter,"Avenir Next",ui-sans-serif,system-ui,sans-serif;
+ --v-ink:#090909!important;--v-paper:#090909!important;--v-muted:#b7b7b7!important;
  --v-line:#303030!important;--v-night:#050505!important;--v-white:#fff!important;
  --v-orange:var(--brand-accent);--v-orange-bright:var(--brand-accent-hover);--v-orange-soft:#f1a06b;
  --v-gradient:linear-gradient(110deg,var(--brand-accent),#e07832)!important;
