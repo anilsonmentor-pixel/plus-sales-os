@@ -4,12 +4,13 @@ import { NextResponse, type NextRequest } from "next/server";
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const isLogin = pathname.startsWith("/login");
+  const isForgotPassword = pathname.startsWith("/forgot-password");
   const isAuthRoute = pathname.startsWith("/auth/");
   const isOnboarding = pathname.startsWith("/onboarding");
   const isPlans = pathname.startsWith("/planos");
   const isPublicInquiry = pathname.startsWith("/solicitar-orcamento");
 
-  if (pathname === "/" || isAuthRoute || isPublicInquiry) return NextResponse.next({ request });
+  if (pathname === "/" || isAuthRoute || isPublicInquiry || isForgotPassword) return NextResponse.next({ request });
 
   let response = NextResponse.next({ request });
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
