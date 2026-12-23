@@ -147,3 +147,55 @@ body{background:#080d16;color:#f4f7fb}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Electric-blue accents from the +VENDAS logo: vivid, controlled, and readable */
+:root{
+  --v-accent:#39b9ff;
+  --v-accent-strong:#1677ff;
+  --v-glow:#168bff66;
+  --v-gradient:linear-gradient(110deg,#1677ff 0%,#39b9ff 52%,#eaf7ff 100%);
+}
+.brand-symbol{
+  background:linear-gradient(135deg,#f7fbff 0%,#53c5ff 46%,#176cff 100%)!important;
+  box-shadow:0 0 0 1px #ffffff55,0 0 22px #168bff88,0 8px 28px #0b1b3580!important;
+}
+.sidebar nav a.active{
+  box-shadow:inset 3px 0 #39b9ff,0 0 18px #168bff22,0 8px 22px #0003;
+}
+.sidebar nav a:hover{box-shadow:inset 0 0 0 1px #39b9ff33,0 0 18px #168bff18}
+.primary,.agency-nav-cta,.agency-primary{
+  background:linear-gradient(115deg,#1267e8,#168bff 55%,#35bfff)!important;
+  border-color:#8bdcff88!important;
+  box-shadow:0 8px 26px #087cff44,0 0 18px #168bff22!important;
+}
+.primary:hover,.agency-nav-cta:hover,.agency-primary:hover{
+  box-shadow:0 12px 32px #087cff66,0 0 28px #168bff55!important;
+  filter:brightness(1.12);
+}
+.welcome h1 span,.agency-kicker,.agency-proof div b,
+.agency-service-top span,.agency-deliverable b,.panel-head a,
+.notice>span:first-child,.notice-tag{color:#55c5ff!important}
+.agency-hero h1 span,.agency-section-head h2 em,.agency-method h2 em,.agency-final h2 em{
+  background:linear-gradient(110deg,#f8fcff 0%,#75d4ff 38%,#258bff 72%,#f8fcff 100%);
+  background-size:220% 220%;
+}
+.metric:hover,.panel:hover,.agency-services article:hover,.agency-packages article:hover,.agency-case:hover{
+  border-color:#39b9ff88!important;
+  box-shadow:0 18px 42px #0006,0 0 24px #168bff22!important;
+}
+.agency-universe,.agency-hero-art{
+  box-shadow:0 30px 90px #0008,0 0 46px #168bff25!important;
+}
+.agency-universe:before{background:radial-gradient(circle,#39b9ff45,transparent 68%)!important}
+.agency-trust span{background:#39b9ff!important}
+.agency-packages article.featured{border-color:#39b9ff99!important}
+.agency-packages article.featured:before{background:#39b9ff!important;color:#061326!important}
+.agency-packages a{background:linear-gradient(110deg,#1267e8,#35bfff)!important}
+.agency-packages .featured a{background:#eaf7ff!important;color:#061326!important}
+.agency-method{background:linear-gradient(115deg,#081a34,#0b2b4b 70%,#102b43)!important}
+.agency-method .agency-kicker,.agency-method li>b{color:#55c5ff!important}
+.agency-final>a{background:linear-gradient(110deg,#1267e8,#35bfff)!important;box-shadow:0 8px 28px #168bff44}
+@media(prefers-reduced-motion:no-preference){
+  .agency-nav-cta,.agency-primary,.primary{background-size:180% 180%;animation:steel-flow 8s ease-in-out infinite}
+}
