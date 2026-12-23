@@ -1,5 +1,6 @@
 "use client";
 
+import BrandMark from "@/app/components/brand-mark";
 import { useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
@@ -56,7 +57,7 @@ export default function LoginPage() {
 
   return <main className="auth-experience">
     <section className="auth-story">
-      <Link href="/" className="auth-wordmark"><span className="brand-symbol"><i/><b/><em/></span>+VENDAS</Link>
+      <Link href="/" className="auth-wordmark"><BrandMark className="brand-symbol" />+VENDAS</Link>
       <div className="auth-story-copy"><p className="agency-kicker"><i/> O TEU ESPAÇO. A TUA PRÓXIMA FASE.</p><h1>As grandes ideias precisam de um <em>lugar para acontecer.</em></h1><p>Entra no teu centro de operações e transforma planos em progresso, com tudo o que importa reunido num só lugar.</p></div>
       <div className="auth-story-art"><div className="auth-orbit a"/><div className="auth-orbit b"/><div className="auth-orbit c"/><strong>MAKE<br/><em>IT MOVE.</em></strong><small>STRATEGY · CREATIVE · TECHNOLOGY</small></div>
       <div className="auth-story-foot"><span>01 / 04</span><span>UMA NOVA FORMA DE FAZER ACONTECER</span></div>
