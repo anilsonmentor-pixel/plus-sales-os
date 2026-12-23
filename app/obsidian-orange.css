@@ -154,3 +154,23 @@ html.no-site-motion *,html.no-site-motion *:before,html.no-site-motion *:after{a
 .site-customizer .customizer-help{color:#aaa;font-size:11px;line-height:1.6;margin:0}
 .site-customizer .customizer-preview{height:12px;border-radius:20px;background:linear-gradient(90deg,#090909 0 50%,#fff 50%);border:1px solid #555;overflow:hidden}
 @media(max-width:650px){.site-customizer .customizer-grid{grid-template-columns:1fr}}
+
+/* Close remaining rainbow/light islands and expose the same palette on every module. */
+.hub-home h1,.hub-home h2,.hub-home h3,.hub-home h4,.hub-home p,.hub-home a,.hub-home li{font-family:var(--brand-font)!important}
+.hub-home .hub-ai-cards article,.hub-home .hub-price-panel,.hub-home .hub-faq-list details,.hub-home .hub-pricing article{background:#151515!important;border:1px solid #383838!important;color:#fff!important}
+.hub-home .hub-ai-cards article b,.hub-home .hub-price-panel b,.hub-home .hub-faq-list summary,.hub-home .hub-faq-list details p{color:#fff!important}
+.hub-home .hub-ai-cards article span,.hub-home .hub-price-panel small,.hub-home .hub-pricing .agency-kicker{color:var(--brand-accent-soft)!important}
+.hub-home .hub-price-panel>div{border-color:#444!important}
+.hub-home .agency-footer,.hub-home .hub-footer{background:#050505!important;border-color:#333!important;color:#bbb!important}
+.hub-home .hub-footer-col b{color:#fff!important}.hub-home .hub-footer-col a{color:#bbb!important}
+.crm-top{background:#fff!important;color:#090909!important;border-bottom:1px solid #ddd!important}
+.crm-brand,.crm-brand small{color:#090909!important}.crm-brand span{color:var(--brand-accent)!important}
+.crm-top nav a,.crm-top nav button{color:#333!important}.crm-top nav .selected{color:#090909!important;border-color:var(--brand-accent)!important}
+.crm-content{background:#090909!important}.crm-form button,.stage-save{background:var(--brand-accent)!important;color:#fff!important;border:1px solid var(--brand-accent-soft)!important}
+.page-processing{background:#090909ed!important}
+.page-processing-card{color:#fff!important}
+.processing-caption{color:#ccc!important}
+.processing-track{background:#333!important}.processing-track i{background:var(--brand-accent)!important}
+.brand-symbol,.brand-symbol:before{background-color:transparent!important}
+.brand-symbol{background-image:none!important;color:var(--brand-accent)!important}
+.sidebar .brand-symbol{background-image:none!important;color:var(--brand-accent)!important}
