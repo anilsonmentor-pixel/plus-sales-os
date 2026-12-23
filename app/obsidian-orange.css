@@ -14,7 +14,7 @@ body{font-family:var(--brand-font)!important}
 a{transition:color .18s ease,border-color .18s ease,background-color .18s ease}
 button,input,select,textarea{font:inherit}
 .brand-mark{color:var(--brand-accent-hover)!important;filter:none!important}
-.brand-symbol{background:var(--brand-accent)!important;box-shadow:0 5px 18px var(--brand-accent)38!important}
+.brand-symbol{background:var(--brand-accent)!important;box-shadow:0 5px 18px color-mix(in srgb,var(--brand-accent) 22%,transparent)!important}
 .brand-symbol:before{background:#090909!important}
 .brand-symbol i,.brand-symbol b,.brand-symbol em{border-color:#fff!important}
 .brand-symbol i{border-right-color:var(--brand-accent-hover)!important;border-bottom-color:var(--brand-accent-hover)!important}
@@ -73,7 +73,7 @@ button,input,select,textarea{font:inherit}
 .quote-form label{color:#f2f2f2!important}
 .quote-form input,.quote-form select,.quote-form textarea{background:#080808!important;border:1px solid #444!important;color:#fff!important}
 .quote-form input::placeholder,.quote-form textarea::placeholder{color:#888!important}
-.quote-form input:focus,.quote-form select:focus,.quote-form textarea:focus{border-color:var(--brand-accent-soft)!important;box-shadow:0 0 0 3px var(--brand-accent)33!important}
+.quote-form input:focus,.quote-form select:focus,.quote-form textarea:focus{border-color:var(--brand-accent-soft)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--brand-accent) 20%,transparent)!important}
 .quote-form button{background:var(--brand-accent)!important;color:#fff!important;box-shadow:none!important}
 .quote-form button:hover{background:var(--brand-accent-hover)!important}
 .quote-form>small,.quote-upload-help{color:#aaa!important}
@@ -174,3 +174,12 @@ html.no-site-motion *,html.no-site-motion *:before,html.no-site-motion *:after{a
 .brand-symbol,.brand-symbol:before{background-color:transparent!important}
 .brand-symbol{background-image:none!important;color:var(--brand-accent)!important}
 .sidebar .brand-symbol{background-image:none!important;color:var(--brand-accent)!important}
+
+/* Keep local route styles subordinate to the global identity layer. */
+html body .quote-page{background:#090909!important;color:#fff!important}
+html body .quote-page .quote-card{background:#151515!important;border-color:#383838!important}
+html body .quote-page .quote-form input,html body .quote-page .quote-form select,html body .quote-page .quote-form textarea{background:#090909!important;color:#fff!important;border-color:#444!important}
+html body .quote-page .quote-form button{background:var(--brand-accent)!important;color:#fff!important}
+html body .settings-page .settings-card{background:#151515!important;color:#fff!important;border-color:#383838!important}
+html body .settings-page .settings-heading h1{color:#fff!important}
+html body .settings-page .settings-form input{background:#090909!important;color:#fff!important;border-color:#444!important}
