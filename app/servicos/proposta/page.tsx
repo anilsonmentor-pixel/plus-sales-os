@@ -4,21 +4,24 @@ import { createClient } from "@/lib/supabase/server";
 import { createProposal, updateProposalStatus } from "./actions";
 import "../servicos.css";
 import "./proposta.css";
+import WorkspaceShell from "@/app/components/workspace-shell";
 const money=(amount:number,currency:string)=>new Intl.NumberFormat("pt-PT",{style:"currency",currency:currency==="AOA"?"AOA":currency,maximumFractionDigits:0}).format(amount);
 const statusLabel:Record<string,string>={draft:"Rascunho",sent:"Enviada",accepted:"Aceite",rejected:"Recusada",expired:"Expirada"};
 export default async function ProposalPage({searchParams}:{searchParams:Promise<{success?:string;error?:string}>}){
  const params=await searchParams,supabase=await createClient(),{data:{user}}=await supabase.auth.getUser();
  if(!user) redirect("/login");
- const {data:membership}=await supabase.from("organization_members").select("organization_id,role").eq("user_id",user.id).limit(1).maybeSingle();
+ const {data:membership}=await supabase.from("organization_members").select("organization_id,role,organizations(name)").eq("user_id",user.id).limit(1).maybeSingle();
  if(!membership) redirect("/onboarding");
  const [{data:proposals},{data:contacts},{data:deals}]=await Promise.all([
   supabase.from("proposals").select("id,title,client_name,client_contact,service,amount,currency,scope,delivery_deadline,validity_date,status,created_at,project_id,contacts(first_name,last_name)").eq("organization_id",membership.organization_id).order("created_at",{ascending:false}).limit(100),
   supabase.from("contacts").select("id,first_name,last_name,company").eq("organization_id",membership.organization_id).order("created_at",{ascending:false}).limit(200),
   supabase.from("deals").select("id,title").eq("organization_id",membership.organization_id).order("created_at",{ascending:false}).limit(100)
  ]);
+ const org=Array.isArray(membership.organizations)?membership.organizations[0]:membership.organizations;
+ const displayName=user.user_metadata?.full_name??user.email??"Utilizador";
  const canManage=["owner","admin","manager","sales"].includes(membership.role),rows=proposals??[];
- return <main className="sales-services"><header className="ss-nav"><Link href="/dashboard" className="ss-logo"><span className="brand-symbol" aria-hidden="true"><i/><b/><em/></span>+VENDAS</Link><nav><Link href="/dashboard">Painel</Link><Link href="/projects">Projectos</Link><Link href="/crm">CRM</Link></nav></header>
- <section className="ss-content"><p className="ss-kicker">GESTÃO COMERCIAL / DOCUMENTOS</p><h1>Propostas<span>.</span></h1><p>Cria, guarda e acompanha propostas. Quando uma proposta é aceite, o sistema cria o projecto e mantém a ligação financeira.</p>
+ return <WorkspaceShell organizationName={org?.name??"Minha empresa"} displayName={displayName} role={membership.role}>
+ <div className="sales-services"><section className="ss-content"><p className="ss-kicker">GESTÃO COMERCIAL / DOCUMENTOS</p><h1>Propostas<span>.</span></h1><p>Cria, guarda e acompanha propostas. Quando uma proposta é aceite, o sistema cria o projecto e mantém a ligação financeira.</p>
  {params.success&&<p className="ss-feedback">{params.success==="accepted"?"Proposta aceite. O projecto foi criado e associado.":"Proposta guardada/actualizada."}</p>}
  {params.error&&<p className="ss-feedback error">{params.error==="relation"?"O contacto ou negócio escolhido não pertence à organização.":params.error==="accepted"?"Uma proposta aceite não pode ser reaberta nesta versão.":params.error==="project"?"Não foi possível criar o projecto associado.":params.error==="missing"?"Proposta não encontrada.":params.error==="permission"?"Só a gestão pode confirmar a aceitação e criar o projecto.":"Não foi possível guardar. Verifica os campos e permissões."}</p>}
  {canManage&&<section className="ss-proposal-form-panel"><h2>Nova proposta</h2><form action={createProposal} className="ss-form ss-grid">
@@ -43,5 +46,5 @@ export default async function ProposalPage({searchParams}:{searchParams:Promise<
  {p.project_id&&<p className="ss-linked-project">Projecto criado e associado: <Link href="/projects">Abrir carteira de projectos ↗</Link></p>}
  {canManage&&p.status!=="accepted"&&p.status!=="rejected"&&p.status!=="expired"&&<form action={updateProposalStatus} className="ss-status-actions"><input type="hidden" name="id" value={p.id}/><button name="status" value="sent" type="submit">Marcar como enviada</button><button name="status" value="accepted" type="submit">Confirmar aceitação + criar projecto</button><button name="status" value="rejected" type="submit">Marcar recusada</button></form>}
  </article>})}</div>:<div className="ss-empty"><b>Ainda não existem propostas guardadas.</b><p>Cria a primeira proposta no formulário acima.</p></div>}
- </section></main>;
+ </section></div></WorkspaceShell>;
 }
