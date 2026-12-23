@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BrandMark from "@/app/components/brand-mark";
 import { submitInquiry } from "./actions";
 import "./form.css";
 
@@ -18,7 +19,7 @@ export default async function RequestQuote({ searchParams }: { searchParams: Pro
   const params = await searchParams;
   const initialReason = params.reason && reasons[params.reason] ? params.reason : "";
   return <main className="quote-page">
-    <header className="quote-nav"><Link href="/" className="quote-logo"><span className="brand-symbol"><i/><b/><em/></span>+VENDAS</Link><Link href="/servicos">← Explorar soluções</Link></header>
+    <header className="quote-nav"><Link href="/" className="quote-logo"><BrandMark className="brand-mark quote-brand-mark" title="+VENDAS"/>+VENDAS</Link><Link href="/servicos">← Explorar soluções</Link></header>
     <section className="quote-wrap">
       <div className="quote-intro"><p className="quote-kicker">+VENDAS / PONTO DE PARTIDA</p><h1>Vamos descobrir<br/><em>o que vem a seguir.</em></h1><p>Não é só um pedido de orçamento. É o início de uma conversa para percebermos o teu momento, os teus objectivos e o que faz sentido construir.</p><div className="quote-note"><b>Sem compromisso. Sem respostas erradas.</b><span>Partilha o contexto e, se já tiveres materiais, envia-os para a equipa compreender melhor o projecto.</span></div><div className="quote-steps"><span className="active">01 <b>CONTEXTO</b></span><i/><span>02 <b>NECESSIDADE</b></span><i/><span>03 <b>PRÓXIMO PASSO</b></span></div></div>
       <div className="quote-card">
