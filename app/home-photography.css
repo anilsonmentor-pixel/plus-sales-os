@@ -30,3 +30,86 @@
 @media(max-width:900px){.hub-hero-photo{min-height:420px}.hub-analytics-band{grid-template-columns:1fr}.hub-analytics-photo{min-height:280px}.hub-analytics-photo img{min-height:280px}}
 @media(max-width:600px){.hub-hero-photo{min-height:360px}.hub-photo-float{right:12px;top:66px;width:125px;padding:11px}.hub-photo-copy{left:17px;bottom:18px}.hub-photo-copy strong{font-size:27px}.hub-photo-top{left:15px;right:15px;top:15px;font-size:7px}.hub-feature-photo,.hub-feature-photo>img{min-height:280px}.hub-analytics-band{padding:50px 18px}.hub-analytics-photo,.hub-analytics-photo img{min-height:230px}}
 @media(prefers-reduced-motion:reduce){.hub-hero-photo,.hub-feature-photo,.hub-analytics-photo{scroll-behavior:auto}}
+
+
+/* +VENDAS homepage refinement — rounded typography, bolder hierarchy, vivid brand accents */
+.hub-home{
+  --hub-coral:#ff725e;--hub-orange:#ff9a3d;--hub-violet:#9b78ff;
+  --hub-blue:#3c9dff;--hub-mint:#53d6b1;--hub-lime:#c5e85b;
+  font-family:"Avenir Next","Nunito Sans",ui-rounded,"Segoe UI",system-ui,sans-serif!important;
+  font-weight:600;
+}
+.hub-home h1,.hub-home h2,.hub-home h3,.hub-home strong,.hub-home b,
+.hub-home nav a,.hub-home .agency-nav-cta,.hub-home .agency-primary,
+.hub-home .hub-product-grid a,.hub-home .hub-final>a{font-weight:800!important}
+.hub-home .agency-nav{height:82px;padding-inline:max(4vw,calc((100vw - 1360px)/2));background:#101a2c!important;border-bottom:1px solid #ffffff20!important}
+.hub-home .agency-brand{font-size:22px!important;letter-spacing:-.045em!important;color:#fff!important}
+.hub-home .agency-brand>small{font-size:9px!important;letter-spacing:.12em!important;color:#b7c6da!important}
+.hub-home .agency-nav nav{gap:clamp(16px,2vw,30px)}
+.hub-home .agency-nav nav a,.hub-home .agency-login{font-size:14px!important;font-weight:750!important;color:#e8effa!important}
+.hub-home .agency-nav nav a:hover,.hub-home .agency-login:hover{color:#ff9a3d!important}
+.hub-home .agency-nav-cta,.hub-home .agency-primary{border-radius:999px!important;background:linear-gradient(105deg,#ff725e,#ff9a3d 48%,#9b78ff)!important;color:#111a2b!important;font-size:14px!important;font-weight:850!important;padding:15px 22px!important;box-shadow:0 12px 30px #ff725e35!important}
+.hub-home .hub-hero{max-width:1440px;min-height:650px;padding:92px clamp(24px,5vw,76px);gap:clamp(35px,5vw,76px)}
+.hub-home .hub-hero h1{font-size:clamp(48px,5.5vw,76px)!important;line-height:1.02!important;letter-spacing:-.055em!important;font-weight:900!important;max-width:760px}
+.hub-home .hub-hero h1 em,.hub-home .hub-section-intro h2 em,.hub-home .hub-feature-copy h2 em,.hub-home .hub-ai-band h2 em,.hub-home .hub-analytics-copy h2 em,.hub-home .hub-solution-row h2 em,.hub-home .hub-pricing h2 em,.hub-home .hub-faq h2 em,.hub-home .hub-final h2 em{
+  color:transparent!important;background:linear-gradient(100deg,#ff9a3d 0%,#ff725e 34%,#b28aff 68%,#55c8ff 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;
+}
+.hub-home .agency-lead{font-size:18px!important;line-height:1.75!important;font-weight:600!important;max-width:640px;color:#d0dbea!important}
+.hub-home .agency-kicker{font-size:12px!important;letter-spacing:.13em!important;font-weight:900!important;color:#ffb16e!important}
+.hub-home .hub-hero-note{font-size:12px!important;color:#b4c3d7!important;font-weight:600}
+.hub-home .hub-hero-photo{min-height:540px;border-radius:28px!important;border:1px solid #ffffff2b!important;box-shadow:0 30px 90px #02091699,0 0 0 7px #ffffff08!important}
+.hub-home .hub-hero-photo>img,.hub-home .hub-feature-photo>img,.hub-home .hub-analytics-photo img{image-rendering:auto;filter:saturate(1.12) contrast(1.045);object-fit:cover}
+.hub-home .hub-photo-copy strong{font-family:"Avenir Next","Nunito Sans",ui-rounded,system-ui,sans-serif!important;font-size:clamp(32px,3.5vw,48px)!important;font-weight:900!important;letter-spacing:-.045em!important}
+.hub-home .hub-photo-float{border-radius:18px!important;border-color:#ffffff65!important}
+.hub-home .hub-photo-float b{font-family:"Avenir Next","Nunito Sans",ui-rounded,system-ui,sans-serif!important;font-size:18px!important;font-weight:850!important}
+.hub-home .hub-trust{padding:24px clamp(22px,6vw,90px)!important;background:#172641!important;color:#dce7f5!important;border-block:1px solid #ffffff20!important}
+.hub-home .hub-trust b{font-size:16px!important;font-weight:900!important;color:#fff!important}
+.hub-home .hub-products{padding:100px clamp(22px,6vw,90px)!important;background:#f7f9ff!important}
+.hub-home .hub-section-intro h2,.hub-home .hub-feature-copy h2,.hub-home .hub-ai-band h2,.hub-home .hub-analytics-copy h2,.hub-home .hub-solution-row h2,.hub-home .hub-pricing h2,.hub-home .hub-faq h2,.hub-home .hub-final h2{font-family:"Avenir Next","Nunito Sans",ui-rounded,system-ui,sans-serif!important;font-size:clamp(36px,4.3vw,58px)!important;line-height:1.08!important;letter-spacing:-.05em!important;font-weight:900!important}
+.hub-home .hub-section-intro>p:last-child,.hub-home .hub-feature-copy>p:not(.agency-kicker),.hub-home .hub-ai-band>div:first-child>p:not(.agency-kicker),.hub-home .hub-analytics-copy>p:not(.agency-kicker),.hub-home .hub-solution-row>div>p:last-child,.hub-home .hub-pricing>div>p:last-child,.hub-home .hub-final>div>p:not(.agency-kicker){font-size:16px!important;line-height:1.8!important;font-weight:550!important}
+.hub-home .hub-product-grid{gap:18px}
+.hub-home .hub-product-grid article{padding:30px!important;min-height:270px!important;border-radius:22px!important;border:1px solid #dbe4f2!important;box-shadow:0 12px 30px #1b2f4b0c!important}
+.hub-home .hub-product-grid article:nth-child(6n+1){border-top:4px solid var(--hub-coral)!important}
+.hub-home .hub-product-grid article:nth-child(6n+2){border-top:4px solid var(--hub-orange)!important}
+.hub-home .hub-product-grid article:nth-child(6n+3){border-top:4px solid var(--hub-violet)!important}
+.hub-home .hub-product-grid article:nth-child(6n+4){border-top:4px solid var(--hub-blue)!important}
+.hub-home .hub-product-grid article:nth-child(6n+5){border-top:4px solid var(--hub-mint)!important}
+.hub-home .hub-product-grid article:nth-child(6n+6){border-top:4px solid var(--hub-lime)!important}
+.hub-home .hub-product-grid h3{font-family:"Avenir Next","Nunito Sans",ui-rounded,system-ui,sans-serif!important;font-size:25px!important;line-height:1.2!important;font-weight:900!important;letter-spacing:-.035em!important}
+.hub-home .hub-product-grid p,.hub-home .hub-feature-copy li,.hub-home .hub-analytics-copy li{font-size:14px!important;line-height:1.75!important;font-weight:600!important}
+.hub-home .hub-product-grid a,.hub-home .hub-text-link,.hub-home .hub-analytics-copy a{font-size:14px!important;font-weight:900!important}
+.hub-home .hub-feature-band{background:#edf3ff!important}
+.hub-home .hub-feature-photo{border-radius:26px!important;box-shadow:0 24px 60px #1c355522!important}
+.hub-home .hub-feature-photo-caption b{font-family:"Avenir Next","Nunito Sans",ui-rounded,system-ui,sans-serif!important;font-size:27px!important;font-weight:900!important}
+.hub-home .hub-ai-band{background:linear-gradient(115deg,#fff0e8 0%,#f4edff 54%,#e8f7ff 100%)!important}
+.hub-home .hub-ai-cards article{border-radius:20px!important;border-color:#ffffff!important;box-shadow:0 14px 35px #29395a12!important}
+.hub-home .hub-ai-cards article b{font-family:"Avenir Next","Nunito Sans",ui-rounded,system-ui,sans-serif!important;font-size:20px!important;font-weight:900!important}
+.hub-home .hub-ai-cards article small{font-size:12px!important;font-weight:600!important}
+.hub-home .hub-analytics-band{background:#fff!important}
+.hub-home .hub-analytics-photo{border-radius:26px!important}
+.hub-home .hub-solution-row{padding-block:100px!important}
+.hub-home .hub-solution-list strong{font-size:16px!important;font-weight:850!important}
+.hub-home .hub-solution-list small{font-size:13px!important;font-weight:600!important}
+.hub-home .hub-pricing{background:#eef3ff!important}
+.hub-home .hub-price-panel{border-radius:22px!important;padding:30px!important;box-shadow:0 18px 45px #1b355515!important}
+.hub-home .hub-price-panel b{font-family:"Avenir Next","Nunito Sans",ui-rounded,system-ui,sans-serif!important;font-size:26px!important;font-weight:900!important}
+.hub-home .hub-price-panel>a,.hub-home .hub-light-link{border-radius:999px!important;background:linear-gradient(100deg,#ff725e,#ff9a3d)!important;color:#172033!important;font-size:13px!important;font-weight:900!important;padding:14px 20px!important}
+.hub-home .hub-faq{padding-block:100px!important}
+.hub-home .hub-faq-list summary{font-size:16px!important;font-weight:850!important}
+.hub-home .hub-faq-list details p{font-size:14px!important;line-height:1.75!important;font-weight:550!important}
+.hub-home .hub-final{background:linear-gradient(110deg,#152641,#26365b 60%,#3b2e67)!important}
+.hub-home .hub-final h2 em{background:linear-gradient(100deg,#ffb16e,#ff806d,#b99bff)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.hub-home .hub-final>a{border-radius:999px!important;background:linear-gradient(100deg,#ff725e,#ff9a3d)!important;color:#172033!important;font-size:14px!important;font-weight:900!important;padding:17px 24px!important}
+.hub-home .hub-footer{background:#101a2c!important}
+.hub-home .hub-footer-col b,.hub-home .hub-footer-col a,.hub-home .hub-footer>div:first-child p{font-size:13px!important;font-weight:650!important}
+.hub-home .hub-dropdown{border-radius:16px!important;padding:10px!important;box-shadow:0 20px 50px #08132630!important}
+.hub-home .hub-dropdown a{font-size:13px!important;font-weight:750!important;border-radius:10px!important;padding:10px 13px!important}
+@media(max-width:680px){
+ .hub-home .hub-hero h1{font-size:clamp(40px,11vw,52px)!important}
+ .hub-home .agency-lead{font-size:16px!important}
+ .hub-home .hub-products{padding-block:64px!important}
+ .hub-home .hub-product-grid h3{font-size:23px!important}
+ .hub-home .hub-hero-photo{min-height:400px!important}
+ .hub-home .agency-nav nav a{font-size:13px!important}
+}
