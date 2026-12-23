@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./auth.css";
 import "./brand-refresh.css";
+import "./navy-motion.css";
 
 export const metadata: Metadata = {
   title: "+VENDAS | Business, Creativity & Technology",
