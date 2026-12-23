@@ -21,7 +21,7 @@ button,input,select,textarea{font:inherit}
 .brand-symbol b{border-left-color:var(--brand-accent-hover)!important;border-top-color:var(--brand-accent-hover)!important}
 .brand-symbol em{border-color:#fff!important}
 .agency-home,.hub-home{background:#090909!important;color:#fff!important}
-.agency-home:before,.hub-home:before{background:radial-gradient(ellipse at 80% 10%,var(--brand-accent)1c,transparent 34%),radial-gradient(ellipse at 15% 30%,#ffffff08,transparent 35%)!important;animation:none!important}
+.agency-home:before,.hub-home:before{background:radial-gradient(ellipse at 80% 10%,color-mix(in srgb,var(--brand-accent) 11%,transparent),transparent 34%),radial-gradient(ellipse at 15% 30%,#ffffff08,transparent 35%)!important;animation:none!important}
 .agency-nav,.hub-home .agency-nav{background:#090909f2!important;border-color:#333!important}
 .agency-brand,.hub-home .agency-brand,.agency-nav nav a,.hub-home .agency-nav nav a,.agency-login{color:#fff!important}
 .agency-brand>small,.hub-home .agency-brand>small{color:#aaa!important}
@@ -36,7 +36,7 @@ button,input,select,textarea{font:inherit}
 .agency-lead,.agency-section-head>p,.agency-services article>p,.agency-packages p,.agency-method>div>p:last-child,.agency-case p:last-child,.agency-final p:last-child,.hub-home .agency-lead{color:#c4c4c4!important}
 .agency-primary:hover,.agency-nav-cta:hover{background:var(--brand-accent-hover)!important;transform:translateY(-2px)}
 .agency-universe,.agency-hero-art{background:#141414!important;box-shadow:0 28px 70px #000!important}
-.agency-universe:before,.agency-universe:after{background:radial-gradient(circle,var(--brand-accent)25,transparent 68%)!important}
+.agency-universe:before,.agency-universe:after{background:radial-gradient(circle,color-mix(in srgb,var(--brand-accent) 15%,transparent),transparent 68%)!important}
 .agency-proof,.hub-home .hub-trust{background:#111!important;border-color:#333!important;color:#fff!important}
 .agency-proof div small,.agency-proof span{color:#aaa!important}
 .agency-services,.agency-packages,.agency-case,.hub-home .hub-products,.hub-home .hub-trust,.hub-home .hub-solution-row,.hub-home .hub-faq{background:#0d0d0d!important;color:#fff!important}
@@ -115,7 +115,7 @@ button,input,select,textarea{font:inherit}
 .crm-form label,.settings-form label{color:#eee!important}
 .crm-form input,.crm-form select,.crm-table select,.settings-form input{background:#090909!important;border:1px solid #444!important;color:#fff!important}
 .crm-form input::placeholder,.settings-form input::placeholder{color:#888!important}
-.crm-form input:focus,.crm-form select:focus,.crm-table select:focus,.settings-form input:focus{outline:2px solid var(--brand-accent)66!important;border-color:var(--brand-accent-soft)!important}
+.crm-form input:focus,.crm-form select:focus,.crm-table select:focus,.settings-form input:focus{outline:2px solid color-mix(in srgb,var(--brand-accent) 40%,transparent)!important;border-color:var(--brand-accent-soft)!important}
 .crm-table th{color:#d5d5d5!important;border-color:#444!important}
 .crm-table td{color:#c9c9c9!important;border-color:#333!important}
 .crm-table td b{color:#fff!important}
