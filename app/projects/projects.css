@@ -23,3 +23,5 @@
 .project-progress span{background:linear-gradient(90deg,#ff5b48,#ff9a3d,#8067ff,#43b8ff)}
 .projects-empty{border-color:#ffffff30}
 .projects-empty span{color:#d8f36a}
+
+.project-contract{display:flex;justify-content:space-between;gap:18px;align-items:center;margin:18px 0;padding:16px 18px;border:1px solid #d8f36a40;border-radius:12px;background:linear-gradient(110deg,#d8f36a12,#8067ff12)}.project-contract>div{display:grid;gap:5px}.project-contract small{font-size:9px;letter-spacing:.16em;font-weight:800;color:#d8f36a}.project-contract b{font-size:20px;color:#fff}.project-contract span,.project-contract details p{font-size:12px;color:#b5c2d5}.project-contract summary{font-size:12px;color:#d8f36a;cursor:pointer}.project-contract details p{max-width:420px;white-space:pre-wrap;line-height:1.6}@media(max-width:600px){.project-contract{align-items:flex-start;flex-direction:column}}
