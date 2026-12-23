@@ -3,6 +3,7 @@ import "./globals.css";
 import "./auth.css";
 import "./brand-refresh.css";
 import "./navy-motion.css";
+import "./home-photography.css";
 
 export const metadata: Metadata = {
   title: "+VENDAS | Business, Creativity & Technology",
