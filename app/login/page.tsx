@@ -74,6 +74,7 @@ export default function LoginPage() {
           <label>Palavra-passe<input type="password" autoComplete={mode === "signin" ? "current-password" : "new-password"} minLength={6} required value={password} onChange={e => setPassword(e.target.value)} placeholder="Mínimo de 6 caracteres" /></label>
           <button className="auth-submit" type="submit" disabled={busy}>{busy ? "A preparar o teu acesso…" : mode === "signin" ? "Entrar no meu espaço" : "Criar a minha conta"} <span>↗</span></button>
         </form>
+        {mode === "signin" && <p className="auth-forgot"><Link href="/forgot-password">Esqueci-me da palavra-passe</Link></p>}
         <p className="auth-switch">{mode === "signin" ? "Ainda não tens acesso?" : "Já tens uma conta?"}{" "}<button className="text-link" onClick={() => { setMode(mode === "signin" ? "signup" : "signin"); setMessage(""); }}>{mode === "signin" ? "Criar conta" : "Iniciar sessão"}</button></p>
         <p className={isError ? "auth-error" : "auth-notice"} role="status">{message}</p>
         <p className="auth-foot">Ao continuares, aceitas utilizar a plataforma de acordo com os seus termos. A confirmação de email pode ser exigida pelo sistema.</p>
