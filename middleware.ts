@@ -9,8 +9,9 @@ export async function middleware(request: NextRequest) {
   const isOnboarding = pathname.startsWith("/onboarding");
   const isPlans = pathname.startsWith("/planos");
   const isPublicInquiry = pathname.startsWith("/solicitar-orcamento");
+  const isPublicSolutions = pathname.startsWith("/solucoes");
 
-  if (pathname === "/" || isAuthRoute || isPublicInquiry || isForgotPassword) return NextResponse.next({ request });
+  if (pathname === "/" || isAuthRoute || isPublicInquiry || isPublicSolutions || isForgotPassword) return NextResponse.next({ request });
 
   let response = NextResponse.next({ request });
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
