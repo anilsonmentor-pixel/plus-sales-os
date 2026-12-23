@@ -1,5 +1,6 @@
 "use client";
 
+import BrandMark from "@/app/components/brand-mark";
 import Link from "next/link";
 
 const products = [
@@ -21,7 +22,7 @@ const faqs = [
 export default function LandingClient() {
   return <main className="agency-home hub-home">
     <header className="agency-nav hub-nav">
-      <Link href="/" className="agency-brand"><span className="brand-symbol" aria-hidden="true"><i/><b/><em/></span>+VENDAS<small>ESTRATÉGIA · MARKETING · TECNOLOGIA</small></Link>
+      <Link href="/" className="agency-brand"><BrandMark className="brand-symbol" />+VENDAS<small>ESTRATÉGIA · MARKETING · TECNOLOGIA</small></Link>
       <nav aria-label="Navegação principal">
         <div className="hub-menu"><a href="/solucoes/servicos">Produtos⌄</a><div className="hub-dropdown"><Link href="/solucoes/crm">CRM e clientes</Link><Link href="/solucoes/marketing">Marketing</Link><Link href="/solucoes/vendas">Vendas e pipeline</Link><Link href="/solucoes/automacao">Automações e IA</Link><Link href="/solucoes/analise">Relatórios</Link></div></div>
         <div className="hub-menu"><a href="/solucoes/pequenas-empresas">Soluções⌄</a><div className="hub-dropdown"><Link href="/solucoes/pequenas-empresas">Pequenas empresas</Link><Link href="/solucoes/equipas-comerciais">Equipas comerciais</Link><Link href="/solucoes/prestadores">Prestadores de serviços</Link></div></div>
