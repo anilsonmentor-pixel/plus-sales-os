@@ -183,3 +183,25 @@ html body .quote-page .quote-form button{background:var(--brand-accent)!importan
 html body .settings-page .settings-card{background:#151515!important;color:#fff!important;border-color:#383838!important}
 html body .settings-page .settings-heading h1{color:#fff!important}
 html body .settings-page .settings-form input{background:#090909!important;color:#fff!important;border-color:#444!important}
+
+
+/* Public customer chat — shared public shell */
+.pv-chat-root{position:fixed;right:24px;bottom:24px;z-index:1200;font-family:var(--brand-font)}
+.pv-chat-launcher{display:flex;align-items:center;gap:11px;border:1px solid #e07832;background:#b94d12;color:#fff;border-radius:999px;padding:12px 18px;box-shadow:0 12px 34px #0008;cursor:pointer;font-weight:700}
+.pv-chat-launcher span{font-size:20px;line-height:1}.pv-chat-launcher b{font-size:13px}
+.pv-chat-panel{position:absolute;right:0;bottom:66px;width:min(390px,calc(100vw - 28px));max-height:min(690px,calc(100vh - 110px));overflow:auto;border:1px solid #444;border-radius:18px;background:#111;box-shadow:0 24px 80px #000b;color:#fff}
+.pv-chat-head{position:sticky;top:0;display:flex;align-items:center;gap:11px;padding:16px;background:#090909;border-bottom:1px solid #333;z-index:2}
+.pv-chat-mark{width:36px;height:36px;border-radius:11px;background:#b94d12;display:grid;place-items:center;font-weight:900;font-size:22px}
+.pv-chat-head div{min-width:0;flex:1}.pv-chat-head b{display:block;font-size:14px}.pv-chat-head small{display:block;color:#aaa;font-size:10px;margin-top:4px;line-height:1.4}
+.pv-chat-head>button{border:0;background:transparent;color:#fff;font-size:24px;cursor:pointer}
+.pv-chat-body{padding:17px}.pv-chat-intro{font-size:12px;line-height:1.6;color:#ccc;margin:0 0 15px}
+.pv-chat-body form{display:grid;gap:11px}.pv-chat-body label{display:grid;gap:6px;font-size:11px;font-weight:700;color:#eee}.pv-chat-body label span{font-weight:400;color:#999}
+.pv-chat-body input,.pv-chat-body textarea{width:100%;min-width:0;border:1px solid #444;border-radius:8px;padding:11px;background:#080808;color:#fff;font:12px var(--brand-font);outline:none}
+.pv-chat-body input:focus,.pv-chat-body textarea:focus{border-color:#d8753b;box-shadow:0 0 0 3px #b94d1230}
+.pv-chat-body input::placeholder,.pv-chat-body textarea::placeholder{color:#777}
+.pv-chat-send{display:flex;justify-content:center;align-items:center;gap:9px;border:1px solid #d8753b;border-radius:8px;padding:12px;background:#b94d12;color:#fff;font-size:12px;font-weight:800;cursor:pointer}
+.pv-chat-send:disabled{opacity:.6;cursor:wait}.pv-chat-error{margin:0;color:#ffaaa0;font-size:11px}
+.pv-chat-privacy{font-size:9px;line-height:1.5;color:#999;margin:12px 0 8px}.pv-chat-alt{font-size:10px;color:#e07832;text-decoration:none}
+.pv-chat-success{padding:22px 6px;text-align:center}.pv-chat-success>span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#173321;color:#9be0b4;margin:0 auto 12px;font-size:22px}.pv-chat-success b{font-size:16px}.pv-chat-success p{font-size:12px;line-height:1.6;color:#bbb}.pv-chat-success button{border:1px solid #555;background:#222;color:#fff;border-radius:7px;padding:9px 12px;font-size:11px;cursor:pointer}
+.pv-chat-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+@media(max-width:600px){.pv-chat-root{right:14px;bottom:14px}.pv-chat-panel{bottom:62px;max-height:calc(100vh - 95px)}}
