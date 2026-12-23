@@ -7,7 +7,7 @@ type Props={organizationName:string;displayName:string;role:string;children:Reac
 const items=[
 ["/dashboard","⌂","Início"],["/crm","▦","CRM"],["/marketing","◷","Marketing"],
 ["/crm#deals","↗","Vendas"],["/crm#tasks","✓","Tarefas"],["/reports","▤","Relatórios"],["/settings","⚙","Definições"],
-["/crm#inquiries","✉","Pedidos recebidos"],["/servicos/novo-contacto","＋","Registar lead"],
+["/crm#inquiries","✉","Conversas e pedidos"],["/servicos/novo-contacto","＋","Registar lead"],
 ["/servicos/proposta","▤","Propostas"],["/projects","▣","Projectos"],["/servicos","✳","Serviços"],
 ["/solicitar-orcamento","↗","Formulário público"],["/crm#payments","Kz","Pagamentos"]
 ] as const;
@@ -24,7 +24,7 @@ export default function WorkspaceShell({organizationName,displayName,role,childr
  <button className="sidebar-toggle desktop-toggle" onClick={toggle} aria-label={collapsed?"Expandir menu":"Recolher menu"}>{collapsed?"›":"‹"}</button>
  <button className="sidebar-toggle mobile-toggle" onClick={()=>setMobileOpen(false)} aria-label="Fechar menu">×</button></div>
  <div className="workspace" title={organizationName}><span className="avatar">S</span><div className="workspace-copy"><b>{organizationName}</b><small>Espaço de trabalho</small></div></div>
- <p className="nav-label">PLATAFORMA</p><nav>{items.map(([href,icon,label])=><Link key={href} href={href} className={pathname===href.split("#")[0]&&!href.includes("#")?"active":""} title={collapsed?label:undefined} onClick={()=>setMobileOpen(false)}><span className="nav-icon" aria-hidden="true">{icon}</span><span className="nav-text">{label}</span></Link>)}</nav>
+ <p className="nav-label">ADMINISTRAÇÃO PRIVADA</p><nav>{items.map(([href,icon,label])=><Link key={href} href={href} className={pathname===href.split("#")[0]&&!href.includes("#")?"active":""} title={collapsed?label:undefined} onClick={()=>setMobileOpen(false)}><span className="nav-icon" aria-hidden="true">{icon}</span><span className="nav-text">{label}</span></Link>)}</nav>
  <p className="nav-label">EM PREPARAÇÃO</p><div className="workspace-upcoming">{preparing.map(([icon,label])=><div className="nav-disabled" key={label} title={label}><span className="nav-icon" aria-hidden="true">{icon}</span><span className="nav-text">{label}</span><em className="soon">EM BREVE</em></div>)}</div>
  <div className="sidebar-bottom"><Link className="help" href="/solicitar-orcamento" title={collapsed?"Abrir pedido de suporte":undefined}><span className="help-title">Precisas de ajuda?</span><small className="help-copy">Abrir pedido de suporte ↗</small></Link>
  <div className="profile"><span className="avatar red">{(displayName||"U").slice(0,1).toUpperCase()}</span><div className="profile-copy"><b>{displayName}</b><small>{role}</small></div></div>
