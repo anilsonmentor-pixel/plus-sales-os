@@ -38,16 +38,12 @@ export default function LandingClient() {
         <div className="agency-actions"><Link href="/solicitar-orcamento" className="agency-primary">Pedir uma demonstração <b>↗</b></Link><Link href="#produtos" className="agency-secondary">Explorar a plataforma <span>→</span></Link></div>
         <p className="hub-hero-note">Serviços e informação pública disponíveis sem conta. Plataforma privada com acesso autenticado.</p>
       </div>
-      <div className="hub-hero-visual">
-        <div className="hub-visual-top"><span>+VENDAS / VISÃO GERAL</span><span className="hub-live-dot">● WORKSPACE</span></div>
-        <div className="hub-visual-title"><div><small>PAINEL DE NEGÓCIO</small><h2>Uma visão. Várias frentes.</h2></div><span>DEMONSTRAÇÃO</span></div>
-        <div className="hub-visual-grid">
-          <article className="hub-kpi"><small>CONTACTOS</small><b>CRM</b><span>Relações organizadas</span><i>↗</i></article>
-          <article className="hub-kpi"><small>OPORTUNIDADES</small><b>Vendas</b><span>Pipeline acompanhado</span><i>↗</i></article>
-          <article className="hub-kpi"><small>PROCESSOS</small><b>Automações</b><span>Fluxos estruturados</span><i>↗</i></article>
-        </div>
-        <div className="hub-visual-chart"><div><small>ACTIVIDADE COMERCIAL</small><b>Indicadores para decidir</b></div><div className="hub-bars">{[32,48,38,68,54,77,61,91,70,83,66,100].map((v,i)=><i key={i} style={{height:v+"%"}}/>)}</div><div className="hub-chart-labels"><span>CAPTAR</span><span>ACOMPANHAR</span><span>CONVERTER</span></div></div>
-        <div className="hub-visual-foot"><span>MARKETING</span><b>×</b><span>VENDAS</span><b>×</b><span>OPERAÇÕES</span></div>
+      <div className="hub-hero-visual hub-hero-photo">
+        <img src="/images/business-documents.webp" alt="Profissional a analisar documentos numa mesa de trabalho" />
+        <div className="hub-photo-shade"/>
+        <div className="hub-photo-top"><span>+VENDAS / WORKSPACE</span><span>ESTRATÉGIA EM ACÇÃO</span></div>
+        <div className="hub-photo-copy"><small>DO PLANEAMENTO À EXECUÇÃO</small><strong>Mais contexto.<br/>Melhores decisões.</strong><span>Marketing · CRM · Vendas · Operações</span></div>
+        <div className="hub-photo-float"><small>OPERAÇÃO INTEGRADA</small><b>Uma visão.<br/>Várias frentes.</b><span>Organiza. Acompanha. Evolui.</span></div>
       </div>
     </section>
 
@@ -60,10 +56,15 @@ export default function LandingClient() {
 
     <section className="hub-feature-band" id="solucoes">
       <div className="hub-feature-copy"><p className="agency-kicker"><i/> SOLUÇÕES PARA EQUIPAS REAIS</p><h2>Menos informação dispersa. <em>Mais trabalho com contexto.</em></h2><p>Uma estrutura para acompanhar a relação com clientes, manter oportunidades visíveis e dar continuidade às tarefas do dia-a-dia.</p><ul><li>Visão partilhada de contactos e empresas</li><li>Pipeline comercial e tarefas de seguimento</li><li>Relatórios para acompanhar o trabalho</li></ul><Link href="/solicitar-orcamento" className="hub-text-link">Falar sobre a tua empresa ↗</Link></div>
-      <div className="hub-feature-visual"><div className="hub-record-card"><small>FICHA DE CLIENTE · EXEMPLO ILUSTRATIVO</small><div className="hub-record-head"><span>AC</span><div><b>Conta de demonstração</b><small>Registo de exemplo, sem dados reais</small></div><i>•••</i></div><div className="hub-record-tabs"><b>Resumo</b><span>Actividades</span><span>Associações</span></div><div className="hub-record-line"><span>Estado da relação</span><b>Em acompanhamento</b></div><div className="hub-record-line"><span>Próxima actividade</span><b>Seguimento comercial</b></div><div className="hub-record-timeline"><i/><span><b>Histórico centralizado</b><small>Notas, tarefas e interacções no mesmo contexto.</small></span></div></div></div>
+      <div className="hub-feature-visual hub-feature-photo"><img src="/images/team-collaboration.webp" alt="Equipa a colaborar na análise de um projecto" /><div className="hub-feature-photo-caption"><small>TRABALHO COM CONTEXTO</small><b>Uma equipa alinhada.<br/>Uma operação mais clara.</b></div></div>
     </section>
 
     <section className="hub-ai-band" id="recursos"><div><p className="agency-kicker"><i/> AUTOMAÇÃO E IA, COM RESPONSABILIDADE</p><h2>Processos mais claros. <em>Equipas mais focadas.</em></h2><p>Explora fluxos de trabalho, assistentes e automações que podem reduzir tarefas repetitivas. Cada função será apresentada como activa apenas quando estiver realmente integrada.</p><Link href="/servicos" className="hub-light-link">Conhecer as capacidades ↗</Link></div><div className="hub-ai-cards"><article><span>01</span><b>Captação</b><small>Entrada e organização de pedidos.</small></article><article><span>02</span><b>Seguimento</b><small>Tarefas e lembretes estruturados.</small></article><article><span>03</span><b>Análise</b><small>Informação para apoiar decisões.</small></article></div></section>
+
+    <section className="hub-analytics-band" id="relatorios">
+      <div className="hub-analytics-photo"><img src="/images/business-analytics.webp" alt="Profissional a analisar gráficos e indicadores de negócio" /><span>BUSINESS INTELLIGENCE</span></div>
+      <div className="hub-analytics-copy"><p className="agency-kicker"><i/> DADOS PARA DECIDIR</p><h2>Transforma informação em <em>próximos passos.</em></h2><p>Reúne indicadores comerciais e operacionais para compreender o que está a acontecer, identificar prioridades e acompanhar a evolução do negócio.</p><ul><li>Indicadores de contactos e oportunidades</li><li>Acompanhamento de tarefas e execução</li><li>Leitura clara de resultados por período</li></ul><Link href="/dashboard#reports">Explorar a visão geral ↗</Link></div>
+    </section>
 
     <section className="hub-solution-row" id="sobre"><div><p className="agency-kicker"><i/> UMA EXPERIÊNCIA PENSADA PARA NEGÓCIOS</p><h2>Uma plataforma que acompanha <em>o teu modo de trabalhar.</em></h2><p>Desde a primeira conversa até ao acompanhamento de oportunidades, a experiência deve manter a informação acessível e a navegação simples.</p></div><div className="hub-solution-list"><article><b>01</b><span><strong>Pequenas e médias empresas</strong><small>Centraliza relações, tarefas e prioridades.</small></span></article><article><b>02</b><span><strong>Equipas comerciais</strong><small>Acompanha leads, negócios e próximos passos.</small></span></article><article><b>03</b><span><strong>Prestadores de serviços</strong><small>Organiza pedidos, propostas e execução.</small></span></article></div></section>
 
