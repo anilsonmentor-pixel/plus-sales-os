@@ -1,4 +1,5 @@
 "use client";
+import BrandMark from "@/app/components/brand-mark";
 import Link from "next/link";
 import {useEffect,useState} from "react";
 import {usePathname} from "next/navigation";
@@ -19,7 +20,7 @@ export default function WorkspaceShell({organizationName,displayName,role,childr
  return <main className={`shell ${collapsed?"sidebar-collapsed":""} ${mobileOpen?"sidebar-mobile-open":""}`}>
  {mobileOpen&&<button className="sidebar-backdrop" aria-label="Fechar menu" onClick={()=>setMobileOpen(false)}/>}
  <aside className="sidebar" aria-label="Menu principal">
- <div className="sidebar-brand-row"><Link className="brand" href="/dashboard"><span className="brand-symbol" aria-hidden="true"><i/><b/><em/></span><span className="brand-wordmark">+VENDAS<small>OS · WORKSPACE</small></span></Link>
+ <div className="sidebar-brand-row"><Link className="brand" href="/dashboard"><BrandMark className="brand-symbol" /><span className="brand-wordmark">+VENDAS<small>OS · WORKSPACE</small></span></Link>
  <button className="sidebar-toggle desktop-toggle" onClick={toggle} aria-label={collapsed?"Expandir menu":"Recolher menu"}>{collapsed?"›":"‹"}</button>
  <button className="sidebar-toggle mobile-toggle" onClick={()=>setMobileOpen(false)} aria-label="Fechar menu">×</button></div>
  <div className="workspace" title={organizationName}><span className="avatar">S</span><div className="workspace-copy"><b>{organizationName}</b><small>Espaço de trabalho</small></div></div>
