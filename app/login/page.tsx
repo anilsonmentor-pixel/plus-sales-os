@@ -14,7 +14,7 @@ export default function LoginPage() {
   const [message, setMessage] = useState("");
   const [isError, setIsError] = useState(false);
 
-  async function signInWithProvider(provider: "google") {
+  async function signInWithProvider(provider: "google" | "facebook") {
     setBusy(true); setMessage(""); setIsError(false);
     try {
       const supabase = createClient();
@@ -68,6 +68,7 @@ export default function LoginPage() {
         <h2>{mode === "signin" ? "Bem-vindo de volta." : "Vamos criar o teu acesso."}</h2>
         <p className="auth-sub">{mode === "signin" ? "O teu próximo passo está à tua espera." : "Cria a tua conta e prepara o teu espaço de trabalho."}</p>
         <button className="oauth" disabled={busy} onClick={() => signInWithProvider("google")}><img className="google-image" src="/google-g.svg" alt="" width="20" height="20" /> Continuar com Google <span className="oauth-arrow">↗</span></button>
+        <button className="oauth" disabled={busy} onClick={() => signInWithProvider("facebook")}><span className="facebook-mark" aria-hidden="true">f</span> Continuar com Facebook <span className="oauth-arrow">↗</span></button>
         <div className="separator">ou continua com email</div>
         <form onSubmit={handleEmail}>
           <label>Email<input type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="nome@empresa.com" /></label>
