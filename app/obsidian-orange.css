@@ -8,7 +8,7 @@
  color-scheme:dark;
 }
 html,body{background:#090909!important;color:#fff!important}
-body{font-family:Inter,"Avenir Next",ui-sans-serif,system-ui,sans-serif!important}
+body{font-family:var(--brand-font)!important}
 ::selection{background:var(--brand-accent)!important;color:#fff!important}
 a{transition:color .18s ease,border-color .18s ease,background-color .18s ease}
 button,input,select,textarea{font:inherit}
