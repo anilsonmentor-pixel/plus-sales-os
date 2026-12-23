@@ -45,7 +45,7 @@ export default async function Home() {
     <section className="main"><header><div className="crumb">Workspace <span>/</span> Visão geral</div><div className="header-actions"><form action="/auth/signout" method="post"><button type="submit" aria-label="Terminar sessão">Sair</button></form><span className="avatar red">S</span></div></header>
       <div className="content"><div className="welcome"><div><p className="eyebrow">{dateLabel.toLocaleUpperCase("pt-PT")}</p><h1>Visão geral<span>.</span></h1><p className="sub">Acompanha o crescimento do teu negócio num só lugar.</p></div><Link className="primary action-link" href="/crm">＋ Gerir CRM</Link></div>
       <div className="notice"><span>✦</span><div><b>Bem-vindo ao teu espaço {org?.name ?? ""}.</b><p>Os indicadores abaixo são calculados a partir dos dados registados no teu CRM.</p></div><span className="notice-tag">DADOS REAIS</span></div>
-      <div className="section-head"><div><h2>Indicadores principais</h2><p>Resumo do desempenho comercial</p></div></div>
+      <div id="reports" className="section-head"><div><h2>Indicadores principais</h2><p>Resumo do desempenho comercial</p></div></div>
       <div className="metrics">
         <article className="metric"><div className="metric-top"><span>Leads</span><span className="metric-icon">↗</span></div><strong>{leadCount ?? 0}</strong><small>Contactos em fase de lead</small></article>
         <article className="metric"><div className="metric-top"><span>Contactos</span><span className="metric-icon">♙</span></div><strong>{contactCount ?? 0}</strong><small>Registos na base de clientes</small></article>
