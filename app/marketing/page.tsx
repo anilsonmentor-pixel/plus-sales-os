@@ -2,6 +2,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { createMarketingPost, updateMarketingPostStatus, deleteMarketingPost } from "./actions";
+import WorkspaceShell from "@/app/components/workspace-shell";
 
 const platforms: Record<string, string> = {
   facebook: "Facebook",
