@@ -23,9 +23,9 @@ export default function LandingClient() {
     <header className="agency-nav hub-nav">
       <Link href="/" className="agency-brand"><span className="brand-symbol" aria-hidden="true"><i/><b/><em/></span>+VENDAS<small>ESTRATÉGIA · MARKETING · TECNOLOGIA</small></Link>
       <nav aria-label="Navegação principal">
-        <div className="hub-menu"><a href="#produtos">Produtos⌄</a><div className="hub-dropdown"><a href="#crm">CRM e clientes</a><a href="#marketing">Marketing</a><a href="#vendas">Vendas e pipeline</a><a href="#automacao">Automações e IA</a><a href="#relatorios">Relatórios</a></div></div>
-        <div className="hub-menu"><a href="#solucoes">Soluções⌄</a><div className="hub-dropdown"><a href="#solucoes">Pequenas empresas</a><a href="#solucoes">Equipas comerciais</a><a href="#solucoes">Prestadores de serviços</a></div></div>
-        <a href="#precos">Preços</a><a href="#recursos">Recursos</a><a href="#sobre">Sobre</a>
+        <div className="hub-menu"><a href="/servicos">Produtos⌄</a><div className="hub-dropdown"><Link href="/servicos#crm">CRM e clientes</Link><Link href="/servicos#marketing">Marketing</Link><Link href="/servicos#vendas">Vendas e pipeline</Link><Link href="/servicos#automacao">Automações e IA</Link><Link href="/reports">Relatórios</Link></div></div>
+        <div className="hub-menu"><a href="/servicos">Soluções⌄</a><div className="hub-dropdown"><Link href="/servicos#pequenas-empresas">Pequenas empresas</Link><Link href="/servicos#equipas-comerciais">Equipas comerciais</Link><Link href="/servicos#prestadores">Prestadores de serviços</Link></div></div>
+        <Link href="/planos">Preços</Link><Link href="/servicos#recursos">Recursos</Link><Link href="/servicos#sobre">Sobre</Link>
       </nav>
       <div className="agency-nav-actions"><Link href="/login" className="agency-login">Entrar</Link><Link href="/solicitar-orcamento" className="agency-nav-cta">Pedir demonstração <span>↗</span></Link></div>
     </header>
@@ -35,7 +35,7 @@ export default function LandingClient() {
         <p className="agency-kicker"><i/> CRESCIMENTO EMPRESARIAL, COM MAIS CLAREZA</p>
         <h1>Organiza o teu negócio. <em>Cria procura. Fecha oportunidades.</em></h1>
         <p className="agency-lead">A +VENDAS liga marketing, vendas, clientes e operações para ajudar empresas a trabalhar com mais método e visão.</p>
-        <div className="agency-actions"><Link href="/solicitar-orcamento" className="agency-primary">Pedir uma demonstração <b>↗</b></Link><Link href="#produtos" className="agency-secondary">Explorar a plataforma <span>→</span></Link></div>
+        <div className="agency-actions"><Link href="/solicitar-orcamento" className="agency-primary">Pedir uma demonstração <b>↗</b></Link><Link href="/servicos" className="agency-secondary">Explorar a plataforma <span>→</span></Link></div>
         <p className="hub-hero-note">Serviços e informação pública disponíveis sem conta. Plataforma privada com acesso autenticado.</p>
       </div>
       <div className="hub-hero-visual hub-hero-photo">
@@ -51,7 +51,7 @@ export default function LandingClient() {
 
     <section className="hub-products" id="produtos">
       <div className="hub-section-intro"><p className="agency-kicker"><i/> PLATAFORMA + SERVIÇOS</p><h2>As ferramentas certas para <em>cada etapa do crescimento.</em></h2><p>Começa pela necessidade real da tua empresa. Acrescenta capacidades à medida que a operação evolui.</p></div>
-      <div className="hub-product-grid">{products.map(p=><article id={p.tag==="CRM"?"crm":p.tag==="MARKETING"?"marketing":p.tag==="VENDAS"?"vendas":p.tag==="AUTOMAÇÃO + IA"?"automacao":p.tag==="ANÁLISE"?"relatorios":"servicos"} key={p.n}><div className="hub-product-top"><span>{p.n}</span><small>{p.tag}</small></div><h3>{p.title}</h3><p>{p.text}</p><Link href="/servicos">Saber mais <b>↗</b></Link></article>)}</div>
+      <div className="hub-product-grid">{products.map(p=><article id={p.tag==="CRM"?"crm":p.tag==="MARKETING"?"marketing":p.tag==="VENDAS"?"vendas":p.tag==="AUTOMAÇÃO + IA"?"automacao":p.tag==="ANÁLISE"?"relatorios":"servicos"} key={p.n}><div className="hub-product-top"><span>{p.n}</span><small>{p.tag}</small></div><h3>{p.title}</h3><p>{p.text}</p><Link href={`/servicos#${p.tag==="CRM"?"crm":p.tag==="MARKETING"?"marketing":p.tag==="VENDAS"?"vendas":p.tag==="AUTOMAÇÃO + IA"?"automacao":p.tag==="ANÁLISE"?"relatorios":"servicos"}`}>Saber mais <b>↗</b></Link></article>)}</div>
     </section>
 
     <section className="hub-feature-band" id="solucoes">
@@ -74,6 +74,6 @@ export default function LandingClient() {
 
     <section className="hub-final"><div><p className="agency-kicker"><i/> A PRÓXIMA ETAPA COMEÇA COM UMA CONVERSA</p><h2>Vamos tornar o teu negócio <em>mais organizado e preparado para crescer?</em></h2><p>Partilha o teu desafio. A proposta começa por compreender o que realmente precisas.</p></div><Link href="/solicitar-orcamento">Pedir demonstração ↗</Link></section>
 
-    <footer className="agency-footer hub-footer"><div><Link href="/" className="agency-brand"><span className="brand-symbol" aria-hidden="true"><i/><b/><em/></span>+VENDAS<small>ESTRATÉGIA · MARKETING · TECNOLOGIA</small></Link><p>Estratégia, marketing e tecnologia para negócios em Angola.</p></div><div className="hub-footer-col"><b>Produtos</b><a href="#crm">CRM</a><a href="#marketing">Marketing</a><a href="#vendas">Vendas</a><a href="#automacao">Automações e IA</a></div><div className="hub-footer-col"><b>Empresa</b><a href="#sobre">Sobre</a><Link href="/servicos">Serviços</Link><Link href="/solicitar-orcamento">Contacto</Link></div><div className="hub-footer-col"><b>Conta</b><Link href="/login">Entrar</Link><Link href="/solicitar-orcamento">Pedir demonstração</Link></div><small>© {new Date().getFullYear()} +VENDAS · Luanda, Angola</small></footer>
+    <footer className="agency-footer hub-footer"><div><Link href="/" className="agency-brand"><span className="brand-symbol" aria-hidden="true"><i/><b/><em/></span>+VENDAS<small>ESTRATÉGIA · MARKETING · TECNOLOGIA</small></Link><p>Estratégia, marketing e tecnologia para negócios em Angola.</p></div><div className="hub-footer-col"><b>Produtos</b><a href="/servicos#crm">CRM</a><a href="/servicos#marketing">Marketing</a><a href="/servicos#vendas">Vendas</a><a href="/servicos#automacao">Automações e IA</a></div><div className="hub-footer-col"><b>Empresa</b><a href="/servicos#sobre">Sobre</a><Link href="/servicos">Serviços</Link><Link href="/solicitar-orcamento">Contacto</Link></div><div className="hub-footer-col"><b>Conta</b><Link href="/login">Entrar</Link><Link href="/solicitar-orcamento">Pedir demonstração</Link></div><small>© {new Date().getFullYear()} +VENDAS · Luanda, Angola</small></footer>
   </main>;
 }
