@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import WorkspaceShell from "@/app/components/workspace-shell";
 import { updateProfile } from "./actions";
 import "./settings.css";
+import SiteCustomizer from "@/app/components/site-customizer";
 export default async function SettingsPage({searchParams}:{searchParams:Promise<{success?:string;error?:string}>}) {
  const params=await searchParams,supabase=await createClient();
  const {data:{user}}=await supabase.auth.getUser();
@@ -25,6 +26,10 @@ export default async function SettingsPage({searchParams}:{searchParams:Promise<
      <p className="settings-note">As permissões de acesso são geridas pela organização. Alterações de função e acesso não são disponibilizadas neste ecrã.</p>
     </section>
    </div>
+   <section className="settings-card" style={{marginTop:18}}>
+    <div className="settings-card-head"><span>03</span><div><h2>Personalização visual</h2><p>Controla a cor de destaque, tipografia, movimento e imagens principais.</p></div></div>
+    <SiteCustomizer/>
+   </section>
   </div>
  </WorkspaceShell>;
 }
