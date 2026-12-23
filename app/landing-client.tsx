@@ -25,7 +25,7 @@ export default function LandingClient() {
       <nav aria-label="Navegação principal">
         <div className="hub-menu"><a href="/solucoes/servicos">Produtos⌄</a><div className="hub-dropdown"><Link href="/solucoes/crm">CRM e clientes</Link><Link href="/solucoes/marketing">Marketing</Link><Link href="/solucoes/vendas">Vendas e pipeline</Link><Link href="/solucoes/automacao">Automações e IA</Link><Link href="/solucoes/analise">Relatórios</Link></div></div>
         <div className="hub-menu"><a href="/solucoes/pequenas-empresas">Soluções⌄</a><div className="hub-dropdown"><Link href="/solucoes/pequenas-empresas">Pequenas empresas</Link><Link href="/solucoes/equipas-comerciais">Equipas comerciais</Link><Link href="/solucoes/prestadores">Prestadores de serviços</Link></div></div>
-        <Link href="/planos">Preços</Link><Link href="/solucoes/automacao">Recursos</Link><Link href="/solucoes/servicos">Sobre</Link>
+        <Link href="/precos">Preços</Link><Link href="/solucoes/automacao">Recursos</Link><Link href="/solucoes/servicos">Sobre</Link>
       </nav>
       <div className="agency-nav-actions"><Link href="/login" className="agency-login">Entrar</Link><Link href="/solicitar-orcamento" className="agency-nav-cta">Pedir demonstração <span>↗</span></Link></div>
     </header>
@@ -35,7 +35,7 @@ export default function LandingClient() {
         <p className="agency-kicker"><i/> CRESCIMENTO EMPRESARIAL, COM MAIS CLAREZA</p>
         <h1>Organiza o teu negócio. <em>Cria procura. Fecha oportunidades.</em></h1>
         <p className="agency-lead">A +VENDAS liga marketing, vendas, clientes e operações para ajudar empresas a trabalhar com mais método e visão.</p>
-        <div className="agency-actions"><Link href="/solicitar-orcamento" className="agency-primary">Pedir uma demonstração <b>↗</b></Link><Link href="/servicos" className="agency-secondary">Explorar a plataforma <span>→</span></Link></div>
+        <div className="agency-actions"><Link href="/solicitar-orcamento" className="agency-primary">Pedir uma demonstração <b>↗</b></Link><Link href="/solucoes/servicos" className="agency-secondary">Explorar a plataforma <span>→</span></Link></div>
         <p className="hub-hero-note">Serviços e informação pública disponíveis sem conta. Plataforma privada com acesso autenticado.</p>
       </div>
       <div className="hub-hero-visual hub-hero-photo">
@@ -59,7 +59,7 @@ export default function LandingClient() {
       <div className="hub-feature-visual hub-feature-photo"><img src="/images/team-collaboration.webp" alt="Equipa a colaborar na análise de um projecto" /><div className="hub-feature-photo-caption"><small>TRABALHO COM CONTEXTO</small><b>Uma equipa alinhada.<br/>Uma operação mais clara.</b></div></div>
     </section>
 
-    <section className="hub-ai-band" id="recursos"><div><p className="agency-kicker"><i/> AUTOMAÇÃO E IA, COM RESPONSABILIDADE</p><h2>Processos mais claros. <em>Equipas mais focadas.</em></h2><p>Explora fluxos de trabalho, assistentes e automações que podem reduzir tarefas repetitivas. Cada função será apresentada como activa apenas quando estiver realmente integrada.</p><Link href="/servicos" className="hub-light-link">Conhecer as capacidades ↗</Link></div><div className="hub-ai-cards"><article><span>01</span><b>Captação</b><small>Entrada e organização de pedidos.</small></article><article><span>02</span><b>Seguimento</b><small>Tarefas e lembretes estruturados.</small></article><article><span>03</span><b>Análise</b><small>Informação para apoiar decisões.</small></article></div></section>
+    <section className="hub-ai-band" id="recursos"><div><p className="agency-kicker"><i/> AUTOMAÇÃO E IA, COM RESPONSABILIDADE</p><h2>Processos mais claros. <em>Equipas mais focadas.</em></h2><p>Explora fluxos de trabalho, assistentes e automações que podem reduzir tarefas repetitivas. Cada função será apresentada como activa apenas quando estiver realmente integrada.</p><Link href="/solucoes/servicos" className="hub-light-link">Conhecer as capacidades ↗</Link></div><div className="hub-ai-cards"><article><span>01</span><b>Captação</b><small>Entrada e organização de pedidos.</small></article><article><span>02</span><b>Seguimento</b><small>Tarefas e lembretes estruturados.</small></article><article><span>03</span><b>Análise</b><small>Informação para apoiar decisões.</small></article></div></section>
 
     <section className="hub-analytics-band" id="relatorios">
       <div className="hub-analytics-photo"><img src="/images/business-analytics.webp" alt="Profissional a analisar gráficos e indicadores de negócio" /><span>BUSINESS INTELLIGENCE</span></div>
@@ -74,6 +74,6 @@ export default function LandingClient() {
 
     <section className="hub-final"><div><p className="agency-kicker"><i/> A PRÓXIMA ETAPA COMEÇA COM UMA CONVERSA</p><h2>Vamos tornar o teu negócio <em>mais organizado e preparado para crescer?</em></h2><p>Partilha o teu desafio. A proposta começa por compreender o que realmente precisas.</p></div><Link href="/solicitar-orcamento">Pedir demonstração ↗</Link></section>
 
-    <footer className="agency-footer hub-footer"><div><Link href="/" className="agency-brand"><span className="brand-symbol" aria-hidden="true"><i/><b/><em/></span>+VENDAS<small>ESTRATÉGIA · MARKETING · TECNOLOGIA</small></Link><p>Estratégia, marketing e tecnologia para negócios em Angola.</p></div><div className="hub-footer-col"><b>Produtos</b><a href="/solucoes/crm">CRM</a><a href="/solucoes/marketing">Marketing</a><a href="/solucoes/vendas">Vendas</a><a href="/solucoes/automacao">Automações e IA</a></div><div className="hub-footer-col"><b>Empresa</b><a href="/solucoes/servicos">Sobre</a><Link href="/servicos">Serviços</Link><Link href="/solicitar-orcamento">Contacto</Link></div><div className="hub-footer-col"><b>Conta</b><Link href="/login">Entrar</Link><Link href="/solicitar-orcamento">Pedir demonstração</Link></div><small>© {new Date().getFullYear()} +VENDAS · Luanda, Angola</small></footer>
+    <footer className="agency-footer hub-footer"><div><Link href="/" className="agency-brand"><span className="brand-symbol" aria-hidden="true"><i/><b/><em/></span>+VENDAS<small>ESTRATÉGIA · MARKETING · TECNOLOGIA</small></Link><p>Estratégia, marketing e tecnologia para negócios em Angola.</p></div><div className="hub-footer-col"><b>Produtos</b><a href="/solucoes/crm">CRM</a><a href="/solucoes/marketing">Marketing</a><a href="/solucoes/vendas">Vendas</a><a href="/solucoes/automacao">Automações e IA</a></div><div className="hub-footer-col"><b>Empresa</b><a href="/solucoes/servicos">Sobre</a><Link href="/solucoes/servicos">Serviços</Link><Link href="/solicitar-orcamento">Contacto</Link></div><div className="hub-footer-col"><b>Conta</b><Link href="/login">Entrar</Link><Link href="/solicitar-orcamento">Pedir demonstração</Link></div><small>© {new Date().getFullYear()} +VENDAS · Luanda, Angola</small></footer>
   </main>;
 }
