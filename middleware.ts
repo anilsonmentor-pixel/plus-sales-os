@@ -10,8 +10,9 @@ export async function middleware(request: NextRequest) {
   const isPlans = pathname.startsWith("/planos");
   const isPublicInquiry = pathname.startsWith("/solicitar-orcamento");
   const isPublicSolutions = pathname.startsWith("/solucoes");
+  const isPublicPricing = pathname.startsWith("/precos");
 
-  if (pathname === "/" || isAuthRoute || isPublicInquiry || isPublicSolutions || isForgotPassword) return NextResponse.next({ request });
+  if (pathname === "/" || isAuthRoute || isPublicInquiry || isPublicSolutions || isPublicPricing || isForgotPassword) return NextResponse.next({ request });
 
   let response = NextResponse.next({ request });
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
