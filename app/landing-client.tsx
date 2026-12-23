@@ -40,7 +40,7 @@ export default function LandingClient() {
         <p className="hub-hero-note">Serviços e informação pública disponíveis sem conta. Plataforma privada com acesso autenticado.</p>
       </div>
       <div className="hub-hero-visual hub-hero-photo">
-        <img src="/images/business-documents.webp" alt="Profissional a analisar documentos numa mesa de trabalho" />
+        <img data-site-image="hero" src="/images/business-documents.webp" alt="Profissional a analisar documentos numa mesa de trabalho" />
         <div className="hub-photo-shade"/>
         <div className="hub-photo-top"><span>+VENDAS / WORKSPACE</span><span>ESTRATÉGIA EM ACÇÃO</span></div>
         <div className="hub-photo-copy"><small>DO PLANEAMENTO À EXECUÇÃO</small><strong>Mais contexto.<br/>Melhores decisões.</strong><span>Marketing · CRM · Vendas · Operações</span></div>
@@ -57,13 +57,13 @@ export default function LandingClient() {
 
     <section className="hub-feature-band" id="solucoes">
       <div className="hub-feature-copy"><p className="agency-kicker"><i/> SOLUÇÕES PARA EQUIPAS REAIS</p><h2>Menos informação dispersa. <em>Mais trabalho com contexto.</em></h2><p>Uma estrutura para acompanhar a relação com clientes, manter oportunidades visíveis e dar continuidade às tarefas do dia-a-dia.</p><ul><li>Visão partilhada de contactos e empresas</li><li>Pipeline comercial e tarefas de seguimento</li><li>Relatórios para acompanhar o trabalho</li></ul><Link href="/solicitar-orcamento" className="hub-text-link">Falar sobre a tua empresa ↗</Link></div>
-      <div className="hub-feature-visual hub-feature-photo"><img src="/images/team-collaboration.webp" alt="Equipa a colaborar na análise de um projecto" /><div className="hub-feature-photo-caption"><small>TRABALHO COM CONTEXTO</small><b>Uma equipa alinhada.<br/>Uma operação mais clara.</b></div></div>
+      <div className="hub-feature-visual hub-feature-photo"><img data-site-image="team" src="/images/team-collaboration.webp" alt="Equipa a colaborar na análise de um projecto" /><div className="hub-feature-photo-caption"><small>TRABALHO COM CONTEXTO</small><b>Uma equipa alinhada.<br/>Uma operação mais clara.</b></div></div>
     </section>
 
     <section className="hub-ai-band" id="recursos"><div><p className="agency-kicker"><i/> AUTOMAÇÃO E IA, COM RESPONSABILIDADE</p><h2>Processos mais claros. <em>Equipas mais focadas.</em></h2><p>Explora fluxos de trabalho, assistentes e automações que podem reduzir tarefas repetitivas. Cada função será apresentada como activa apenas quando estiver realmente integrada.</p><Link href="/solucoes/servicos" className="hub-light-link">Conhecer as capacidades ↗</Link></div><div className="hub-ai-cards"><article><span>01</span><b>Captação</b><small>Entrada e organização de pedidos.</small></article><article><span>02</span><b>Seguimento</b><small>Tarefas e lembretes estruturados.</small></article><article><span>03</span><b>Análise</b><small>Informação para apoiar decisões.</small></article></div></section>
 
     <section className="hub-analytics-band" id="relatorios">
-      <div className="hub-analytics-photo"><img src="/images/business-analytics.webp" alt="Profissional a analisar gráficos e indicadores de negócio" /><span>BUSINESS INTELLIGENCE</span></div>
+      <div className="hub-analytics-photo"><img data-site-image="analytics" src="/images/business-analytics.webp" alt="Profissional a analisar gráficos e indicadores de negócio" /><span>BUSINESS INTELLIGENCE</span></div>
       <div className="hub-analytics-copy"><p className="agency-kicker"><i/> DADOS PARA DECIDIR</p><h2>Transforma informação em <em>próximos passos.</em></h2><p>Reúne indicadores comerciais e operacionais para compreender o que está a acontecer, identificar prioridades e acompanhar a evolução do negócio.</p><ul><li>Indicadores de contactos e oportunidades</li><li>Acompanhamento de tarefas e execução</li><li>Leitura clara de resultados por período</li></ul><Link href="/dashboard#reports">Explorar a visão geral ↗</Link></div>
     </section>
 
