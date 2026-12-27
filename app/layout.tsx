@@ -5,6 +5,7 @@ import "./brand-refresh.css";
 import "./navy-motion.css";
 import "./workspace-navigation.css";
 import "./obsidian-orange.css";
+import "./product-polish.css";
 import PageTransition from "./components/page-transition";
 
 export const metadata: Metadata = {
