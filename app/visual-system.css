@@ -113,7 +113,7 @@ html.no-site-motion *,html.no-site-motion *:before,html.no-site-motion *:after{a
 
 /* Shared public auth pages */
 .software-auth:not(.software-auth-split){background:var(--ui-bg)!important;color:var(--ui-text)!important}
-.software-auth:not(.software-auth-split) .software-auth-panel{background:var(--ui-surface)!important;color:var(--ui-text)!important;border-color:var(--ui-border)!important;border-radius:var(--ui-radius)!important}
+.software-auth:not(.software-auth-split) .software-auth-panel{background:var(--ui-surface)!important;color:var(--ui-text)!important;border-color:var(--ui-border)!important;border-radius:calc(var(--ui-radius)*1px)!important}
 .software-auth:not(.software-auth-split) .software-auth-heading h1,.software-auth:not(.software-auth-split) .software-auth-brand{color:var(--ui-text)!important}
 .software-auth:not(.software-auth-split) .software-auth-heading>p:last-child,.software-auth:not(.software-auth-split) .software-auth-switch,.software-auth:not(.software-auth-split) .software-auth-foot{color:var(--ui-muted)!important}
 .software-auth:not(.software-auth-split) .software-auth-kicker,.software-auth:not(.software-auth-split) .software-forgot a,.software-auth:not(.software-auth-split) .software-auth-switch button{color:var(--ui-primary)!important}
@@ -135,3 +135,16 @@ html.no-site-motion *,html.no-site-motion *:before,html.no-site-motion *:after{a
 .processing-track{width:190px;height:4px;border-radius:9px;overflow:hidden;position:relative}
 .processing-track i{display:block;width:42%;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--ui-primary),var(--ui-secondary),var(--ui-accent));transform:translateX(-110%)}
 @keyframes processing-progress{0%{transform:translateX(-110%)}100%{transform:translateX(250%)}}
+
+/* Final semantic layer so the editable palette reaches legacy routes and components too. */
+html body :is(h1,h2,h3,h4,h5,h6,strong,b,th,dt,dd,label,.crm-heading,.settings-heading){color:var(--ui-text)!important}
+html body :is(p,small,li,figcaption,.muted,.help-copy,.settings-note,.crm-back,.auth-sub){color:var(--ui-muted)!important}
+html body :is(a,.text-link,.danger-link,.panel-head a,.crm-top nav a:hover){color:var(--ui-primary)!important}
+html body :is(input,select,textarea,button){accent-color:var(--ui-primary)}
+html body :is(.quote-page,.solution-public,.agency-home,.hub-home,.client-portal,.client-waiting,.crm-shell,.shell,.auth-shell,.software-auth){background-color:var(--ui-bg)!important;color:var(--ui-text)!important}
+html body :is(.agency-nav,.hub-nav,.solution-public>header,.quote-nav,.client-portal header,.client-portal footer){background:var(--ui-surface)!important;border-color:var(--ui-border)!important}
+html body :is(.agency-services article,.agency-packages article,.agency-case,.hub-home article,.solution-details,.quote-card,.client-cards article,.client-stats article){background:var(--ui-surface)!important;border-color:var(--ui-border)!important;color:var(--ui-text)!important}
+html body :is(.agency-primary,.agency-nav-cta,.agency-packages a,.agency-final>a,.solution-cta,.solution-button,.quote-form button,.pv-chat-launcher,.pv-chat-send){background:linear-gradient(110deg,var(--ui-primary),var(--ui-secondary))!important;color:#fff!important;border-color:transparent!important}
+html body :is(.agency-kicker,.quote-kicker,.quote-form-kicker,.solution-eyebrow,.hub-kicker){color:var(--ui-accent)!important}
+html body :is(.agency-footer,.hub-footer,.quote-footer){border-color:var(--ui-border)!important}
+html body :is(.crm-table th,.client-table th){color:var(--ui-primary)!important}
