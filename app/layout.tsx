@@ -5,14 +5,17 @@ import "./brand-refresh.css";
 import "./navy-motion.css";
 import "./workspace-navigation.css";
 import "./obsidian-orange.css";
+import "./visual-system.css";
+import "./homepage.css";
+import ThemeRuntime from "./components/theme-runtime";
 import PageTransition from "./components/page-transition";
 
 export const metadata: Metadata = {
   title: "+VENDAS OS | Software de gestão empresarial",
-  description: "Workspace empresarial para CRM, vendas, marketing, projectos e operações.",
+  description: "Plataforma de gestão empresarial para CRM, vendas, marketing, projectos e operações.",
   applicationName: "+VENDAS OS",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="pt"><body>{children}<PageTransition /></body></html>;
+  return <html lang="pt"><body><ThemeRuntime />{children}<PageTransition /></body></html>;
 }
