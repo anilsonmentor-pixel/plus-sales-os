@@ -73,10 +73,10 @@ export async function middleware(request: NextRequest) {
   const { data: clientAccess, error: clientError } = await supabase.rpc("has_client_portal_access");
   if (clientError) return NextResponse.redirect(new URL("/login?error=permissions", request.url));
 
-  if (isLogin) return NextResponse.redirect(new URL(clientAccess ? "/cliente" : "/cliente/aguarda", request.url));
+  if (isLogin) return NextResponse.redirect(new URL(clientAccess ? "/cliente" : "/onboarding", request.url));
   if (isClientWaiting) return response;
   if (isClientArea && clientAccess) return response;
-  return NextResponse.redirect(new URL(clientAccess ? "/cliente" : "/cliente/aguarda", request.url));
+  return NextResponse.redirect(new URL(clientAccess ? "/cliente" : "/onboarding", request.url));
 }
 
 export const config = {
