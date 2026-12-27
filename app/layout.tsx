@@ -3,6 +3,7 @@ import "./globals.css";
 import "./auth.css";
 import "./brand-refresh.css";
 import "./navy-motion.css";
+import "./hub-home.css";
 import "./home-photography.css";
 import "./workspace-navigation.css";
 import "./obsidian-orange.css";
