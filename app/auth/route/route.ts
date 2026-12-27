@@ -14,5 +14,5 @@ export async function GET(request:Request){
  const {data:membership}=await supabase.from("organization_members").select("organization_id").eq("user_id",user.id).limit(1).maybeSingle();
  if(membership)return NextResponse.redirect(new URL("/dashboard",origin));
  const {data:clientAccess}=await supabase.rpc("has_client_portal_access");
- return NextResponse.redirect(new URL(clientAccess?"/cliente":"/cliente/aguarda",origin));
+ return NextResponse.redirect(new URL(clientAccess?"/cliente":"/onboarding",origin));
 }
