@@ -15,9 +15,11 @@ const reasons: Record<string,string> = {
   explore: "Ainda estou a descobrir o que preciso.",
 };
 
-export default async function RequestQuote({ searchParams }: { searchParams: Promise<{ success?: string; error?: string; reason?: string }> }) {
+export default async function RequestQuote({ searchParams }: { searchParams: Promise<{ success?: string; error?: string; reason?: string; servico?: string }> }) {
   const params = await searchParams;
   const initialReason = params.reason && reasons[params.reason] ? params.reason : "";
+  const services: Record<string,string> = { crm:"CRM e organização comercial", marketing:"Marketing e conteúdos", vendas:"CRM e organização comercial", automacao:"Quero orientação para escolher", analise:"Business Intelligence e relatórios", servicos:"Quero orientação para escolher" };
+  const initialService = params.servico ? (services[params.servico] ?? "") : "";
   return <main className="quote-page">
     <header className="quote-nav"><Link href="/" className="quote-logo"><BrandMark className="brand-mark quote-brand-mark" title="+VENDAS"/>+VENDAS</Link><Link href="/solucoes/servicos">← Explorar soluções</Link></header>
     <section className="quote-wrap">
@@ -31,7 +33,7 @@ export default async function RequestQuote({ searchParams }: { searchParams: Pro
           <label>Qual é o teu email? *<input name="email" type="email" required maxLength={254} placeholder="nome@empresa.com" /></label>
           <label>Telefone (opcional)<input name="phone" type="tel" maxLength={40} placeholder="+244 ..." /></label>
           <label>O que te trouxe até nós? *<select name="reason" required defaultValue={initialReason}><option value="" disabled>Escolhe o teu momento</option><option value="launch">Quero lançar uma ideia ou negócio</option><option value="grow">Quero atrair clientes e vender mais</option><option value="organize">Quero organizar a minha operação</option><option value="explore">Ainda estou a explorar possibilidades</option></select></label>
-          <label>Em que podemos ajudar? *<select name="service" required defaultValue=""><option value="" disabled>Escolhe uma área ou pede orientação</option><option>Website ou landing page</option><option>Branding e identidade visual</option><option>Marketing e conteúdos</option><option>CRM e organização comercial</option><option>Business Intelligence e relatórios</option><option>Pacote +VENDAS Start</option><option>Pacote +VENDAS Business</option><option>Pacote +VENDAS Growth</option><option>Quero orientação para escolher</option></select></label>
+          <label>Em que podemos ajudar? *<select name="service" required defaultValue={initialService}><option value="" disabled>Escolhe uma área ou pede orientação</option><option>Website ou landing page</option><option>Branding e identidade visual</option><option>Marketing e conteúdos</option><option>CRM e organização comercial</option><option>Business Intelligence e relatórios</option><option>Pacote +VENDAS Start</option><option>Pacote +VENDAS Business</option><option>Pacote +VENDAS Growth</option><option>Quero orientação para escolher</option></select></label>
           <label>Que mudança gostarias de ver no teu negócio? *<textarea name="message" required minLength={10} maxLength={1600} rows={5} placeholder="Conta-nos o desafio, o objectivo, o prazo ou qualquer detalhe importante..."/></label>
           <label className="quote-upload">Documentos de apoio (opcional)
             <input name="attachments" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.xls,.xlsx,.txt,.zip" />
