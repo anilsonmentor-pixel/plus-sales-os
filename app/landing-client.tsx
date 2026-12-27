@@ -26,7 +26,7 @@ export default function LandingClient() {
       <nav aria-label="Navegação principal">
         <div className="hub-menu"><a href="/solucoes/servicos">Produtos⌄</a><div className="hub-dropdown"><Link href="/solucoes/crm">CRM e clientes</Link><Link href="/solucoes/marketing">Marketing</Link><Link href="/solucoes/vendas">Vendas e pipeline</Link><Link href="/solucoes/automacao">Automações e IA</Link><Link href="/solucoes/analise">Relatórios</Link></div></div>
         <div className="hub-menu"><a href="/solucoes/pequenas-empresas">Soluções⌄</a><div className="hub-dropdown"><Link href="/solucoes/pequenas-empresas">Pequenas empresas</Link><Link href="/solucoes/equipas-comerciais">Equipas comerciais</Link><Link href="/solucoes/prestadores">Prestadores de serviços</Link></div></div>
-        <Link href="/precos">Preços</Link><Link href="/solucoes/automacao">Recursos</Link><Link href="/solucoes/servicos">Sobre</Link>
+        <Link href="/precos">Preços</Link><Link href="/solucoes/automacao">Recursos</Link><a href="/#sobre">Sobre</a>
       </nav>
       <div className="agency-nav-actions"><Link href="/login" className="agency-login">Área privada</Link><Link href="/solicitar-orcamento" className="agency-nav-cta">Pedir demonstração <span>↗</span></Link></div>
     </header>
@@ -64,7 +64,7 @@ export default function LandingClient() {
 
     <section className="hub-analytics-band" id="relatorios">
       <div className="hub-analytics-photo"><img data-site-image="analytics" src="/images/business-analytics.webp" alt="Profissional a analisar gráficos e indicadores de negócio" /><span>BUSINESS INTELLIGENCE</span></div>
-      <div className="hub-analytics-copy"><p className="agency-kicker"><i/> DADOS PARA DECIDIR</p><h2>Transforma informação em <em>próximos passos.</em></h2><p>Reúne indicadores comerciais e operacionais para compreender o que está a acontecer, identificar prioridades e acompanhar a evolução do negócio.</p><ul><li>Indicadores de contactos e oportunidades</li><li>Acompanhamento de tarefas e execução</li><li>Leitura clara de resultados por período</li></ul><Link href="/dashboard#reports">Explorar a visão geral ↗</Link></div>
+      <div className="hub-analytics-copy"><p className="agency-kicker"><i/> DADOS PARA DECIDIR</p><h2>Transforma informação em <em>próximos passos.</em></h2><p>Reúne indicadores comerciais e operacionais para compreender o que está a acontecer, identificar prioridades e acompanhar a evolução do negócio.</p><ul><li>Indicadores de contactos e oportunidades</li><li>Acompanhamento de tarefas e execução</li><li>Leitura clara de resultados por período</li></ul><Link href="/solucoes/analise">Explorar os relatórios ↗</Link></div>
     </section>
 
     <section className="hub-solution-row" id="sobre"><div><p className="agency-kicker"><i/> UMA EXPERIÊNCIA PENSADA PARA NEGÓCIOS</p><h2>Uma plataforma que acompanha <em>o teu modo de trabalhar.</em></h2><p>Desde a primeira conversa até ao acompanhamento de oportunidades, a experiência deve manter a informação acessível e a navegação simples.</p></div><div className="hub-solution-list"><article><b>01</b><span><strong>Pequenas e médias empresas</strong><small>Centraliza relações, tarefas e prioridades.</small></span></article><article><b>02</b><span><strong>Equipas comerciais</strong><small>Acompanha leads, negócios e próximos passos.</small></span></article><article><b>03</b><span><strong>Prestadores de serviços</strong><small>Organiza pedidos, propostas e execução.</small></span></article></div></section>
