@@ -148,3 +148,8 @@ html body :is(.agency-primary,.agency-nav-cta,.agency-packages a,.agency-final>a
 html body :is(.agency-kicker,.quote-kicker,.quote-form-kicker,.solution-eyebrow,.hub-kicker){color:var(--ui-accent)!important}
 html body :is(.agency-footer,.hub-footer,.quote-footer){border-color:var(--ui-border)!important}
 html body :is(.crm-table th,.client-table th){color:var(--ui-primary)!important}
+
+
+html body .product-home-hero h1 span,html body .auth-visual-copy h2 span,html body .agency-home .agency-hero h1 span,html body .agency-home .agency-section-head h2 em,html body .agency-home .agency-method h2 em,html body .agency-home .agency-final h2 em{background:linear-gradient(110deg,var(--ui-gradient-a),var(--ui-gradient-b),var(--ui-accent))!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+html body a.home-primary,html body .product-home-cta .home-primary,html body .software-auth-submit,html body .primary,html body .agency-primary,html body .agency-nav-cta,html body .agency-packages a,html body .agency-final>a,html body .quote-form button{color:#fff!important}
+html body a.home-secondary{color:var(--ui-text)!important}
