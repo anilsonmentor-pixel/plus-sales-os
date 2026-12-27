@@ -7,6 +7,7 @@ export async function middleware(request: NextRequest) {
   const isForgotPassword = pathname.startsWith("/forgot-password");
   const isAuthRoute = pathname.startsWith("/auth/");
   const isClientWaiting = pathname === "/cliente/aguarda";
+  const isOnboarding = pathname.startsWith("/onboarding");
   const isClientArea = pathname.startsWith("/cliente");
 
   // Only authentication callbacks and password recovery are public. All product
@@ -51,7 +52,7 @@ export async function middleware(request: NextRequest) {
   if (membershipError) return NextResponse.redirect(new URL("/login?error=permissions", request.url));
 
   if (membership) {
-    if (isLogin || isClientArea) return NextResponse.redirect(new URL("/dashboard", request.url));
+    if (isLogin || isClientArea || isOnboarding) return NextResponse.redirect(new URL("/dashboard", request.url));
     if (isClientWaiting) return NextResponse.redirect(new URL("/dashboard", request.url));
 
     const { data: subscription, error: subscriptionError } = await supabase
@@ -74,7 +75,7 @@ export async function middleware(request: NextRequest) {
   if (clientError) return NextResponse.redirect(new URL("/login?error=permissions", request.url));
 
   if (isLogin) return NextResponse.redirect(new URL(clientAccess ? "/cliente" : "/onboarding", request.url));
-  if (isClientWaiting) return response;
+  if (isClientWaiting || isOnboarding) return response;
   if (isClientArea && clientAccess) return response;
   return NextResponse.redirect(new URL(clientAccess ? "/cliente" : "/onboarding", request.url));
 }
