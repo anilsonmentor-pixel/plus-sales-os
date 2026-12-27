@@ -56,9 +56,9 @@ export default async function PlansPage({ searchParams }: { searchParams: Search
     </header>
 
     <section className="plans-intro">
-      <p className="plans-eyebrow">O PRÓXIMO PASSO DA TUA OPERAÇÃO</p>
-      <h1>Escolhe como queres<br/><em>fazer crescer o negócio.</em></h1>
-      <p>O teu espaço {org?.name ? <strong>{org.name}</strong> : ""} está preparado. Seleciona o período experimental ou consulta as opções de subscrição.</p>
+      <p className="plans-eyebrow">ACESSO AO SOFTWARE</p>
+      <h1>Escolhe o plano de<br/><em>acesso à plataforma.</em></h1>
+      <p>O espaço de trabalho {org?.name ? <strong>{org.name}</strong> : ""} está preparado. Selecciona o período experimental ou consulta as opções de subscrição para continuar a utilizar o software.</p>
     </section>
 
     {params.expired === "1" && <div className="plans-alert">O período de acesso terminou. Os teus dados continuam guardados; seleciona uma subscrição para voltar a utilizar o workspace.</div>}
