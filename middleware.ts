@@ -9,10 +9,9 @@ export async function middleware(request: NextRequest) {
   const isClientWaiting = pathname === "/cliente/aguarda";
   const isClientArea = pathname.startsWith("/cliente");
 
-  if (pathname === "/" || pathname.startsWith("/solucoes") || pathname.startsWith("/precos") ||
-      pathname.startsWith("/solicitar-orcamento") || isAuthRoute || isForgotPassword) {
-    return NextResponse.next({ request });
-  }
+  // Only authentication callbacks and password recovery are public. All product
+  // routes, including the root URL, require an authenticated workspace session.
+  if (isAuthRoute || isForgotPassword) return NextResponse.next({ request });
 
   let response = NextResponse.next({ request });
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
