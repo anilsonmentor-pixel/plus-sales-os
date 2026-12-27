@@ -18,7 +18,7 @@ export default async function Home() {
   if (!membership) redirect("/onboarding");
   const org = Array.isArray(membership.organizations) ? membership.organizations[0] : membership.organizations;
 
-  const [{ count: contactCount }, { count: leadCount }, { data: deals }, { data: payments }, { data: tasks }, { count: openDealCount }] = await Promise.all([
+  const results = await Promise.all([
     supabase.from("contacts").select("id", { count: "exact", head: true }).eq("organization_id", membership.organization_id),
     supabase.from("contacts").select("id", { count: "exact", head: true }).eq("organization_id", membership.organization_id).eq("status", "lead"),
     supabase.from("deals").select("id,title,amount,currency,stage").eq("organization_id", membership.organization_id).order("created_at", { ascending: false }).limit(5),
@@ -27,6 +27,8 @@ export default async function Home() {
     supabase.from("deals").select("id", { count: "exact", head: true }).eq("organization_id", membership.organization_id).neq("stage", "won").neq("stage", "lost"),
   ]);
 
+  if (results.some(result => result.error)) throw new Error("Não foi possível carregar os indicadores. Tenta novamente.");
+  const [{ count: contactCount }, { count: leadCount }, { data: deals }, { data: payments }, { data: tasks }, { count: openDealCount }] = results;
   const dealRows = deals ?? [];
   const paymentTotals = (payments ?? []).reduce<Record<string, number>>((totals, payment) => {
     const currency = payment.currency ?? "AOA";
@@ -42,17 +44,16 @@ export default async function Home() {
 
   return <WorkspaceShell organizationName={org?.name ?? "Minha empresa"} displayName={displayName} role={membership.role}>
 
-    <section className="main"><header><div className="crumb">Workspace <span>/</span> Visão geral</div><div className="header-actions"><form action="/auth/signout" method="post"><button type="submit" aria-label="Terminar sessão">Sair</button></form><span className="avatar red">S</span></div></header>
-      <div className="content"><div className="welcome"><div><p className="eyebrow">{dateLabel.toLocaleUpperCase("pt-PT")}</p><h1>Visão geral<span>.</span></h1><p className="sub">Acompanha o crescimento do teu negócio num só lugar.</p></div><Link className="primary action-link" href="/crm">＋ Gerir CRM</Link></div>
+    <div className="content"><div className="welcome"><div><p className="eyebrow">{dateLabel.toLocaleUpperCase("pt-PT")}</p><h1>Visão geral<span>.</span></h1><p className="sub">Acompanha o crescimento do teu negócio num só lugar.</p></div><Link className="primary action-link" href="/crm">＋ Gerir CRM</Link></div>
       <div className="notice"><span>✦</span><div><b>Bem-vindo ao teu espaço {org?.name ?? ""}.</b><p>Os indicadores abaixo são calculados a partir dos dados registados no teu CRM.</p></div><span className="notice-tag">DADOS REAIS</span></div>
-      <div className="section-head"><div><h2>Indicadores principais</h2><p>Resumo do desempenho comercial</p></div></div>
+      <div id="reports" className="section-head"><div><h2>Indicadores principais</h2><p>Resumo do desempenho comercial</p></div></div>
       <div className="metrics">
         <article className="metric"><div className="metric-top"><span>Leads</span><span className="metric-icon">↗</span></div><strong>{leadCount ?? 0}</strong><small>Contactos em fase de lead</small></article>
         <article className="metric"><div className="metric-top"><span>Contactos</span><span className="metric-icon">♙</span></div><strong>{contactCount ?? 0}</strong><small>Registos na base de clientes</small></article>
-        <article className="metric"><div className="metric-top"><span>Oportunidades abertas</span><span className="metric-icon">◫</span></div><strong>{openDealCount ?? 0}</strong><small>Últimas cinco oportunidades</small></article>
+        <article className="metric"><div className="metric-top"><span>Oportunidades abertas</span><span className="metric-icon">◫</span></div><strong>{openDealCount ?? 0}</strong><small>Oportunidades em curso</small></article>
         <article className="metric"><div className="metric-top"><span>Receita confirmada</span><span className="metric-icon">Kz</span></div><strong className="metric-money">{paymentSummary}</strong><small>Pagamentos confirmados</small></article>
       </div>
       <div className="lower"><article className="panel pipeline"><div className="panel-head"><div><h2>Pipeline de vendas</h2><p>Oportunidades recentes</p></div><Link href="/crm">Abrir CRM ↗</Link></div>{dealRows.length ? <div className="dash-deals">{dealRows.map(d=><div className="dash-deal" key={d.id}><div><b>{d.title}</b><small>{({new:"Novo",qualified:"Qualificado",proposal:"Proposta",negotiation:"Negociação",won:"Ganho",lost:"Perdido"} as Record<string,string>)[d.stage] ?? d.stage}</small></div><strong>{new Intl.NumberFormat("pt-PT",{style:"currency",currency:d.currency==="AOA"?"AOA":d.currency,maximumFractionDigits:0}).format(Number(d.amount))}</strong></div>)}</div>:<div className="empty"><div className="empty-icon">◫</div><b>Ainda não existem oportunidades</b><p>Adiciona o primeiro negócio para acompanhares o pipeline.</p><Link className="outline action-link" href="/crm">＋ Adicionar oportunidade</Link></div>}</article><article className="panel tasks"><div className="panel-head"><div><h2>Próximas tarefas</h2><p>O que precisa da tua atenção</p></div><Link href="/crm">Ver CRM ↗</Link></div>{tasks?.length ? <div className="dash-tasks">{tasks.map(t=><div className="dash-task" key={t.id}><span className="task-dot"/><div><b>{t.title}</b><small>{t.due_at ? new Date(t.due_at).toLocaleString("pt-PT") : "Sem data definida"}</small></div></div>)}</div>:<div className="task-empty"><span>✓</span><p>Sem tarefas pendentes.</p></div>}<Link className="outline full action-link" href="/crm">Abrir gestão comercial</Link></article></div>
       <footer>+VENDAS OS <span>BUSINESS · CREATIVITY · TECHNOLOGY</span><span>Versão 0.2.0 · CRM activo</span></footer>
-      </div></section></WorkspaceShell>;
+    </div></WorkspaceShell>;
 }

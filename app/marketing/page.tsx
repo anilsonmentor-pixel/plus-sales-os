@@ -2,6 +2,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { createMarketingPost, updateMarketingPostStatus, deleteMarketingPost } from "./actions";
+import WorkspaceShell from "@/app/components/workspace-shell";
 
 const platforms: Record<string, string> = {
   facebook: "Facebook",
@@ -33,7 +34,7 @@ export default async function MarketingPage({ searchParams }: { searchParams: Pr
 
   const { data: membership, error: memberError } = await supabase
     .from("organization_members")
-    .select("organization_id")
+    .select("organization_id, role, organizations(name)")
     .eq("user_id", user.id)
     .limit(1)
     .maybeSingle();
@@ -51,6 +52,8 @@ export default async function MarketingPage({ searchParams }: { searchParams: Pr
 
   if (error) throw new Error("Não foi possível carregar o calendário editorial.");
 
+  const org = Array.isArray(membership.organizations) ? membership.organizations[0] : membership.organizations;
+  const displayName = user.user_metadata?.full_name ?? user.email ?? "Utilizador";
   const allowedPlatforms = ["facebook", "instagram", "linkedin", "tiktok", "youtube", "other"];
   const allowedStatuses = ["draft", "ready", "scheduled", "published", "archived"];
   const selectedPlatform = allowedPlatforms.includes(params.platform ?? "") ? params.platform! : "";
@@ -65,12 +68,8 @@ export default async function MarketingPage({ searchParams }: { searchParams: Pr
   });
   const count = (status: string) => allRows.filter(post => post.status === status).length;
 
-  return <main className="crm-shell">
-    <header className="crm-top">
-      <Link href="/" className="crm-brand"><span className="brand-symbol" aria-hidden="true"><i/><b/><em/></span>+VENDAS <small>OS</small></Link>
-      <nav><Link href="/dashboard">Visão geral</Link><Link href="/crm">CRM</Link><Link className="selected" href="/marketing">Marketing</Link><form action="/auth/signout" method="post"><button type="submit">Sair</button></form></nav>
-    </header>
-    <section className="crm-content">
+  return <WorkspaceShell organizationName={org?.name ?? "Minha empresa"} displayName={displayName} role={membership.role}>
+    <div className="crm-shell"><section className="crm-content">
       <div className="crm-heading">
         <div><p className="eyebrow">MARKETING & REDES SOCIAIS</p><h1>Calendário editorial<span>.</span></h1><p className="sub">Planeia conteúdos, organiza campanhas e acompanha o estado de cada publicação.</p></div>
         <Link className="crm-back" href="/dashboard">← Painel</Link>
@@ -121,6 +120,6 @@ export default async function MarketingPage({ searchParams }: { searchParams: Pr
         </table></div> : <div className="crm-empty"><span>✳</span><b>Ainda não tens conteúdos planeados.</b><p>Cria o primeiro rascunho para começar a organizar as tuas campanhas.</p></div>}
       </section>
       <footer>+VENDAS OS <span>MARKETING & CRESCIMENTO EMPRESARIAL</span><span>Calendário editorial · Fase 1</span></footer>
-    </section>
-  </main>;
+    </section></div>
+  </WorkspaceShell>;
 }

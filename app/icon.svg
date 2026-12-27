@@ -1,16 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="prism" x1="7" y1="7" x2="57" y2="57" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FF5B48"/><stop offset=".25" stop-color="#FF9A3D"/><stop offset=".48" stop-color="#FF70B8"/><stop offset=".73" stop-color="#8067FF"/><stop offset="1" stop-color="#43B8FF"/>
-    </linearGradient>
-    <linearGradient id="pulse" x1="24" y1="23" x2="42" y2="42" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#D8F36A"/><stop offset="1" stop-color="#7BE3BD"/>
-    </linearGradient>
-  </defs>
-  <path d="M30.5 6.5C18.2 6.5 8.5 16.2 8.5 28.5" stroke="url(#prism)" stroke-width="8" stroke-linecap="round"/>
-  <path d="M35.5 6.5c12.3 0 22 9.7 22 22" stroke="url(#prism)" stroke-width="8" stroke-linecap="round"/>
-  <path d="M57.5 35.5c0 12.3-9.7 22-22 22" stroke="url(#prism)" stroke-width="8" stroke-linecap="round"/>
-  <path d="M28.5 57.5c-12.3 0-22-9.7-22-22" stroke="url(#prism)" stroke-width="8" stroke-linecap="round"/>
-  <path d="m32 19 13 13-13 13-13-13 13-13Z" fill="url(#pulse)"/>
-  <path d="M32 25.5v13M25.5 32h13" stroke="#15182B" stroke-width="3.5" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#102e59" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M28 5.5A26.5 26.5 0 0 0 5.5 32 26.5 26.5 0 0 0 32 58.5 26.5 26.5 0 0 0 58.5 32"/><path d="m16.5 23.5 14.5 19 14-19" stroke-width="5.6"/><path d="M43 32h15m-6-6 6 6-6 6M54 13v9m-4.5-4.5h9" stroke-width="3.5"/></svg>

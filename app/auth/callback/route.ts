@@ -6,7 +6,7 @@ export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
   const requestedNext = searchParams.get("next");
-  const next = requestedNext && requestedNext.startsWith("/") && !requestedNext.startsWith("//") ? requestedNext : "/dashboard";
+  const next = requestedNext && requestedNext.startsWith("/") && !requestedNext.startsWith("//") ? requestedNext : "/auth/route";
 
   if (code) {
     const cookieStore = await cookies();
@@ -21,7 +21,7 @@ export async function GET(request: Request) {
       },
     });
     const { error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) return NextResponse.redirect(new URL(next === "/" ? "/dashboard" : next, origin));
+    if (!error) return NextResponse.redirect(new URL(next === "/" ? "/auth/route" : next, origin));
   }
   return NextResponse.redirect(new URL("/login?error=auth", origin));
 }

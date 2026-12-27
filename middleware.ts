@@ -4,17 +4,19 @@ import { NextResponse, type NextRequest } from "next/server";
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const isLogin = pathname.startsWith("/login");
+  const isForgotPassword = pathname.startsWith("/forgot-password");
   const isAuthRoute = pathname.startsWith("/auth/");
-  const isOnboarding = pathname.startsWith("/onboarding");
-  const isPlans = pathname.startsWith("/planos");
-  const isPublicInquiry = pathname.startsWith("/solicitar-orcamento");
+  const isClientWaiting = pathname === "/cliente/aguarda";
+  const isClientArea = pathname.startsWith("/cliente");
 
-  if (pathname === "/" || isAuthRoute || isPublicInquiry) return NextResponse.next({ request });
+  if (pathname === "/" || pathname.startsWith("/solucoes") || pathname.startsWith("/precos") ||
+      pathname.startsWith("/solicitar-orcamento") || isAuthRoute || isForgotPassword) {
+    return NextResponse.next({ request });
+  }
 
   let response = NextResponse.next({ request });
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
   if (!supabaseUrl || !supabaseKey) {
     if (isLogin) return response;
     return NextResponse.redirect(new URL("/login?error=configuration", request.url));
@@ -33,56 +35,49 @@ export async function middleware(request: NextRequest) {
 
   const { data, error } = await supabase.auth.getClaims();
   const claims = data?.claims as { sub?: string } | undefined;
-
   if ((!claims?.sub || error) && !isLogin) {
     const url = new URL("/login", request.url);
     url.searchParams.set("next", pathname + request.nextUrl.search);
     return NextResponse.redirect(url);
   }
-
-  if (claims?.sub && isLogin) {
-    return NextResponse.redirect(new URL("/dashboard", request.url));
-  }
-
-  if (!claims?.sub || isOnboarding || isPlans) return response;
+  if (!claims?.sub) return response;
 
   const { data: membership, error: membershipError } = await supabase
     .from("organization_members")
-    .select("organization_id")
+    .select("organization_id,role")
     .eq("user_id", claims.sub)
     .limit(1)
     .maybeSingle();
 
-  if (membershipError) {
-    return NextResponse.redirect(new URL("/planos?error=workspace", request.url));
-  }
-  if (!membership) {
-    return NextResponse.redirect(new URL("/onboarding", request.url));
-  }
+  if (membershipError) return NextResponse.redirect(new URL("/login?error=permissions", request.url));
 
-  const { data: subscription, error: subscriptionError } = await supabase
-    .from("organization_subscriptions")
-    .select("plan_key,status,trial_ends_at,current_period_end")
-    .eq("organization_id", membership.organization_id)
-    .maybeSingle();
+  if (membership) {
+    if (isLogin || isClientArea) return NextResponse.redirect(new URL("/dashboard", request.url));
+    if (isClientWaiting) return NextResponse.redirect(new URL("/dashboard", request.url));
 
-  if (subscriptionError || !subscription) {
-    return NextResponse.redirect(new URL("/planos", request.url));
-  }
+    const { data: subscription, error: subscriptionError } = await supabase
+      .from("organization_subscriptions")
+      .select("plan_key,status,trial_ends_at,current_period_end")
+      .eq("organization_id", membership.organization_id)
+      .maybeSingle();
+    if (subscriptionError || !subscription) return NextResponse.redirect(new URL("/planos", request.url));
 
-  const now = Date.now();
-  const trialValid = subscription.plan_key === "free_trial"
-    && subscription.status === "trialing"
-    && !!subscription.trial_ends_at
-    && new Date(subscription.trial_ends_at).getTime() > now;
-  const paidValid = subscription.status === "active"
-    && (!subscription.current_period_end || new Date(subscription.current_period_end).getTime() > now);
-
-  if (!trialValid && !paidValid) {
-    return NextResponse.redirect(new URL("/planos?expired=1", request.url));
+    const now = Date.now();
+    const trialValid = subscription.plan_key === "free_trial" && subscription.status === "trialing" &&
+      !!subscription.trial_ends_at && new Date(subscription.trial_ends_at).getTime() > now;
+    const paidValid = subscription.status === "active" &&
+      (!subscription.current_period_end || new Date(subscription.current_period_end).getTime() > now);
+    if (!trialValid && !paidValid) return NextResponse.redirect(new URL("/planos?expired=1", request.url));
+    return response;
   }
 
-  return response;
+  const { data: clientAccess, error: clientError } = await supabase.rpc("has_client_portal_access");
+  if (clientError) return NextResponse.redirect(new URL("/login?error=permissions", request.url));
+
+  if (isLogin) return NextResponse.redirect(new URL(clientAccess ? "/cliente" : "/cliente/aguarda", request.url));
+  if (isClientWaiting) return response;
+  if (isClientArea && clientAccess) return response;
+  return NextResponse.redirect(new URL(clientAccess ? "/cliente" : "/cliente/aguarda", request.url));
 }
 
 export const config = {

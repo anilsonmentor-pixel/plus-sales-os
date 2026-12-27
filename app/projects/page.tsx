@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createProject, createDeliverable, updateProjectStatus, updateDeliverableStatus, createProjectExpense, voidProjectExpense } from "./actions";
 import "./projects.css";
+import WorkspaceShell from "@/app/components/workspace-shell";
 
 const projectStatus:Record<string,string>={planning:"Planeamento",active:"Em execução",on_hold:"Em pausa",completed:"Concluído",cancelled:"Cancelado"};
 const deliverableStatus:Record<string,string>={pending:"Por iniciar",in_progress:"Em execução",review:"Em revisão",delivered:"Entregue"};
@@ -15,8 +16,10 @@ export default async function ProjectsPage({searchParams}:{searchParams:Promise<
  const supabase=await createClient();
  const {data:{user}}=await supabase.auth.getUser();
  if(!user) redirect("/login");
- const {data:membership}=await supabase.from("organization_members").select("organization_id,role").eq("user_id",user.id).limit(1).maybeSingle();
+ const {data:membership}=await supabase.from("organization_members").select("organization_id,role,organizations(name)").eq("user_id",user.id).limit(1).maybeSingle();
  if(!membership) redirect("/onboarding");
+ const org=Array.isArray(membership.organizations)?membership.organizations[0]:membership.organizations;
+ const displayName=user.user_metadata?.full_name??user.email??"Utilizador";
  const orgId=membership.organization_id;
  const canManage=["owner","admin","manager"].includes(membership.role);
  const canVoid=["owner","admin"].includes(membership.role);
@@ -34,9 +37,8 @@ export default async function ProjectsPage({searchParams}:{searchParams:Promise<
  const complete=rows.filter(p=>p.status==="completed").length;
  const pending=rows.reduce((n,p)=>n+(p.project_deliverables??[]).filter(d=>d.status!=="delivered").length,0);
  const allExpenses=rows.reduce((n,p)=>n+(p.project_expenses??[]).filter(e=>e.status==="recorded").length,0);
- return <main className="projects-shell">
-  <header className="projects-top"><Link href="/dashboard" className="projects-brand"><span className="brand-symbol" aria-hidden="true"><i/><b/><em/></span>+VENDAS <small>OS</small></Link><nav><Link href="/dashboard">Visão geral</Link><Link href="/crm">CRM</Link><span>Projectos</span></nav></header>
-  <section className="projects-content">
+ return <WorkspaceShell organizationName={org?.name??"Minha empresa"} displayName={displayName} role={membership.role}>
+  <div className="projects-shell"><section className="projects-content">
    <div className="projects-heading"><div><p className="projects-eyebrow">OPERAÇÕES / ENTREGA</p><h1>Projectos<span>.</span></h1><p>Acompanha contratos, execução, custos e rentabilidade por cliente.</p></div><Link href="/finance" className="projects-back">Financeiro →</Link></div>
    {params.success&&<p className="projects-alert success">{params.success==="created"?"Projecto criado. Adiciona agora os seus entregáveis.":params.success==="expense"?"Despesa registada e associada ao projecto.":"Operação concluída."}</p>}
    {params.error&&<p className="projects-alert error">{params.error==="permission"?"O teu perfil não tem permissão para gerir projectos.":params.error==="relation"?"O contacto, oportunidade ou projecto seleccionado não pertence a esta organização.":params.error==="expense_permission"?"Só o proprietário ou administrador pode anular uma despesa.":params.error==="expense_validation"?"Verifica o valor, a moeda, a categoria e os restantes campos da despesa.":params.error==="expense_save"?"Não foi possível guardar a despesa. Confirma as permissões e tenta novamente.":params.error==="validation"?"Verifica os campos e as datas introduzidas.":"Não foi possível guardar. Confirma os dados e tenta novamente."}</p>}
@@ -93,6 +95,6 @@ export default async function ProjectsPage({searchParams}:{searchParams:Promise<
     </article>
    })}</div>:<div className="projects-empty"><span>▤</span><b>Ainda não existem projectos.</b><p>Cria o primeiro projecto para acompanhar a execução dos serviços vendidos.</p></div>}
    <p className="finance-note">A margem é uma estimativa baseada no valor do contrato e nas despesas registadas. Não inclui custos que ainda não foram lançados, impostos ou outros encargos. Recebimentos contam apenas quando confirmados; moedas diferentes são apresentadas separadamente.</p>
-  </section>
- </main>;
+  </section></div>
+ </WorkspaceShell>;
 }

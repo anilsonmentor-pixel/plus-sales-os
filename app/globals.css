@@ -203,3 +203,12 @@ footer span{color:#929bad}
 .sidebar-backdrop{display:block;position:fixed;inset:0;background:#10182780;border:0;z-index:75}
 .shell .main,.shell.sidebar-collapsed .main{margin-left:0}.shell .main>header{padding-left:64px}
 }
+
+/* Site-wide typography refinement: rounded, legible, confident and consistently bold */
+body,.shell,.main,.content{font-family:"Avenir Next","Nunito Sans",ui-rounded,"Segoe UI",system-ui,sans-serif!important}
+h1,h2,h3,h4,.welcome h1,.crm-heading h1,.section-head h2,.panel-head h2,.crm-panel-head h2{font-family:"Avenir Next","Nunito Sans",ui-rounded,"Segoe UI",system-ui,sans-serif!important;font-weight:850!important;letter-spacing:-.035em!important}
+button,.primary,.agency-primary,.agency-nav-cta,.crm-form button,.ss-form button{font-family:inherit;font-weight:800!important}
+.sidebar nav a,.nav-disabled{font-weight:700!important;font-size:13px!important}
+.eyebrow,.nav-label,.crm-form label,.crm-table th{font-weight:800!important}
+.metric strong,.crm-stats article strong{font-weight:850!important}
+.crm-table td b,.profile b,.workspace b{font-weight:800!important}
