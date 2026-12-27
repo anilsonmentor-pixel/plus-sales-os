@@ -25,12 +25,12 @@ export default async function ProposalPage({searchParams}:{searchParams:Promise<
  {params.success&&<p className="ss-feedback">{params.success==="accepted"?"Proposta aceite. O projecto foi criado e associado.":"Proposta guardada/actualizada."}</p>}
  {params.error&&<p className="ss-feedback error">{params.error==="relation"?"O contacto ou negócio escolhido não pertence à organização.":params.error==="accepted"?"Uma proposta aceite não pode ser reaberta nesta versão.":params.error==="project"?"Não foi possível criar o projecto associado.":params.error==="missing"?"Proposta não encontrada.":params.error==="permission"?"Só a gestão pode confirmar a aceitação e criar o projecto.":"Não foi possível guardar. Verifica os campos e permissões."}</p>}
  {canManage&&<section className="ss-proposal-form-panel"><h2>Nova proposta</h2><form action={createProposal} className="ss-form ss-grid">
- <label>Título da proposta *<input name="title" required minLength={2} maxLength={160} placeholder="Ex.: Website institucional"/></label>
+ <label>Título da proposta *<input name="title" required minLength={2} maxLength={160} placeholder="Ex.: Implementação do CRM"/></label>
  <label>Cliente / empresa *<input name="client_name" required minLength={2} maxLength={160}/></label>
  <label>Contacto no CRM<select name="contact_id" defaultValue=""><option value="">Sem contacto associado</option>{(contacts??[]).map(c=><option key={c.id} value={c.id}>{c.first_name} {c.last_name??""}{c.company?" — "+c.company:""}</option>)}</select></label>
  <label>Contacto directo<input name="client_contact" maxLength={160} placeholder="Email ou telefone (opcional)"/></label>
  <label>Oportunidade associada<select name="deal_id" defaultValue=""><option value="">Sem oportunidade</option>{(deals??[]).map(d=><option key={d.id} value={d.id}>{d.title}</option>)}</select></label>
- <label>Serviço *<select name="service" required defaultValue="Web Studio"><option>Web Studio</option><option>Branding & Creative Studio</option><option>Marketing</option><option>CRM Solutions</option><option>Business Intelligence</option><option>Outro</option></select></label>
+ <label>Serviço *<select name="service" required defaultValue="Web Studio"><option>Implementação +VENDAS OS</option><option>CRM e gestão comercial</option><option>Marketing e calendário editorial</option><option>Projectos e entregáveis</option><option>Relatórios e indicadores</option><option>Formação e onboarding</option><option>Outro</option></select></label>
  <label>Valor proposto *<input name="amount" type="number" min="1" step="0.01" required/></label>
  <label>Moeda<select name="currency" defaultValue="AOA"><option value="AOA">Kz (AOA)</option><option value="USD">USD</option><option value="EUR">EUR</option></select></label>
  <label>Prazo de entrega *<input name="delivery_deadline" required maxLength={160} placeholder="Ex.: 15 dias úteis após aprovação"/></label>
