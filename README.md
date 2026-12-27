@@ -1,49 +1,51 @@
 # +VENDAS OS
 
-Plataforma interna de gestão comercial e entrega de serviços da +VENDAS.
+Software empresarial multi-organização para gerir clientes, oportunidades, marketing, tarefas, propostas, projectos, pagamentos e relatórios.
 
-> Estado: a branch `sales/servicos-mvp` contém a evolução operacional e a nova identidade Prism Pulse. A versão de produção ainda não recebeu esta actualização visual; não fazer merge sem validação.
-
-## Ambientes
-- Aplicação de produção existente: https://plus-sales-os.vercel.app
-- Repositório: https://github.com/anilsonmentor-pixel/plus-sales-os
-- Branch de trabalho: `sales/servicos-mvp`
-- Supabase: o identificador técnico do projecto permanece `plus-sales-os`.
-
-## Identidade
-- Marca: +VENDAS
-- Sistema visual: Prism Pulse
-- Símbolo: `public/brand-mark.svg`
-- Assinatura horizontal: `public/brand-lockup.svg`
-- Ícone do navegador: `app/icon.svg`
-- Guia: `docs/brand-guidelines.md`
+## Produto
+A aplicação é um workspace autenticado. Não existe uma página pública de marketing, catálogo comercial ou formulário público de aquisição dentro do produto. O endereço raiz encaminha o utilizador para autenticação e, depois, para o espaço de trabalho, onboarding ou portal do cliente conforme as permissões.
 
 ## Stack
 - Next.js App Router + TypeScript
-- Supabase Auth, Postgres e Row Level Security
-- Vercel para deploy ligado ao GitHub
+- Supabase Auth, PostgreSQL e Row Level Security
+- Vercel para alojamento e deploy ligado ao GitHub
 - CSS responsivo próprio
 
-## Funcionalidades na branch de trabalho
-- Login com Google OAuth e email/palavra-passe (Google depende das credenciais OAuth configuradas).
-- Onboarding para criação do espaço de trabalho e recolha do objectivo inicial.
-- Separação multiempresa através de organização e membros.
-- CRM: contactos, oportunidades, etapas, tarefas e seguimento.
-- Formulário público de pedido de orçamento, com recolha do motivo e contexto.
-- Propostas guardadas no Supabase, com estados e ligação a projectos.
+## Módulos existentes
+- Autenticação por Google OAuth e email/palavra-passe (OAuth depende das credenciais configuradas).
+- Onboarding para criação do espaço de trabalho.
+- Separação multiempresa por organizações e membros.
+- CRM: contactos, oportunidades, etapas, tarefas, pedidos e seguimento.
+- Marketing: calendário editorial e gestão de estados de conteúdo.
+- Propostas guardadas no Supabase e ligadas a projectos.
 - Projectos e entregáveis com acompanhamento de estado e prazo.
-- Pagamentos manuais associados a propostas aceites; apenas pagamentos confirmados contam como recebidos.
-- Resumo financeiro por cliente: contratado, recebido e saldo.
-- Calendário editorial com rascunhos, canal, campanha, texto, link de criativo, data planeada, estado e filtros.
+- Registo de pagamentos; apenas pagamentos confirmados entram nos indicadores de receita.
 - Dashboard com indicadores derivados dos dados registados.
-- RLS por organização e permissões de servidor para operações sensíveis.
+- Portal privado do cliente para propostas, projectos, entregáveis e pagamentos.
+- Subscrições e período experimental, sem gateway de pagamento online activo nesta fase.
+- RLS por organização e operações sensíveis no servidor.
+
+## Rotas de produto
+- `/login` — autenticação.
+- `/onboarding` — criação do workspace.
+- `/dashboard` — visão geral.
+- `/crm` — gestão comercial.
+- `/marketing` — calendário editorial.
+- `/reports` — relatórios.
+- `/projects` — projectos.
+- `/servicos/proposta` — propostas.
+- `/settings` — perfil e organização.
+- `/planos` — acesso experimental e subscrição.
+- `/cliente` — portal privado do cliente.
+
+As antigas rotas de apresentação pública (`/solucoes`, `/precos`, `/servicos` e `/solicitar-orcamento`) deixaram de apresentar páginas de website e encaminham para os módulos autenticados correspondentes.
 
 ## Limites conhecidos
-- O calendário editorial organiza conteúdos; ainda não publica automaticamente nas redes sociais.
-- Pagamentos são registos manuais; não existe gateway nem reconciliação bancária.
+- O calendário editorial organiza conteúdos; não publica automaticamente nas redes sociais.
+- Os pagamentos são registados manualmente; não existe gateway nem reconciliação bancária.
 - Não existe motor de IA próprio nem automação social integrada nesta fase.
-- Preços dos pacotes são hipóteses a validar, não uma tabela comercial definitivamente aprovada.
-- A nova identidade e as alterações da branch ainda precisam de build e validação visual antes da publicação.
+- As opções de subscrição pagas ainda não estão ligadas a um gateway.
+- Uma compilação bem-sucedida e respostas HTTP não substituem testes completos dos fluxos autenticados com utilizadores e dados reais.
 
 ## Desenvolvimento
 ```bash
@@ -52,11 +54,9 @@ npm run dev
 ```
 Abrir http://localhost:3000.
 
-## Segurança
+## Segurança e dados
 - Nunca colocar chaves privadas no frontend ou no Git.
 - Usar variáveis de ambiente e secrets do fornecedor de deploy.
 - Manter RLS activo e permissões por organização.
 - Nunca partilhar a chave `service_role` no browser, no GitHub ou no chat.
-
-## Configuração Google OAuth
-Consultar `docs/google-oauth-setup.md`.
+- A conversão para software não elimina nem recria tabelas, registos ou utilizadores no Supabase.

@@ -7,12 +7,12 @@ export async function middleware(request: NextRequest) {
   const isForgotPassword = pathname.startsWith("/forgot-password");
   const isAuthRoute = pathname.startsWith("/auth/");
   const isClientWaiting = pathname === "/cliente/aguarda";
+  const isOnboarding = pathname.startsWith("/onboarding");
   const isClientArea = pathname.startsWith("/cliente");
 
-  if (pathname === "/" || pathname.startsWith("/solucoes") || pathname.startsWith("/precos") ||
-      pathname.startsWith("/solicitar-orcamento") || isAuthRoute || isForgotPassword) {
-    return NextResponse.next({ request });
-  }
+  // Only authentication callbacks and password recovery are public. All product
+  // routes, including the root URL, require an authenticated workspace session.
+  if (isAuthRoute || isForgotPassword) return NextResponse.next({ request });
 
   let response = NextResponse.next({ request });
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -52,7 +52,7 @@ export async function middleware(request: NextRequest) {
   if (membershipError) return NextResponse.redirect(new URL("/login?error=permissions", request.url));
 
   if (membership) {
-    if (isLogin || isClientArea) return NextResponse.redirect(new URL("/dashboard", request.url));
+    if (isLogin || isClientArea || isOnboarding) return NextResponse.redirect(new URL("/dashboard", request.url));
     if (isClientWaiting) return NextResponse.redirect(new URL("/dashboard", request.url));
 
     const { data: subscription, error: subscriptionError } = await supabase
@@ -74,10 +74,10 @@ export async function middleware(request: NextRequest) {
   const { data: clientAccess, error: clientError } = await supabase.rpc("has_client_portal_access");
   if (clientError) return NextResponse.redirect(new URL("/login?error=permissions", request.url));
 
-  if (isLogin) return NextResponse.redirect(new URL(clientAccess ? "/cliente" : "/cliente/aguarda", request.url));
-  if (isClientWaiting) return response;
+  if (isLogin) return NextResponse.redirect(new URL(clientAccess ? "/cliente" : "/onboarding", request.url));
+  if (isClientWaiting || isOnboarding) return response;
   if (isClientArea && clientAccess) return response;
-  return NextResponse.redirect(new URL(clientAccess ? "/cliente" : "/cliente/aguarda", request.url));
+  return NextResponse.redirect(new URL(clientAccess ? "/cliente" : "/onboarding", request.url));
 }
 
 export const config = {
