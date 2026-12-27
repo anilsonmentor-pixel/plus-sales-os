@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import WorkspaceShell from "@/app/components/workspace-shell";
 import { updateProfile } from "./actions";
 import "./settings.css";
-import SiteCustomizer from "@/app/components/site-customizer";
+
 export default async function SettingsPage({searchParams}:{searchParams:Promise<{success?:string;error?:string}>}) {
  const params=await searchParams,supabase=await createClient();
  const {data:{user}}=await supabase.auth.getUser();
@@ -14,7 +14,7 @@ export default async function SettingsPage({searchParams}:{searchParams:Promise<
  const displayName=user.user_metadata?.full_name??user.email??"Utilizador";
  return <WorkspaceShell organizationName={org?.name??"Minha empresa"} displayName={displayName} role={membership.role}>
   <div className="settings-page">
-   <div className="settings-heading"><p className="eyebrow">CONTA E ORGANIZAÇÃO</p><h1>Definições<span>.</span></h1><p>Actualiza os dados do teu perfil e consulta as informações do espaço de trabalho.</p></div>
+   <div className="settings-heading"><p className="eyebrow">CONTA E ORGANIZAÇÃO</p><h1>Definições<span>.</span></h1><p>Gere a tua identidade de utilizador e consulta a configuração do espaço de trabalho.</p></div>
    {params.success&&<p className="settings-feedback success">Perfil actualizado com sucesso.</p>}
    {params.error&&<p className="settings-feedback error">{params.error==="validation"?"O nome deve conter entre 2 e 100 caracteres.":"Não foi possível guardar as alterações. Tenta novamente."}</p>}
    <div className="settings-grid">
@@ -26,9 +26,8 @@ export default async function SettingsPage({searchParams}:{searchParams:Promise<
      <p className="settings-note">As permissões de acesso são geridas pela organização. Alterações de função e acesso não são disponibilizadas neste ecrã.</p>
     </section>
    </div>
-   <section className="settings-card" style={{marginTop:18}}>
-    <div className="settings-card-head"><span>03</span><div><h2>Personalização visual</h2><p>Controla a cor de destaque, tipografia, movimento e imagens principais.</p></div></div>
-    <SiteCustomizer/>
+   <section className="settings-card" style={{marginTop:18}}><div className="settings-card-head"><span>03</span><div><h2>Estado do produto</h2><p>Informação operacional da aplicação.</p></div></div>
+    <dl className="settings-details"><div><dt>Produto</dt><dd>+VENDAS Operating System</dd></div><div><dt>Modelo</dt><dd>Software empresarial multi-organização</dd></div><div><dt>Dados</dt><dd>Supabase · PostgreSQL</dd></div><div><dt>Aplicação</dt><dd>Next.js · Vercel</dd></div></dl>
    </section>
   </div>
  </WorkspaceShell>;
