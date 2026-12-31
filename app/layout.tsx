@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { createClient } from "@/lib/supabase/server";
 import "./globals.css";
 import "./auth.css";
@@ -47,5 +45,5 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   } catch {
     // Keep the default visual system available if the settings table is not deployed yet.
   }
-  return <html lang="pt"><body><ThemeRuntime initialTheme={initialTheme}/>{children}<PageTransition/><InteractionSounds/><Analytics/><SpeedInsights/></body></html>;
+  return <html lang="pt"><body><ThemeRuntime initialTheme={initialTheme}/>{children}<PageTransition/><InteractionSounds/></body></html>;
 }
