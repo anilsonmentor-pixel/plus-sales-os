@@ -13,12 +13,12 @@ const items=[
 export default function WorkspaceShell({organizationName,displayName,role,children}:Props){
  const pathname=usePathname();
  const [collapsed,setCollapsed]=useState(false),[mobileOpen,setMobileOpen]=useState(false);
- useEffect(()=>setCollapsed(localStorage.getItem("plus-vendas-sidebar")==="collapsed"),[]);
- function toggle(){setCollapsed(v=>{localStorage.setItem("plus-vendas-sidebar",v?"expanded":"collapsed");return !v;});}
+ useEffect(()=>setCollapsed(localStorage.getItem("sellmore-sidebar")==="collapsed"),[]);
+ function toggle(){setCollapsed(v=>{localStorage.setItem("sellmore-sidebar",v?"expanded":"collapsed");return !v;});}
  return <main className={`shell ${collapsed?"sidebar-collapsed":""} ${mobileOpen?"sidebar-mobile-open":""}`}>
  {mobileOpen&&<button className="sidebar-backdrop" aria-label="Fechar menu" onClick={()=>setMobileOpen(false)}/>}
  <aside className="sidebar" aria-label="Navegação do software">
- <div className="sidebar-brand-row"><Link className="brand" href="/dashboard"><BrandMark className="brand-symbol" /><span className="brand-wordmark">+VENDAS<small>OPERATING SYSTEM</small></span></Link>
+ <div className="sidebar-brand-row"><Link className="brand" href="/dashboard"><BrandMark className="brand-symbol" /><span className="brand-wordmark">Sellmore<small>OPERATING SYSTEM</small></span></Link>
  <button className="sidebar-toggle desktop-toggle" onClick={toggle} aria-label={collapsed?"Expandir menu":"Recolher menu"}>{collapsed?"›":"‹"}</button>
  <button className="sidebar-toggle mobile-toggle" onClick={()=>setMobileOpen(false)} aria-label="Fechar menu">×</button></div>
  <div className="workspace" title={organizationName}><span className="avatar">S</span><div className="workspace-copy"><b>{organizationName}</b><small>Espaço de trabalho</small></div></div>
