@@ -4,7 +4,7 @@ type RouteContext = { params: Promise<{ id: string }> };
 const stages = ["new","qualified","proposal","negotiation","won","lost"];
 
 export async function PATCH(request: Request, { params }: RouteContext) {
-  const context = await requireApiWorkspace();
+  const context = await requireApiWorkspace(request);
   if (!context.ok) return context.response;
   const { id } = await params;
   const body = await readJson(request);
