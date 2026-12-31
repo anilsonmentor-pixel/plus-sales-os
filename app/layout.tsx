@@ -9,6 +9,7 @@ import "./obsidian-orange.css";
 import "./visual-system.css";
 import "./homepage.css";
 import "./sellmore-brand.css";
+import SiteControls from "./components/site-controls";
 import CookieConsent from "./components/cookie-consent";
 import ThemeRuntime from "./components/theme-runtime";
 import PageTransition from "./components/page-transition";
@@ -46,5 +47,5 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   } catch {
     // Keep the default visual system available if the settings table is not deployed yet.
   }
-  return <html lang="pt"><body><ThemeRuntime initialTheme={initialTheme}/>{children}<PageTransition/><InteractionSounds/><CookieConsent/></body></html>;
+  return <html lang="pt"><body><ThemeRuntime initialTheme={initialTheme}/>{children}<PageTransition/><InteractionSounds/><CookieConsent/><SiteControls/></body></html>;
 }
