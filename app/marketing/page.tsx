@@ -68,9 +68,12 @@ export default async function MarketingPage({ searchParams }: { searchParams: Pr
   const query = (params.q ?? "").trim().slice(0, 100).toLocaleLowerCase("pt");
   const allRows = posts ?? [];
   const displayRows = await Promise.all(allRows.map(async post => {
-    if (!post.media_storage_path) return { ...post, signedMediaUrl: null as string | null };
-    const { data } = await supabase.storage.from("sellmore-workspace").createSignedUrl(post.media_storage_path, 3600);
-    return { ...post, signedMediaUrl: data?.signedUrl ?? null };
+    let signedMediaUrl: string | null = null;
+    if (post.media_storage_path) {
+      const { data } = await supabase.storage.from("sellmore-workspace").createSignedUrl(post.media_storage_path, 3600);
+      signedMediaUrl = data?.signedUrl ?? null;
+    }
+    return { ...post, signedMediaUrl };
   }));
   const rows = displayRows.filter(post => {
     const matchesPlatform = !selectedPlatform || post.platform === selectedPlatform;
