@@ -142,6 +142,46 @@ export async function updateConversation(data: FormData) {
   refresh("/workspace/inbox"); redirect(`/workspace/inbox?conversation=${id}`);
 }
 
+
+export async function assignConversationTag(data:FormData) {
+  const conversationId=textValue(data,"conversation_id",64), tagId=textValue(data,"tag_id",64);
+  if(!conversationId||!tagId) redirect("/workspace/inbox?error=tag");
+  const {supabase,user,org}=await workspace();
+  const [{data:conversation},{data:tag}]=await Promise.all([
+    supabase.from("conversations").select("id").eq("id",conversationId).eq("organization_id",org).maybeSingle(),
+    supabase.from("crm_tags").select("id").eq("id",tagId).eq("organization_id",org).maybeSingle()
+  ]);
+  if(!conversation||!tag) redirect("/workspace/inbox?error=tag");
+  const {error}=await supabase.from("conversation_tags").upsert({organization_id:org,conversation_id:conversationId,tag_id:tagId,created_by:user.id},{onConflict:"conversation_id,tag_id"});
+  if(error) redirect("/workspace/inbox?error=tag");
+  refresh("/workspace/inbox"); redirect(`/workspace/inbox?conversation=${conversationId}`);
+}
+export async function removeConversationTag(data:FormData) {
+  const conversationId=textValue(data,"conversation_id",64), tagId=textValue(data,"tag_id",64);
+  const {supabase,org}=await workspace();
+  const {error}=await supabase.from("conversation_tags").delete().eq("organization_id",org).eq("conversation_id",conversationId).eq("tag_id",tagId);
+  if(error) redirect("/workspace/inbox?error=tag");
+  refresh("/workspace/inbox"); redirect(`/workspace/inbox?conversation=${conversationId}`);
+}
+export async function createApprovalRequest(data:FormData) {
+  const title=textValue(data,"title",180), description=textValue(data,"description",2000);
+  const entityType=textValue(data,"entity_type",30), entityId=textValue(data,"entity_id",64)||null, assignedTo=textValue(data,"assigned_to",64)||null;
+  if(title.length<2||!["deal","marketing_post","task","project","other"].includes(entityType)|| (entityId&&!/^[0-9a-f-]{36}$/i.test(entityId))) redirect("/workspace/automation?error=approval");
+  const {supabase,user,org}=await workspace();
+  if(assignedTo){const {data:member}=await supabase.from("organization_members").select("user_id").eq("organization_id",org).eq("user_id",assignedTo).maybeSingle();if(!member) redirect("/workspace/automation?error=approval");}
+  const {error}=await supabase.from("approval_requests").insert({organization_id:org,title,description:description||null,entity_type:entityType,entity_id:entityId,requested_by:user.id,assigned_to:assignedTo});
+  if(error) redirect("/workspace/automation?error=approval");
+  refresh("/workspace/automation"); redirect("/workspace/automation?saved=approval");
+}
+export async function decideApprovalRequest(data:FormData) {
+  const id=textValue(data,"id",64), decision=textValue(data,"decision",20), note=textValue(data,"decision_note",500);
+  if(!id||!["approved","rejected"].includes(decision)) redirect("/workspace/automation?error=approval");
+  const {supabase,user,org}=await adminOnly();
+  const {error}=await supabase.from("approval_requests").update({status:decision,decision_note:note||null,decided_by:user.id,decided_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",id).eq("organization_id",org).eq("status","pending");
+  if(error) redirect("/workspace/automation?error=approval");
+  refresh("/workspace/automation"); redirect("/workspace/automation?saved=decision");
+}
+
 export async function createMarketingAsset(data: FormData) {
   const fileName=textValue(data,"file_name",180), url=textValue(data,"asset_url",1000), type=textValue(data,"media_type",20)||"image";
   if(!fileName||(url&&!validUrl(url))||!["image","video","document","other"].includes(type)) redirect("/workspace/library?error=validation");
@@ -174,7 +214,7 @@ export async function updateMarketingComment(data: FormData) {
 
 export async function createAutomationRule(data: FormData) {
   const name=textValue(data,"name",120), trigger=textValue(data,"trigger_event",40), action=textValue(data,"action_type",40);
-  const allowedTriggers=["contact_created","deal_stage_changed","task_due","conversation_created","post_scheduled"];
+  const allowedTriggers=["contact_created","deal_stage_changed","conversation_created"];
   const allowedActions=["create_task","notify_members","add_tag","assign_member"];
   if(name.length<2||!allowedTriggers.includes(trigger)||!allowedActions.includes(action)) redirect("/workspace/automation?error=validation");
   const {supabase,user,org}=await workspace();
