@@ -1,5 +1,5 @@
-import InternalPages from "@/app/components/internal-pages";
 "use client";
+import InternalPages from "@/app/components/internal-pages";
 import BrandMark from "@/app/components/brand-mark";
 import Link from "next/link";
 import {useEffect,useState} from "react";
