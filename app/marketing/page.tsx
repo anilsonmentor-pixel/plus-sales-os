@@ -26,6 +26,12 @@ function dateLabel(value: string | null) {
   if (!value) return "Sem data definida";
   return new Intl.DateTimeFormat("pt-AO", { dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Luanda" }).format(new Date(value));
 }
+function scheduledDateKey(value: string | null) {
+  if (!value) return "";
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Luanda", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date(value));
+  const get = (type: string) => parts.find(part => part.type === type)?.value ?? "";
+  return `${get("year")}-${get("month")}-${get("day")}`;
+}
 
 export default async function MarketingPage({ searchParams }: { searchParams: Promise<{ success?: string; error?: string; platform?: string; status?: string; q?: string; view?: string; month?: string; week?: string }> }) {
   const params = await searchParams;
@@ -134,7 +140,7 @@ export default async function MarketingPage({ searchParams }: { searchParams: Pr
         <div className="marketing-calendar-toolbar"><Link href={`/marketing?view=month&month=${monthValue}`} aria-current={view==="month"?"page":undefined}>Mês</Link><Link href={`/marketing?view=week&week=${makeDateKey(new Date())}`} aria-current={view==="week"?"page":undefined}>Semana</Link><form method="get"><input type="hidden" name="view" value="week"/><label>Escolher semana<input type="date" name="week" defaultValue={view==="week"?makeDateKey(monday):makeDateKey(new Date())}/></label><button className="stage-save">Ver</button></form></div>
         <div className={`marketing-calendar-grid ${view==="week"?"is-week":"is-month"}`}>
           {["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].map(day=><b className="marketing-calendar-weekday" key={day}>{day}</b>)}
-          {calendarDays.map((day,i)=><article className={`marketing-calendar-day ${day.inMonth?"":"is-muted"}`} key={day.key??`empty-${i}`}><b>{day.day>0?day.day:""}</b>{day.key&&scheduledRows.filter(post=>post.scheduled_at?.slice(0,10)===day.key).map(post=><div className="marketing-calendar-event" key={post.id}><small>{post.platform}</small><span>{post.title}</span></div>)}</article>)}
+          {calendarDays.map((day,i)=><article className={`marketing-calendar-day ${day.inMonth?"":"is-muted"}`} key={day.key??`empty-${i}`}><b>{day.day>0?day.day:""}</b>{day.key&&scheduledRows.filter(post=>scheduledDateKey(post.scheduled_at)===day.key).map(post=><div className="marketing-calendar-event" key={post.id}><small>{post.platform}</small><span>{post.title}</span></div>)}</article>)}
         </div>
         <p className="crm-note">O calendário apresenta os conteúdos com data planeada. O estado “Agendado” organiza a agenda, mas não publica automaticamente nas redes.</p>
       </section>
