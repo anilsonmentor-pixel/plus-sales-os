@@ -4,6 +4,7 @@ import { NextResponse, type NextRequest } from "next/server";
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const isLogin = pathname.startsWith("/login");
+  const isLoginError = isLogin && request.nextUrl.searchParams.has("error");
   const isForgotPassword = pathname.startsWith("/forgot-password");
   const isAuthRoute = pathname.startsWith("/auth/");
   const isClientWaiting = pathname === "/cliente/aguarda";
@@ -13,7 +14,7 @@ export async function middleware(request: NextRequest) {
   const isClientArea = pathname.startsWith("/cliente");
   const isPublicPage = ["/sobre", "/plataforma", "/integracoes", "/servicos", "/seguranca", "/faq"].includes(pathname);
 
-  if (pathname === "/" || isPublicPage || isAuthRoute || isForgotPassword) return NextResponse.next({ request });
+  if (pathname === "/" || isPublicPage || isAuthRoute || isForgotPassword || isLoginError) return NextResponse.next({ request });
   let response = NextResponse.next({ request });
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
