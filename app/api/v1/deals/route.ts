@@ -4,7 +4,7 @@ const stages = ["new","qualified","proposal","negotiation","won","lost"];
 const currencies = ["AOA","USD","EUR"];
 
 export async function GET(request: Request) {
-  const context = await requireApiWorkspace();
+  const context = await requireApiWorkspace(request);
   if (!context.ok) return context.response;
   const { page, limit, from, to } = pagination(request);
   const { data, error, count } = await context.supabase.from("deals")
@@ -15,7 +15,7 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const context = await requireApiWorkspace();
+  const context = await requireApiWorkspace(request);
   if (!context.ok) return context.response;
   const body = await readJson(request);
   if (!body) return apiError("INVALID_JSON", "O corpo deve ser um objecto JSON.");
