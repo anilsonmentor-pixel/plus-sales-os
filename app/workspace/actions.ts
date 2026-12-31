@@ -74,7 +74,9 @@ export async function createFeedPost(data: FormData) {
   const mentioned=textValue(data,"mentioned_user_id",64);
   if(!body || (attachment && !validUrl(attachment))) redirect("/workspace/collaboration?error=validation");
   const {supabase,user,org}=await workspace();
-  const attachmentPaths=attachment?[{url:attachment,name:"Anexo"}]:[];
+  const uploaded=await uploadWorkspaceFile(supabase,org,"feed",data.get("attachment_file"));
+  if(uploaded && "error" in uploaded) redirect("/workspace/collaboration?error=attachment");
+  const attachmentPaths=uploaded?[{storage_path:uploaded.path,name:uploaded.name,type:uploaded.type,size:uploaded.size}]:attachment?[{url:attachment,name:"Anexo"}]:[];
   const {data:post,error}=await supabase.from("feed_posts").insert({organization_id:org,body,attachment_paths:attachmentPaths,project_id:projectId,task_id:taskId,created_by:user.id}).select("id").single();
   if(error || !post) redirect("/workspace/collaboration?error=save");
   if(mentioned && mentioned!==user.id) {
@@ -132,9 +134,12 @@ export async function updateConversation(data: FormData) {
 
 export async function createMarketingAsset(data: FormData) {
   const fileName=textValue(data,"file_name",180), url=textValue(data,"asset_url",1000), type=textValue(data,"media_type",20)||"image";
-  if(!fileName||!validUrl(url)||!["image","video","document","other"].includes(type)) redirect("/workspace/library?error=validation");
+  if(!fileName||(url&&!validUrl(url))||!["image","video","document","other"].includes(type)) redirect("/workspace/library?error=validation");
   const {supabase,user,org}=await workspace();
-  const {error}=await supabase.from("marketing_assets").insert({organization_id:org,file_name:fileName,asset_url:url,media_type:type,campaign:textValue(data,"campaign",120)||null,notes:textValue(data,"notes",1000)||null,created_by:user.id});
+  const uploaded=await uploadWorkspaceFile(supabase,org,"library",data.get("asset_file"));
+  if(uploaded && "error" in uploaded) redirect("/workspace/library?error=attachment");
+  if(!url&&!uploaded) redirect("/workspace/library?error=validation");
+  const {error}=await supabase.from("marketing_assets").insert({organization_id:org,file_name:fileName,asset_url:uploaded?null:url,storage_path:uploaded?.path??null,media_type:type,campaign:textValue(data,"campaign",120)||null,notes:textValue(data,"notes",1000)||null,created_by:user.id});
   if(error) redirect("/workspace/library?error=save");
   refresh("/workspace/library"); redirect("/workspace/library?saved=asset");
 }
