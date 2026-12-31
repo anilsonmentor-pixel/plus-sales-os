@@ -8,6 +8,7 @@ import "./obsidian-orange.css";
 import "./visual-system.css";
 import "./homepage.css";
 import ThemeRuntime from "./components/theme-runtime";
+import FaqPet from "./components/faq-pet";
 import PageTransition from "./components/page-transition";
 
 export const metadata: Metadata = {
@@ -17,5 +18,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="pt"><body><ThemeRuntime />{children}<PageTransition /></body></html>;
+  return <html lang="pt"><body><ThemeRuntime />{children}<FaqPet /><PageTransition /></body></html>;
 }
