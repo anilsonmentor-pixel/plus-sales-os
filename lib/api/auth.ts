@@ -15,18 +15,14 @@ export async function requireApiWorkspace(requestOrRoles?:Request|string[], role
   const bearer=authorization.match(/^Bearer\s+(sm_live_[A-Za-z0-9_-]+)$/i);
   if(bearer){
    const keyHash=createHash("sha256").update(bearer[1]).digest("hex");
-   const {data,error}=await supabase.rpc("resolve_api_key",{p_key_hash:keyHash});
+   const {data,error}=await supabase.rpc("resolve_api_key_context",{p_key_hash:keyHash});
    const row=Array.isArray(data)?data[0]:data;
-   if(error||!row?.organization_id) return {ok:false,response:NextResponse.json({error:{code:"INVALID_API_KEY",message:"A API key é inválida, expirada ou foi revogada."}},{status:401})};
+   if(error||!row?.organization_id||!row?.creator_id||!row?.creator_role) return {ok:false,response:NextResponse.json({error:{code:"INVALID_API_KEY",message:"A API key é inválida, expirada, revogada ou o criador já não pertence à organização."}},{status:401})};
    const scopes=(row.scopes??[]) as string[];
    const required=request.method==="GET"?"read":"write";
    if(!scopes.includes(required)) return {ok:false,response:NextResponse.json({error:{code:"INSUFFICIENT_SCOPE",message:"A chave não tem permissão para esta operação."}},{status:403})};
-   const creatorId=row.creator_id??null;
-   if(!creatorId) return {ok:false,response:NextResponse.json({error:{code:"INVALID_API_KEY",message:"A chave não tem um utilizador criador válido."}},{status:401})};
-   const {data:creatorMembership}=await supabase.from("organization_members").select("role").eq("user_id",creatorId).eq("organization_id",row.organization_id).maybeSingle();
-   if(!creatorMembership) return {ok:false,response:NextResponse.json({error:{code:"INVALID_API_KEY",message:"A chave deixou de pertencer a um membro activo da organização."}},{status:401})};
-   if(roles?.length&&!roles.includes(creatorMembership.role)) return {ok:false,response:NextResponse.json({error:{code:"FORBIDDEN",message:"O utilizador criador da chave não tem a função necessária."}},{status:403})};
-   return {ok:true,supabase,user:{id:creatorId},organizationId:row.organization_id,role:creatorMembership.role,scopes,apiKeyHash:keyHash};
+   if(roles?.length&&!roles.includes(row.creator_role)) return {ok:false,response:NextResponse.json({error:{code:"FORBIDDEN",message:"O utilizador criador da chave não tem a função necessária."}},{status:403})};
+   return {ok:true,supabase,user:{id:row.creator_id},organizationId:row.organization_id,role:row.creator_role,scopes,apiKeyHash:keyHash};
   }
  }
  const {data:{user},error:authError}=await supabase.auth.getUser();
