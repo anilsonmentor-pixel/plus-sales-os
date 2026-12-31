@@ -127,3 +127,16 @@ body header{background:rgba(255,255,255,.94)!important;border-bottom:1px solid #
 .cinematic-home .home-module-grid article *{color:inherit}
 .cinematic-home .home-module-grid article>span{color:#f47b20!important}
 @media(prefers-reduced-motion:reduce){.cinematic-home .cinematic-photo{animation:none!important}}
+
+
+/* Sellmore first-login intake */
+.sellmore-intake{min-height:100vh;padding:40px 20px;background:#f6f7f9}
+.sellmore-intake .intake-panel{width:min(100%,760px);margin:0 auto}
+.sellmore-intake .intake-form{gap:22px}
+.sellmore-intake .intent-field{border:1px solid #e5e7eb;border-radius:16px;padding:18px 20px;display:grid;gap:11px;background:#fff}
+.sellmore-intake .intent-field legend{font-weight:750;color:#172033;padding:0 8px}
+.sellmore-intake .intent-field legend small,.sellmore-intake .intake-challenge small{display:block;font-weight:400;color:#737b89;font-size:12px;margin-top:4px}
+.sellmore-intake .intent-field label{display:flex;align-items:center;gap:10px;color:#374151;font-size:14px}
+.sellmore-intake .intent-field input{accent-color:#ed7a22;width:16px;height:16px}
+.sellmore-intake .intake-challenge{display:grid;gap:8px;font-weight:700;color:#172033}
+.sellmore-intake .intake-challenge textarea{width:100%;border:1px solid #d9dde4;border-radius:12px;padding:12px;font:inherit;resize:vertical}
