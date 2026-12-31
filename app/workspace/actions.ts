@@ -26,6 +26,16 @@ function textValue(data: FormData, key: string, max = 5000) {
 function validUrl(value: string) {
   try { const url = new URL(value); return ["https:", "http:"].includes(url.protocol); } catch { return false; }
 }
+async function uploadWorkspaceFile(supabase: Awaited<ReturnType<typeof createClient>>, org: string, folder: string, entry: FormDataEntryValue | null) {
+  if (!(entry instanceof File) || entry.size === 0) return null;
+  const allowed = ["image/jpeg","image/png","image/webp","image/gif","video/mp4","video/webm","application/pdf","application/msword","application/vnd.openxmlformats-officedocument.wordprocessingml.document","text/plain"];
+  if (!allowed.includes(entry.type) || entry.size > 15 * 1024 * 1024) return { error: "invalid" as const };
+  const safeName = entry.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-100) || "file";
+  const path = `${org}/${folder}/${randomBytes(12).toString("hex")}-${safeName}`;
+  const { error } = await supabase.storage.from("sellmore-workspace").upload(path, entry, { contentType: entry.type, upsert: false });
+  if (error) return { error: "upload" as const };
+  return { path, name: entry.name, type: entry.type, size: entry.size };
+}
 function refresh(...paths: string[]) { paths.forEach(path => revalidatePath(path)); }
 
 export async function createCompany(data: FormData) {
