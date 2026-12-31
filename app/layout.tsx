@@ -8,13 +8,15 @@ import "./workspace-navigation.css";
 import "./obsidian-orange.css";
 import "./visual-system.css";
 import "./homepage.css";
+import "./sellmore-brand.css";
 import ThemeRuntime from "./components/theme-runtime";
 import PageTransition from "./components/page-transition";
+import InteractionSounds from "./components/interaction-sounds";
 
 export const metadata: Metadata = {
-  title: "+VENDAS OS | Software de gestão empresarial",
+  title: "Sellmore | Software de gestão empresarial",
   description: "Plataforma de gestão empresarial para CRM, vendas, marketing, projectos e operações.",
-  applicationName: "+VENDAS OS",
+  applicationName: "Sellmore",
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -43,5 +45,5 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   } catch {
     // Keep the default visual system available if the settings table is not deployed yet.
   }
-  return <html lang="pt"><body><ThemeRuntime initialTheme={initialTheme}/>{children}<PageTransition/></body></html>;
+  return <html lang="pt"><body><ThemeRuntime initialTheme={initialTheme}/>{children}<PageTransition/><InteractionSounds/></body></html>;
 }
