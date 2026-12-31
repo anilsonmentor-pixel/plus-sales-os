@@ -3,7 +3,7 @@ import BrandMark from "@/app/components/brand-mark";
 
 const publicLinks = [
   ["/", "Página inicial"], ["/sobre", "Sobre o Sellmore"], ["/plataforma", "Plataforma e módulos"],
-  ["/integracoes", "Integrações"], ["/seguranca", "Segurança"], ["/faq", "Perguntas frequentes"],
+  ["/integracoes", "Integrações"], ["/servicos", "Serviços e produtos"], ["/seguranca", "Segurança"], ["/faq", "Perguntas frequentes"],
 ] as const;
 const workspaceLinks = [
   ["/dashboard", "Visão geral"], ["/crm", "CRM e vendas"], ["/marketing", "Marketing"],
@@ -23,7 +23,7 @@ export function PublicNav() {
   return <header className="sm-public-nav">
     <Link href="/" className="sm-public-brand"><BrandMark/><span>Sellmore<small>BUSINESS MANAGEMENT SOFTWARE</small></span></Link>
     <nav className="sm-public-nav-links" aria-label="Navegação pública">
-      <Link href="/sobre">Sobre</Link><Link href="/plataforma">Plataforma</Link><Link href="/integracoes">Integrações</Link>
+      <Link href="/sobre">Sobre</Link><Link href="/plataforma">Plataforma</Link><Link href="/integracoes">Integrações</Link><Link href="/servicos">Serviços</Link>
       <details className="sm-public-pages">
         <summary><span>Todas as páginas</span><i aria-hidden="true">⌄</i></summary>
         <div className="sm-public-pages-panel"><PageLinks/></div>
@@ -37,7 +37,7 @@ export function PublicNav() {
 export function PublicFooter() {
   return <footer className="sm-public-footer">
     <div><Link href="/" className="sm-public-brand"><BrandMark/><span>Sellmore<small>BUSINESS MANAGEMENT SOFTWARE</small></span></Link><p>Gestão empresarial mais organizada, num só espaço de trabalho.</p></div>
-    <div className="sm-public-footer-links"><Link href="/sobre">Sobre</Link><Link href="/plataforma">Plataforma</Link><Link href="/integracoes">Integrações</Link><Link href="/seguranca">Segurança</Link><Link href="/faq">Ajuda</Link><Link href="/login">Entrar</Link></div>
+    <div className="sm-public-footer-links"><Link href="/sobre">Sobre</Link><Link href="/plataforma">Plataforma</Link><Link href="/integracoes">Integrações</Link><Link href="/servicos">Serviços e produtos</Link><Link href="/seguranca">Segurança</Link><Link href="/faq">Ajuda</Link><Link href="/login">Entrar</Link></div>
     <small>© {new Date().getFullYear()} Sellmore. Informação sobre funcionalidades sujeita à disponibilidade actual do produto.</small>
   </footer>;
 }
