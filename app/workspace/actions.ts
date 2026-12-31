@@ -161,8 +161,8 @@ export async function assignConversationTag(data:FormData) {
     supabase.from("crm_tags").select("id").eq("id",tagId).eq("organization_id",org).maybeSingle()
   ]);
   if(!conversation||!tag) redirect("/workspace/inbox?error=tag");
-  const {error}=await supabase.from("conversation_tags").upsert({organization_id:org,conversation_id:conversationId,tag_id:tagId,created_by:user.id},{onConflict:"conversation_id,tag_id"});
-  if(error) redirect("/workspace/inbox?error=tag");
+  const {error}=await supabase.from("conversation_tags").insert({organization_id:org,conversation_id:conversationId,tag_id:tagId,created_by:user.id});
+  if(error&&error.code!=="23505") redirect("/workspace/inbox?error=tag");
   refresh("/workspace/inbox"); redirect(`/workspace/inbox?conversation=${conversationId}`);
 }
 export async function removeConversationTag(data:FormData) {
