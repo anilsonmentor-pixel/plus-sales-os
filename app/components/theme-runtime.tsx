@@ -17,14 +17,25 @@ function applyTheme(theme:Record<string,string>){
  root.classList.toggle("no-site-motion",theme.motionEnabled==="false");
  root.dataset.themeMotion=theme.motionEnabled==="false"?"off":"on";
 }
-export default function ThemeRuntime(){
+export default function ThemeRuntime({initialTheme}:{initialTheme?:Record<string,string>|null}){
  useEffect(()=>{
-  try{const raw=localStorage.getItem(KEY);if(raw){const parsed=JSON.parse(raw);if(parsed&&typeof parsed==="object")applyTheme(parsed);}}
-  catch{localStorage.removeItem(KEY);}
-  const onStorage=(event:StorageEvent)=>{if(event.key===KEY&&event.newValue){try{applyTheme(JSON.parse(event.newValue));}catch{}}};
+  if(initialTheme&&typeof initialTheme==="object"){
+   applyTheme(initialTheme);
+   try{localStorage.setItem(KEY,JSON.stringify(initialTheme));}catch{}
+  }else{
+   try{const raw=localStorage.getItem(KEY);if(raw){const parsed=JSON.parse(raw);if(parsed&&typeof parsed==="object")applyTheme(parsed);}}
+   catch{localStorage.removeItem(KEY);}
+  }
+  const onStorage=(event:StorageEvent)=>{
+   if(event.key!==KEY)return;
+   try{
+    if(event.newValue){const parsed=JSON.parse(event.newValue);if(parsed&&typeof parsed==="object")applyTheme(parsed);}
+    else applyTheme({});
+   }catch{}
+  };
   window.addEventListener("storage",onStorage);
   return()=>window.removeEventListener("storage",onStorage);
- },[]);
+ },[initialTheme]);
  return null;
 }
 export {KEY as VISUAL_THEME_KEY,DEFAULTS as VISUAL_THEME_DEFAULTS,applyTheme as applyVisualTheme};
