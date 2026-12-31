@@ -1,3 +1,4 @@
+import InternalPages from "@/app/components/internal-pages";
 "use client";
 import BrandMark from "@/app/components/brand-mark";
 import Link from "next/link";
@@ -22,7 +23,7 @@ export default function WorkspaceShell({organizationName,displayName,role,childr
  <button className="sidebar-toggle desktop-toggle" onClick={toggle} aria-label={collapsed?"Expandir menu":"Recolher menu"}>{collapsed?"›":"‹"}</button>
  <button className="sidebar-toggle mobile-toggle" onClick={()=>setMobileOpen(false)} aria-label="Fechar menu">×</button></div>
  <div className="workspace" title={organizationName}><span className="avatar">S</span><div className="workspace-copy"><b>{organizationName}</b><small>Espaço de trabalho</small></div></div>
- <p className="nav-label">APLICAÇÃO</p><nav>{items.map(([href,icon,label])=><Link key={href} href={href} className={pathname===href.split("#")[0]&&!href.includes("#")?"active":""} title={collapsed?label:undefined} onClick={()=>setMobileOpen(false)}><span className="nav-icon" aria-hidden="true">{icon}</span><span className="nav-text">{label}</span></Link>)}</nav>
+ <p className="nav-label">APLICAÇÃO</p><InternalPages/><nav>{items.map(([href,icon,label])=><Link key={href} href={href} className={pathname===href.split("#")[0]&&!href.includes("#")?"active":""} title={collapsed?label:undefined} onClick={()=>setMobileOpen(false)}><span className="nav-icon" aria-hidden="true">{icon}</span><span className="nav-text">{label}</span></Link>)}</nav>
  <div className="sidebar-bottom"><Link className="help" href="/crm#inquiries" title={collapsed?"Abrir pedidos e conversas":undefined}><span className="help-title">Ajuda e suporte</span><small className="help-copy">Consultar pedidos e conversas ↗</small></Link>
  <div className="profile"><span className="avatar red">{(displayName||"U").slice(0,1).toUpperCase()}</span><div className="profile-copy"><b>{displayName}</b><small>{role}</small></div></div>
  <form className="sidebar-signout" action="/auth/signout" method="post"><button type="submit"><span aria-hidden="true">↪</span><span className="nav-text">Terminar sessão</span></button></form></div>
