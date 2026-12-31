@@ -3,12 +3,12 @@ import {useEffect} from "react";
 
 const KEY="plus-vendas-visual-theme-v1";
 const DEFAULTS:Record<string,string>={
- "--ui-bg":"#0b1020","--ui-surface":"#151d31","--ui-surface-2":"#1b2942",
- "--ui-text":"#f7f8fc","--ui-muted":"#aab5c8","--ui-border":"#31415d",
- "--ui-primary":"#438cff","--ui-secondary":"#8067ff","--ui-accent":"#ff795f",
+ "--ui-bg":"#090909","--ui-surface":"#161616","--ui-surface-2":"#242424",
+ "--ui-text":"#ffffff","--ui-muted":"#b7b7b7","--ui-border":"#383838",
+ "--ui-primary":"#c65a1c","--ui-secondary":"#e07832","--ui-accent":"#f29a60",
  "--ui-success":"#48c99a","--ui-warning":"#f0b44d","--ui-danger":"#ff647c",
- "--ui-sidebar":"#0b1428","--ui-sidebar-text":"#dce6f5",
- "--ui-gradient-a":"#438cff","--ui-gradient-b":"#8067ff",
+ "--ui-sidebar":"#101010","--ui-sidebar-text":"#eeeeee",
+ "--ui-gradient-a":"#c65a1c","--ui-gradient-b":"#e07832",
  "--ui-radius":"16","--ui-shadow":"55","--ui-blur":"16","--ui-motion":"75","--ui-speed":"1"
 };
 function applyTheme(theme:Record<string,string>){
