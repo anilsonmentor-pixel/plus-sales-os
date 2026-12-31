@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { createClient } from "@/lib/supabase/server";
 
 export type ApiContext =
- | { ok:true; supabase:Awaited<ReturnType<typeof createClient>>; user:{id:string;email?:string}; organizationId:string; role:string; scopes:string[] }
+ | { ok:true; supabase:Awaited<ReturnType<typeof createClient>>; user:{id:string;email?:string}; organizationId:string; role:string; scopes:string[]; apiKeyHash?:string }
  | { ok:false; response:NextResponse };
 
 export async function requireApiWorkspace(requestOrRoles?:Request|string[], rolesArg?:string[]):Promise<ApiContext>{
@@ -22,7 +22,7 @@ export async function requireApiWorkspace(requestOrRoles?:Request|string[], role
    const required=request.method==="GET"?"read":"write";
    if(!scopes.includes(required)) return {ok:false,response:NextResponse.json({error:{code:"INSUFFICIENT_SCOPE",message:"A chave não tem permissão para esta operação."}},{status:403})};
    if(roles?.length) return {ok:false,response:NextResponse.json({error:{code:"FORBIDDEN",message:"Esta operação exige uma sessão de utilizador com função autorizada."}},{status:403})};
-   return {ok:true,supabase,user:{id:row.creator_id??row.key_id},organizationId:row.organization_id,role:"api_key",scopes};
+   return {ok:true,supabase,user:{id:row.creator_id??row.key_id},organizationId:row.organization_id,role:"api_key",scopes,apiKeyHash:keyHash};
   }
  }
  const {data:{user},error:authError}=await supabase.auth.getUser();
@@ -33,6 +33,19 @@ export async function requireApiWorkspace(requestOrRoles?:Request|string[], role
  if(roles&&!roles.includes(membership.role)) return {ok:false,response:NextResponse.json({error:{code:"FORBIDDEN",message:"Não tem permissões para esta operação."}},{status:403})};
  return {ok:true,supabase,user:{id:user.id,email:user.email},organizationId:membership.organization_id,role:membership.role,scopes:["read","write"]};
 }
+
+export async function recordApiRequest(context:ApiContext,request:Request,statusCode:number,startedAt:number){
+ if(!context.ok||!context.apiKeyHash) return;
+ const path=new URL(request.url).pathname;
+ await context.supabase.rpc("log_api_request",{
+  p_key_hash:context.apiKeyHash,
+  p_method:request.method,
+  p_path:path,
+  p_status_code:statusCode,
+  p_duration_ms:Math.max(0,Date.now()-startedAt)
+ });
+}
+
 export function apiError(code:string,message:string,status=400){return NextResponse.json({error:{code,message}},{status});}
 export async function readJson(request:Request):Promise<Record<string,unknown>|null>{try{const value:unknown=await request.json();return value&&typeof value==="object"&&!Array.isArray(value)?value as Record<string,unknown>:null;}catch{return null;}}
 export function pagination(request:Request){const url=new URL(request.url);const page=Math.max(1,Math.floor(Number(url.searchParams.get("page")||1))||1);const limit=Math.min(100,Math.max(1,Math.floor(Number(url.searchParams.get("limit")||25))||25));return {page,limit,from:(page-1)*limit,to:page*limit-1};}
