@@ -52,7 +52,7 @@ export default async function PlansPage({ searchParams }: { searchParams: Search
     <header className="plans-top">
       <Link href="/" className="plans-brand"><span className="plans-mark">+</span>VENDAS</Link>
       <span>PLANOS &amp; SUBSCRIÇÃO</span>
-      <form action="/auth/signout" method="post"><button type="submit">Terminar sessão</button></form>
+      <div className="plans-top-actions">{user.app_metadata?.platform_role === "admin" && <Link href="/planos/validacao">Validar pagamentos</Link>}<form action="/auth/signout" method="post"><button type="submit">Terminar sessão</button></form></div>
     </header>
 
     <section className="plans-intro">
@@ -84,15 +84,15 @@ export default async function PlansPage({ searchParams }: { searchParams: Search
       <article className="plan-card plan-paid">
         <div className="plan-card-head"><span className="plan-label">CONTINUIDADE</span><span className="plan-tag muted">SUBSCRIÇÃO</span></div>
         <h2>Planos pagos</h2>
-        <p className="plan-price">À medida <small>/ mensal ou anual</small></p>
+        <p className="plan-price">À medida <small>/ 30 dias</small></p>
         <p className="plan-description">Continua a utilizar a +VENDAS depois do período experimental, com um plano adequado à tua operação.</p>
         <ul>
           <li>Subscrição para manter o acesso</li>
-          <li>Opções de pagamento a definir</li>
+          <li>Multicaixa Express ou transferência bancária</li>
           <li>Histórico e dados do workspace preservados</li>
           <li>Ativação após confirmação do pagamento</li>
         </ul>
-        <div className="payment-unavailable"><strong>Pagamentos online ainda não ligados</strong><span>Não vamos simular uma cobrança. A ligação ao gateway e os preços precisam de ser configurados antes de aceitar pagamentos.</span></div>
+        <div className="payment-unavailable"><strong>Pagamento por transferência ou Multicaixa</strong><span>Escolhe o plano, consulta os dados de recebimento e envia o comprovativo para validação administrativa.</span><Link className="plan-cta" href="/planos/pagamento">Continuar para pagamento <span>↗</span></Link></div>
       </article>
     </section>
 
