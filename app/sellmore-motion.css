@@ -16,3 +16,9 @@
  .shell .main, .shell .sidebar nav a.active, .shell .sidebar details[open] > :not(summary) { animation:none !important; }
  .shell .sidebar nav a, .shell button, .shell .main a, .shell .main input, .shell .main select, .shell .main textarea { transition:none !important; transform:none !important; }
 }
+
+/* Internal workspace typography: regular weight, without changing public pages. */
+.shell, .shell h1, .shell h2, .shell h3, .shell h4, .shell h5, .shell h6,
+.shell b, .shell strong, .shell th, .shell button, .shell label, .shell summary,
+.shell .sidebar a, .shell .sidebar small, .shell .sidebar p, .shell .main a,
+.shell .main input, .shell .main select, .shell .main textarea { font-weight:400 !important; }
