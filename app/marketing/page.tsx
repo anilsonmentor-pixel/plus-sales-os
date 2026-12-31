@@ -45,7 +45,7 @@ export default async function MarketingPage({ searchParams }: { searchParams: Pr
 
   const { data: posts, error } = await supabase
     .from("marketing_posts")
-    .select("id,title,platform,caption,campaign,media_url,scheduled_at,status,created_at")
+    .select("id,title,platform,caption,campaign,media_url,media_storage_path,scheduled_at,status,created_at")
     .eq("organization_id", membership.organization_id)
     .order("scheduled_at", { ascending: true, nullsFirst: false })
     .order("created_at", { ascending: false })
@@ -61,7 +61,12 @@ export default async function MarketingPage({ searchParams }: { searchParams: Pr
   const selectedStatus = allowedStatuses.includes(params.status ?? "") ? params.status! : "";
   const query = (params.q ?? "").trim().slice(0, 100).toLocaleLowerCase("pt");
   const allRows = posts ?? [];
-  const rows = allRows.filter(post => {
+  const displayRows = await Promise.all(allRows.map(async post => {
+    if (!post.media_storage_path) return post;
+    const { data } = await supabase.storage.from("sellmore-workspace").createSignedUrl(post.media_storage_path, 3600);
+    return { ...post, signedMediaUrl: data?.signedUrl ?? null };
+  }));
+  const rows = displayRows.filter(post => {
     const matchesPlatform = !selectedPlatform || post.platform === selectedPlatform;
     const matchesStatus = !selectedStatus || post.status === selectedStatus;
     const searchable = [post.title, post.caption, post.campaign].filter(Boolean).join(" ").toLocaleLowerCase("pt");
@@ -99,7 +104,7 @@ export default async function MarketingPage({ searchParams }: { searchParams: Pr
       </div>
 
       {params.success && <p className="crm-alert success">Conteúdo guardado no calendário.</p>}
-      {params.error && <p className="crm-alert error">{params.error === "date" ? "A data indicada não é válida." : params.error === "url" ? "O link de media deve começar por http:// ou https://." : params.error === "delete" ? "Não foi possível eliminar o conteúdo." : params.error === "save" ? "Não foi possível guardar a alteração." : "Verifica os campos e tenta novamente."}</p>}
+      {params.error && <p className="crm-alert error">{params.error === "date" ? "A data indicada não é válida." : params.error === "url" ? "O link de media deve começar por http:// ou https://." : params.error === "media" ? "O ficheiro deve ser uma imagem ou vídeo permitido e ter até 15 MB." : params.error === "delete" ? "Não foi possível eliminar o conteúdo." : params.error === "save" ? "Não foi possível guardar a alteração." : "Verifica os campos e tenta novamente."}</p>}
 
       <div className="notice"><span>✦</span><div><b>Planeamento de conteúdos ativo.</b><p>Esta primeira versão guarda rascunhos e datas no teu espaço de trabalho. Ainda não publica automaticamente nas redes sociais; isso exige ligar e autorizar cada canal através das respetivas APIs oficiais.</p></div><span className="notice-tag">FASE 1</span></div>
 
@@ -119,7 +124,7 @@ export default async function MarketingPage({ searchParams }: { searchParams: Pr
           <label>Estado inicial<select name="status" defaultValue="draft"><option value="draft">Rascunho</option><option value="ready">Pronto para publicar</option><option value="scheduled">Agendado</option></select></label>
           <label>Data e hora planeadas<input name="scheduled_at" type="datetime-local" /></label>
           <label className="crm-wide">Legenda / texto da publicação<textarea name="caption" rows={5} maxLength={5000} placeholder="Escreve aqui o texto que será usado na publicação." /></label>
-          <label className="crm-wide">Link do criativo (opcional)<input name="media_url" type="url" placeholder="https://..." /></label>
+          <label>Enviar imagem ou vídeo (até 15 MB)<input name="media_file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm"/></label><label>Ou link do criativo<input name="media_url" type="url" placeholder="https://..." /></label>
           <button className="primary" type="submit">＋ Guardar rascunho</button>
         </form>
       </section>
@@ -145,7 +150,7 @@ export default async function MarketingPage({ searchParams }: { searchParams: Pr
         {rows.length ? <div className="crm-table-wrap"><table className="crm-table">
           <thead><tr><th>Conteúdo</th><th>Canal</th><th>Data planeada</th><th>Estado</th><th>Acções</th></tr></thead>
           <tbody>{rows.map(post => <tr key={post.id}>
-            <td><b>{post.title}</b>{post.campaign ? <small>{post.campaign}</small> : null}{post.caption ? <small>{post.caption.slice(0, 140)}{post.caption.length > 140 ? "…" : ""}</small> : null}{post.media_url ? <small><a href={post.media_url} target="_blank" rel="noreferrer">Abrir criativo ↗</a></small> : null}</td>
+            <td><b>{post.title}</b>{post.campaign ? <small>{post.campaign}</small> : null}{post.caption ? <small>{post.caption.slice(0, 140)}{post.caption.length > 140 ? "…" : ""}</small> : null}{post.signedMediaUrl ? <small><a href={post.signedMediaUrl} target="_blank" rel="noreferrer">Abrir ficheiro privado ↗</a></small> : post.media_url ? <small><a href={post.media_url} target="_blank" rel="noreferrer">Abrir criativo ↗</a></small> : null}</td>
             <td>{platforms[post.platform] ?? post.platform}</td>
             <td>{dateLabel(post.scheduled_at)}</td>
             <td>{statuses[post.status] ?? post.status}</td>
