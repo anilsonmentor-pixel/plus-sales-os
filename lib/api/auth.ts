@@ -21,8 +21,12 @@ export async function requireApiWorkspace(requestOrRoles?:Request|string[], role
    const scopes=(row.scopes??[]) as string[];
    const required=request.method==="GET"?"read":"write";
    if(!scopes.includes(required)) return {ok:false,response:NextResponse.json({error:{code:"INSUFFICIENT_SCOPE",message:"A chave não tem permissão para esta operação."}},{status:403})};
-   if(roles?.length) return {ok:false,response:NextResponse.json({error:{code:"FORBIDDEN",message:"Esta operação exige uma sessão de utilizador com função autorizada."}},{status:403})};
-   return {ok:true,supabase,user:{id:row.creator_id??row.key_id},organizationId:row.organization_id,role:"api_key",scopes,apiKeyHash:keyHash};
+   const creatorId=row.creator_id??null;
+   if(!creatorId) return {ok:false,response:NextResponse.json({error:{code:"INVALID_API_KEY",message:"A chave não tem um utilizador criador válido."}},{status:401})};
+   const {data:creatorMembership}=await supabase.from("organization_members").select("role").eq("user_id",creatorId).eq("organization_id",row.organization_id).maybeSingle();
+   if(!creatorMembership) return {ok:false,response:NextResponse.json({error:{code:"INVALID_API_KEY",message:"A chave deixou de pertencer a um membro activo da organização."}},{status:401})};
+   if(roles?.length&&!roles.includes(creatorMembership.role)) return {ok:false,response:NextResponse.json({error:{code:"FORBIDDEN",message:"O utilizador criador da chave não tem a função necessária."}},{status:403})};
+   return {ok:true,supabase,user:{id:creatorId},organizationId:row.organization_id,role:creatorMembership.role,scopes,apiKeyHash:keyHash};
   }
  }
  const {data:{user},error:authError}=await supabase.auth.getUser();
