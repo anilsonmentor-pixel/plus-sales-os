@@ -1,7 +1,7 @@
 import { apiError, apiSuccess, pagination, readJson, requireApiWorkspace } from "@/lib/api/auth";
 
 export async function GET(request: Request) {
-  const context = await requireApiWorkspace();
+  const context = await requireApiWorkspace(request);
   if (!context.ok) return context.response;
   const { page, limit, from, to } = pagination(request);
   const { data, error, count } = await context.supabase.from("projects")
