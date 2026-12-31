@@ -231,6 +231,16 @@ export async function toggleAutomationRule(data: FormData) {
   refresh("/workspace/automation");
 }
 
+export async function createOrganizationGoal(data:FormData) {
+  const metricKey=textValue(data,"metric_key",30), periodStart=textValue(data,"period_start",10), periodEnd=textValue(data,"period_end",10);
+  const targetValue=Number(data.get("target_value")), currency=textValue(data,"currency",3)||"AOA";
+  if(!["won_revenue","won_deals","new_contacts","marketing_clicks"].includes(metricKey)||!/^\\d{4}-\\d{2}-\\d{2}$/.test(periodStart)||!/^\\d{4}-\\d{2}-\\d{2}$/.test(periodEnd)||periodStart>periodEnd||!Number.isFinite(targetValue)||targetValue<=0||!["AOA","USD","EUR"].includes(currency)) redirect("/workspace/analytics?error=goal");
+  const {supabase,user,org}=await adminOnly();
+  const {error}=await supabase.from("organization_goals").upsert({organization_id:org,metric_key:metricKey,period_start:periodStart,period_end:periodEnd,target_value:targetValue,currency,created_by:user.id,updated_at:new Date().toISOString()},{onConflict:"organization_id,metric_key,period_start,period_end,currency"});
+  if(error) redirect("/workspace/analytics?error=goal");
+  refresh("/workspace/analytics"); redirect("/workspace/analytics?saved=goal");
+}
+
 export async function createApiKey(data: FormData) {
   const {supabase,user,org}=await adminOnly();
   const name=textValue(data,"name",100);
