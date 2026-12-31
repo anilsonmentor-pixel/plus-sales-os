@@ -30,7 +30,7 @@ export default async function AdminPage() {
       <a href="#administrators">♙ <span>Administradores</span></a>
       <a href="#invitations">✉ <span>Convites e validações</span></a>
       <a href="#security">◇ <span>Segurança e acesso</span></a>
-      <div className="admin-sidebar-bottom"><span className="admin-status-dot"/> Sessão administrativa activa <small>{user.email}</small><Link href="/auth/signout">Terminar sessão</Link></div>
+      <div className="admin-sidebar-bottom"><span className="admin-status-dot"/> Sessão administrativa activa <small>{user.email}</small><form action="/auth/signout" method="post"><button type="submit">Terminar sessão</button></form></div>
     </aside>
     <section className="admin-main">
       <header className="admin-topbar"><div><span>SELLMORE / CONTROL CENTER</span><h1>Administração da plataforma</h1></div><div className="admin-user"><span className="admin-avatar">{(user.email ?? "A").slice(0,1).toUpperCase()}</span><div><b>{user.email}</b><small>Proprietário da plataforma</small></div></div></header>
