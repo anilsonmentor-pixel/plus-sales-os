@@ -1,8 +1,8 @@
 import { requireApiWorkspace, apiSuccess } from "@/lib/api/auth";
 import { NextResponse } from "next/server";
 
-export async function GET() {
-  const context = await requireApiWorkspace();
+export async function GET(request: Request) {
+  const context = await requireApiWorkspace(request);
   if (!context.ok) return context.response;
   const { data: organization, error } = await context.supabase
     .from("organizations").select("id,name,slug").eq("id", context.organizationId).single();
