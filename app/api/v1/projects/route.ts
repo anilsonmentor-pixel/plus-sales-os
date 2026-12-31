@@ -12,7 +12,7 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const context = await requireApiWorkspace(["owner","admin","manager"]);
+  const context = await requireApiWorkspace(request, ["owner","admin","manager"]);
   if (!context.ok) return context.response;
   const body = await readJson(request);
   if (!body) return apiError("INVALID_JSON", "O corpo deve ser um objecto JSON.");
