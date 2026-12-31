@@ -80,3 +80,50 @@ body header{background:rgba(255,255,255,.94)!important;border-bottom:1px solid #
 .software-oauth-facebook{background:#fff!important;color:#252525!important;border:1px solid #e9e1da!important}
 .facebook-mark{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#1877f2;color:#fff;font:800 16px/1 Arial,sans-serif}
 .sellmore-sound-toggle{font-family:inherit;font-size:11px;font-weight:700;line-height:1.2}
+
+
+/* Contrast repair: preserve the original hero photograph and readable overlay copy. */
+.cinematic-home{background:#fff!important;color:#202124!important}
+.cinematic-home .cinematic-hero{
+ background:#111827!important;color:#fff!important;isolation:isolate;
+}
+.cinematic-home .cinematic-photo{
+ opacity:1!important;filter:none!important;visibility:visible!important;
+ background-size:cover!important;background-position:center 53%!important;
+}
+.cinematic-home .cinematic-copy{color:#fff!important}
+.cinematic-home .cinematic-copy .home-kicker{color:#ffd08a!important}
+.cinematic-home .cinematic-copy h1{color:#fff!important}
+.cinematic-home .cinematic-copy h1 span{
+ background:linear-gradient(100deg,#fff,#ffd0a8 62%,#ff9a45)!important;
+ background-clip:text!important;-webkit-background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+}
+.cinematic-home .cinematic-copy>p:not(.home-kicker){color:#f1f5f9!important}
+.cinematic-home .cinematic-caption{color:#f1f5f9!important}
+.cinematic-home .cinematic-stats,
+.cinematic-home .cinematic-intro,
+.cinematic-home .cinematic-modules,
+.cinematic-home .cinematic-footer{background:#fff!important;color:#202124!important}
+.cinematic-home .cinematic-stats b,
+.cinematic-home .cinematic-intro h2,
+.cinematic-home .cinematic-modules h2,
+.cinematic-home .home-module-grid h3,
+.cinematic-home .cinematic-footer b{color:#202124!important}
+.cinematic-home .cinematic-stats small,
+.cinematic-home .cinematic-intro>p:last-child,
+.cinematic-home .home-module-grid p,
+.cinematic-home .cinematic-footer,
+.cinematic-home .cinematic-footer span{color:#62666d!important}
+.cinematic-home .cinematic-stats article>span,
+.cinematic-home .cinematic-intro h2 span,
+.cinematic-home .cinematic-footer a{color:#d9650d!important}
+.cinematic-home .cinematic-nav{background:rgba(255,255,255,.97)!important}
+.cinematic-home .cinematic-nav .product-home-brand,
+.cinematic-home .cinematic-nav .product-home-nav-actions a{color:#202124!important}
+.cinematic-home .cinematic-nav .product-home-brand small{color:#9a7a60!important}
+.cinematic-home .cinematic-nav .product-home-nav-actions .home-login{color:#202124!important}
+.cinematic-home .home-module-grid article{background:#fff!important;color:#202124!important;border-color:#eee5dc!important}
+.cinematic-home .home-module-grid article *{color:inherit}
+.cinematic-home .home-module-grid article>span{color:#f47b20!important}
+@media(prefers-reduced-motion:reduce){.cinematic-home .cinematic-photo{animation:none!important}}
