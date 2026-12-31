@@ -143,6 +143,15 @@ export async function updateConversation(data: FormData) {
 }
 
 
+export async function markWorkspaceNotificationRead(data:FormData) {
+  const id=textValue(data,"id",64);
+  if(!id) redirect("/workspace/collaboration?error=notification");
+  const {supabase,user,org}=await workspace();
+  const {error}=await supabase.from("workspace_notifications").update({read_at:new Date().toISOString()}).eq("id",id).eq("organization_id",org).eq("user_id",user.id);
+  if(error) redirect("/workspace/collaboration?error=notification");
+  refresh("/workspace/collaboration"); redirect("/workspace/collaboration?saved=notification");
+}
+
 export async function assignConversationTag(data:FormData) {
   const conversationId=textValue(data,"conversation_id",64), tagId=textValue(data,"tag_id",64);
   if(!conversationId||!tagId) redirect("/workspace/inbox?error=tag");
