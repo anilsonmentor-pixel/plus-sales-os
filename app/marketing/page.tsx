@@ -69,12 +69,12 @@ export default async function MarketingPage({ searchParams }: { searchParams: Pr
   });
   const count = (status: string) => allRows.filter(post => post.status === status).length;
   const view = params.view === "week" ? "week" : "month";
-  const validMonth = /^\\d{4}-\\d{2}$/.test(params.month ?? "");
+  const validMonth = /^\d{4}-\d{2}$/.test(params.month ?? "");
   const monthValue = validMonth ? params.month! : new Date().toISOString().slice(0, 7);
   const [year, monthIndex] = monthValue.split("-").map(Number);
   const monthStart = new Date(year, monthIndex - 1, 1);
   const monthTitle = new Intl.DateTimeFormat("pt-AO", { month: "long", year: "numeric" }).format(monthStart);
-  const weekInput = /^\\d{4}-\\d{2}-\\d{2}$/.test(params.week ?? "") ? new Date(params.week + "T12:00:00") : new Date();
+  const weekInput = /^\d{4}-\d{2}-\d{2}$/.test(params.week ?? "") ? new Date(params.week + "T12:00:00") : new Date();
   const monday = new Date(weekInput);
   monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
   const makeDateKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
