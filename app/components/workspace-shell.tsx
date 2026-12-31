@@ -6,10 +6,11 @@ import {useEffect,useState} from "react";
 import {usePathname} from "next/navigation";
 type Props={organizationName:string;displayName:string;role:string;children:React.ReactNode};
 const items=[
- ["/dashboard","⌂","Visão geral"],["/crm","▦","CRM"],["/marketing","◷","Marketing"],
- ["/crm#deals","↗","Vendas"],["/crm#tasks","✓","Tarefas"],["/reports","▤","Relatórios"],["/settings","⚙","Definições"],
- ["/crm#inquiries","✉","Pedidos e conversas"],["/servicos/novo-contacto","＋","Registar lead"],
- ["/servicos/proposta","▤","Propostas"],["/projects","▣","Projectos"],["/crm#payments","Kz","Pagamentos"]
+ ["/dashboard","⌂","Visão geral"],["/crm","▦","CRM"],["/workspace/companies","▤","Empresas"],["/workspace/segments","◈","Segmentação"],
+ ["/workspace/collaboration","◉","Colaboração"],["/workspace/inbox","✉","Caixa de entrada"],["/marketing","◷","Marketing"],
+ ["/workspace/library","▧","Biblioteca de conteúdos"],["/workspace/analytics","▥","Desempenho social"],["/workspace/automation","⚡","Automações"],
+ ["/projects","▣","Projectos"],["/crm#tasks","✓","Tarefas"],["/reports","▤","Relatórios"],["/workspace/developer","⌘","Developer Center"],
+ ["/settings","⚙","Definições"],["/servicos/proposta","▤","Propostas"]
 ] as const;
 export default function WorkspaceShell({organizationName,displayName,role,children}:Props){
  const pathname=usePathname();
