@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
 import { PublicNav, PublicFooter } from "@/app/components/public-site";
 import PublicAiPet from "@/app/components/public-ai-pet";
 
@@ -11,9 +9,6 @@ const modules = [
   ["▤","Relatórios","Consulta indicadores derivados da actividade registada."],
 ];
 export default async function HomePage(){
-  const supabase=await createClient();
-  const {data:{user}}=await supabase.auth.getUser();
-  if(user) redirect("/auth/route");
   return <main className="sm-public">
     <PublicNav/>
     <section className="sm-public-hero">
