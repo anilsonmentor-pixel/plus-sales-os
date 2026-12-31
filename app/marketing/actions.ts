@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { randomBytes } from "node:crypto";
 
 async function getWorkspace() {
   const supabase = await createClient();
@@ -30,6 +31,8 @@ export async function createMarketingPost(formData: FormData) {
   const caption = String(formData.get("caption") ?? "").trim();
   const campaign = String(formData.get("campaign") ?? "").trim();
   const mediaUrl = String(formData.get("media_url") ?? "").trim();
+  const mediaFile = formData.get("media_file");
+  const hasMediaFile = mediaFile instanceof File && mediaFile.size > 0;
   const scheduledValue = String(formData.get("scheduled_at") ?? "").trim();
   const status = String(formData.get("status") ?? "draft");
 
@@ -45,6 +48,8 @@ export async function createMarketingPost(formData: FormData) {
   }
   if (status === "scheduled" && !scheduledAt) redirect("/marketing?error=date");
 
+  if (hasMediaFile && (!(mediaFile instanceof File) || mediaFile.size > 15 * 1024 * 1024 || !["image/jpeg","image/png","image/webp","image/gif","video/mp4","video/webm"].includes(mediaFile.type))) redirect("/marketing?error=media");
+  if (hasMediaFile && mediaUrl) redirect("/marketing?error=media");
   if (mediaUrl) {
     try {
       const url = new URL(mediaUrl);
@@ -55,6 +60,13 @@ export async function createMarketingPost(formData: FormData) {
   }
 
   const { supabase, user, organizationId } = await getWorkspace();
+  let mediaStoragePath: string | null = null;
+  if (hasMediaFile && mediaFile instanceof File) {
+    const safeName = mediaFile.name.replace(/[^a-zA-Z0-9._-]/g, "-").slice(-100) || "creative";
+    mediaStoragePath = `${organizationId}/marketing/${randomBytes(8).toString("hex")}-${safeName}`;
+    const { error: uploadError } = await supabase.storage.from("sellmore-workspace").upload(mediaStoragePath, mediaFile, { contentType: mediaFile.type, upsert: false, cacheControl: "3600" });
+    if (uploadError) redirect("/marketing?error=media");
+  }
   const { error } = await supabase.from("marketing_posts").insert({
     organization_id: organizationId,
     title,
@@ -62,12 +74,16 @@ export async function createMarketingPost(formData: FormData) {
     caption,
     campaign: campaign || null,
     media_url: mediaUrl || null,
+    media_storage_path: mediaStoragePath,
     scheduled_at: scheduledAt,
     created_by: user.id,
     status,
   });
 
-  if (error) redirect("/marketing?error=save");
+  if (error) {
+    if (mediaStoragePath) await supabase.storage.from("sellmore-workspace").remove([mediaStoragePath]);
+    redirect("/marketing?error=save");
+  }
   revalidatePath("/marketing");
   revalidatePath("/");
   redirect("/marketing?success=created");
