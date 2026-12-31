@@ -10,9 +10,8 @@ export async function middleware(request: NextRequest) {
   const isOnboarding = pathname.startsWith("/onboarding");
   const isClientArea = pathname.startsWith("/cliente");
 
-  // Only authentication callbacks and password recovery are public. All product
-  // routes, including the root URL, require an authenticated workspace session.
-  if (isAuthRoute || isForgotPassword) return NextResponse.next({ request });
+  // Public product homepage. The page itself routes authenticated members to their workspace.
+  if (pathname === "/" || isAuthRoute || isForgotPassword) return NextResponse.next({ request });
 
   let response = NextResponse.next({ request });
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
