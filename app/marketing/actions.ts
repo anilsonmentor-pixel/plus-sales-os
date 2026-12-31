@@ -95,6 +95,10 @@ export async function updateMarketingPostStatus(formData: FormData) {
   if (!id || !statuses.includes(status)) redirect("/marketing?error=invalid");
 
   const { supabase, organizationId } = await getWorkspace();
+  if (status === "scheduled") {
+    const { data: post } = await supabase.from("marketing_posts").select("scheduled_at").eq("id", id).eq("organization_id", organizationId).maybeSingle();
+    if (!post?.scheduled_at) redirect("/marketing?error=date");
+  }
   const { error } = await supabase
     .from("marketing_posts")
     .update({ status })
