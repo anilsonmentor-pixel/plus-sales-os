@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import WorkspaceShell from "@/app/components/workspace-shell";
-import "./workspace.css";
+import "../workspace.css";
 import {
   createCompany, createCrmTag, assignContactTag, createFeedPost, createFeedComment, reactToFeedPost,
   createConversation, sendConversationMessage, updateConversation, createMarketingAsset, addMarketingMetrics,
