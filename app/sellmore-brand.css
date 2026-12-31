@@ -1,0 +1,76 @@
+/* Sellmore global identity: white, warm orange, consistent rounded controls */
+:root{
+ --ui-bg:#ffffff!important;--ui-surface:#ffffff!important;--ui-surface-2:#fff7f0!important;
+ --ui-text:#202124!important;--ui-muted:#70757d!important;--ui-border:#ece7e1!important;
+ --ui-primary:#f47b20!important;--ui-secondary:#ff9b45!important;--ui-accent:#e86a12!important;
+ --ui-sidebar:#ffffff!important;--ui-sidebar-text:#252525!important;
+ --ui-gradient-a:#f47b20!important;--ui-gradient-b:#ffad62!important;
+ --sellmore-orange:#f47b20;--sellmore-ink:#202124;--sellmore-soft:#fff7f0;
+}
+html,body{background:#fff!important;color:#202124}
+button,a[role="button"],input[type="submit"],.primary,.home-primary,.software-auth-submit,.software-oauth{
+ border-radius:999px!important;transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease;
+}
+button:not(:disabled):hover,a[role="button"]:hover,input[type="submit"]:hover,.primary:hover,.home-primary:hover,.software-auth-submit:hover,.software-oauth:hover{
+ transform:translateY(-2px);box-shadow:0 10px 24px rgba(244,123,32,.18);
+}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+ outline:3px solid rgba(244,123,32,.28)!important;outline-offset:2px;
+}
+.sidebar{background:#fff!important;color:#252525!important;border-right:1px solid #eee5dc!important;box-shadow:8px 0 28px rgba(35,25,15,.035)!important}
+.sidebar nav a{color:#666!important;border-radius:12px!important}
+.sidebar nav a.active{background:#fff0e3!important;color:#d65e08!important;box-shadow:inset 3px 0 #f47b20!important}
+.sidebar nav a:hover{background:#fff7f0!important;color:#c85c0b!important}
+.sidebar .brand,.sidebar .brand-wordmark{color:#202124!important}
+.sidebar .brand-wordmark small{color:#f47b20!important}
+.sidebar .workspace,.sidebar .help,.sidebar .profile{background:#fff9f4!important;border-color:#f0e5da!important;color:#252525!important}
+.sidebar .avatar{background:#fff0e3!important;color:#d65e08!important}
+.main,body .main,body .content{background:#fff!important;color:#202124!important}
+body header{background:rgba(255,255,255,.94)!important;border-bottom:1px solid #eee7e0!important;color:#202124!important}
+.eyebrow,.home-kicker,.software-auth-kicker,.section-head p{color:#e86a12!important}
+.primary,.software-auth-submit{background:linear-gradient(110deg,#f47b20,#ff9b45)!important;color:#fff!important;border:0!important}
+.notice,.panel,.settings-card,.crm-panel,.report-card,.project-card{border-color:#eee5dc!important}
+.cinematic-home{background:#fff!important;color:#202124!important}
+.cinematic-home:before{display:none!important}
+.cinematic-nav{background:rgba(255,255,255,.96)!important;border-bottom:1px solid #eee5dc!important}
+.cinematic-home .product-home-brand,.cinematic-home .product-home-nav-actions a{color:#202124!important}
+.cinematic-home .product-home-brand small{color:#9a7a60!important}
+.cinematic-home .product-home-nav-actions .home-login{border-color:#f0d5bf!important;color:#202124!important;border-radius:999px!important}
+.cinematic-hero{background:#fff!important}
+.cinematic-photo{opacity:.09!important;filter:grayscale(1)!important}
+.cinematic-copy .home-kicker{color:#d9650d!important}
+.cinematic-copy h1{color:#202124!important}
+.cinematic-copy h1 span{background:linear-gradient(100deg,#e86a12,#ffad62)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+.cinematic-copy>p:not(.home-kicker){color:#666!important}
+.cinematic-home .home-primary{background:linear-gradient(110deg,#f47b20,#ff9b45)!important;color:#fff!important;border-radius:999px!important}
+.cinematic-home .home-secondary{border-color:#eadfd5!important;color:#4b4b4b!important;background:#fff!important;border-radius:999px!important}
+.cinematic-caption{color:#777!important}
+.cinematic-stats{background:#fff!important;border-color:#eee5dc!important}
+.cinematic-stats article{border-color:#eee5dc!important}
+.cinematic-stats article>span{color:#e86a12!important}
+.cinematic-stats b,.cinematic-intro h2,.cinematic-modules h2{color:#202124!important}
+.cinematic-stats small,.cinematic-home .home-module-grid p{color:#777!important}
+.cinematic-intro h2 span{color:#e86a12!important}
+.cinematic-home .home-module-grid article{background:#fff!important;border-color:#eee5dc!important;border-radius:18px!important;box-shadow:0 10px 30px rgba(40,25,10,.035)}
+.cinematic-home .home-module-grid article>span{color:#f47b20!important}
+.cinematic-home .home-module-grid h3{color:#202124!important}
+.cinematic-footer{border-color:#eee5dc!important;color:#777!important}
+.cinematic-footer b{color:#202124!important}.cinematic-footer a{color:#e86a12!important}
+.software-auth{background:#fff!important;color:#202124!important}
+.software-auth-visual{background:linear-gradient(145deg,#fff8f1,#ffe7d1)!important;color:#202124!important}
+.software-auth-visual h2,.software-auth-visual p{color:#202124!important}
+.software-auth-visual h2 span{color:#e86a12!important}
+.software-auth-panel{background:#fff!important}
+.software-auth-brand,.auth-visual-brand{color:#202124!important}
+.software-auth-brand small,.auth-visual-brand small{color:#e86a12!important}
+.software-oauth{background:#fff!important;border:1px solid #e9e1da!important;color:#252525!important}
+.software-auth-submit{background:linear-gradient(110deg,#f47b20,#ff9b45)!important}
+.sellmore-sound-toggle{
+ position:fixed;z-index:1000;right:18px;bottom:18px;display:flex;align-items:center;gap:8px;
+ padding:10px 14px;background:#fff;color:#9a4a0b;border:1px solid #f1d8c3;
+ box-shadow:0 8px 26px rgba(45,30,15,.12);font:700 11px/1.2 inherit;cursor:pointer;
+}
+.sellmore-sound-toggle span:first-child{font-size:16px;color:#f47b20}
+.sellmore-sound-toggle:hover{background:#fff7f0}
+@media(max-width:600px){.sellmore-sound-toggle{right:12px;bottom:12px;padding:9px 12px}.sellmore-sound-toggle span:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){button,a{transition:none!important}}
