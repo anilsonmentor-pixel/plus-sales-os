@@ -1,6 +1,11 @@
 import {NextResponse} from "next/server";
 import {requireApiWorkspace,recordApiRequest} from "@/lib/api/auth";
-function csv(value:unknown){const text=String(value??"");return '"'+text.replace(/"/g,'""')+'"';}
+function csv(value:unknown){
+ const text=String(value??"");
+ // Prevent spreadsheet formula execution when exported data is opened in Excel/Sheets.
+ const safe=/^[\\s\\u0000-\\u001f]*[=+@-]/.test(text) ? "'"+text : text;
+ return '"'+safe.replace(/"/g,'""')+'"';
+}
 export async function GET(request:Request){
  const startedAt=Date.now(),context=await requireApiWorkspace(request);
  if(!context.ok)return context.response;
