@@ -4,7 +4,7 @@ export async function GET() {
   return apiSuccess({
     name: "Sellmore API",
     version: "1.0",
-    authentication: "Sessão autenticada do Sellmore (cookie Supabase).",
+    authentication: "Sessão Supabase ou API key Bearer sm_live_... (scopes read/write).",
     pagination: { page: 1, limit: 25, maximumLimit: 100 },
     endpoints: {
       account: ["GET /api/v1/me"],
@@ -13,6 +13,7 @@ export async function GET() {
       tasks: ["GET /api/v1/tasks", "POST /api/v1/tasks", "PATCH /api/v1/tasks/:id"],
       projects: ["GET /api/v1/projects", "POST /api/v1/projects", "PATCH /api/v1/projects/:id"]
     },
-    note: "Todas as operações de dados exigem sessão válida e são limitadas à organização do utilizador."
+    documentation: "/openapi.json",
+    note: "Todas as operações são limitadas à organização; operações administrativas exigem que o criador da API key tenha a função necessária."
   });
 }
