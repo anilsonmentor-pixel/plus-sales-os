@@ -1,0 +1,51 @@
+/* Sellmore readability and image-quality safeguards */
+:root{
+  --sm-readable-ink:#202124;
+  --sm-readable-muted:#525b66;
+  --sm-readable-soft:#68727d;
+}
+.sm-public{color:var(--sm-readable-ink)!important}
+.sm-public :is(h1,h2,h3,h4,strong,b){color:#202124}
+.sm-public :is(p,li,dd,dt,label,figcaption){color:var(--sm-readable-muted)}
+.sm-public :is(.sm-public-eyebrow,.sm-public-index,.sm-offer-top span:first-child,.sm-offer-tag){color:#a94308!important}
+.sm-public :is(.sm-public-hero-copy>p,.sm-public-page-hero>p,.sm-public-section-head>p,.sm-public-demo-copy p,.sm-public-info-row p,.sm-public-info-row li,.sm-offer-card p){color:#4d5862!important}
+.sm-public :is(.sm-public-nav-links>a,.sm-public-pages>summary,.sm-public-pages-panel a,.sm-public-mobile-menu a,.sm-public-footer-links a,.sm-public-secondary){color:#303943!important}
+.sm-public :is(.sm-public-hero-note,.sm-public-footer p,.sm-public-footer>small,.sm-public-orbit-label small,.sm-public-ticker span){color:#59636d!important}
+.sm-public :is(.sm-public-module h3,.sm-offer-card h2,.sm-public-info-row h2,.sm-public-section h2,.sm-public-bottom-cta h2){color:#202124!important}
+.sm-public :is(.sm-public-module p,.sm-public-integration,.sm-public-note){color:#46515b!important}
+.sm-public .sm-public-image-card>div :is(h3,p){color:#fff!important;text-shadow:0 1px 3px #0008}
+.sm-public .sm-public-demo-card{color:#fff!important}
+.sm-public .sm-public-demo-card :is(header,p){color:#fff!important}
+.sm-public .sm-ai-window{color:#26313b}
+.sm-public .sm-ai-window :is(header b,header button){color:#fff!important}
+.sm-public .sm-ai-window header small{color:#e2e8ed!important}
+.sm-public .sm-ai-messages p{color:#303943!important}
+.sm-public .sm-ai-disclaimer{color:#59636d!important}
+.sm-public .sm-offer-card{color:#202124}
+.sm-public .sm-offer-card>a{color:#a94308!important}
+.sm-public .sm-public-cta,.sm-public .sm-public-login{background:#c9540b!important;color:#fff!important}
+.sm-public :is(a,button):focus-visible{outline:3px solid #a94308!important;outline-offset:3px}
+.sm-public img{image-rendering:auto;backface-visibility:hidden}
+.sm-public-photo-main{width:min(100%,620px);height:430px;object-fit:cover;object-position:center 42%;filter:none!important}
+.sm-public-photo-small{object-fit:cover;object-position:center;filter:none!important}
+.sm-public-image-card img{object-fit:cover;filter:none!important}
+.sm-offer-card p{color:#4d5862!important}
+.sm-offer-top{color:#626d77!important}
+.sm-offers-note{color:#59636d!important}
+
+/* Authenticated workspace: readable text on light surfaces */
+body .main,body .content,body .crm-content,body .settings-page,body .reports-page,body .projects-page,
+body .client-portal,body .client-waiting{color:#202124}
+body :is(.content,.crm-content,.settings-page,.reports-page,.projects-page,.client-portal,.client-waiting)
+ :is(h1,h2,h3,h4,strong,b){color:#202124}
+body :is(.content,.crm-content,.settings-page,.reports-page,.projects-page,.client-portal,.client-waiting)
+ :is(p,label,li,td,dd,.sub,.metric-top,.crm-stats small,.crm-panel-head p,.settings-note){color:#4d5862}
+body :is(.content,.crm-content,.settings-page,.reports-page,.projects-page,.client-portal,.client-waiting)
+ :is(small,.muted,.help-text,.field-hint){color:#626d77}
+body :is(.metric,.panel,.crm-panel,.crm-stats article,.settings-card,.report-card,.project-card,.client-cards article)
+ :is(h1,h2,h3,h4,b,strong,p,small,label,span){text-shadow:none}
+body :is(.crm-table th,.crm-table td small){color:#59636d!important}
+body :is(input,select,textarea){color:#202124!important}
+body :is(input,textarea)::placeholder{color:#626d77!important;opacity:1}
+body :is(button,a):focus-visible{outline:3px solid #a94308!important;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.sm-public img{animation:none!important;transition:none!important}}
