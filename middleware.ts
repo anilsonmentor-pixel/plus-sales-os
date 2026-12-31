@@ -11,8 +11,9 @@ export async function middleware(request: NextRequest) {
   const isOnboarding = pathname.startsWith("/onboarding");
   const isIntake = pathname === "/onboarding/intake";
   const isClientArea = pathname.startsWith("/cliente");
+  const isPublicPage = ["/sobre", "/plataforma", "/integracoes", "/servicos", "/seguranca", "/faq"].includes(pathname);
 
-  if (pathname === "/" || isAuthRoute || isForgotPassword) return NextResponse.next({ request });
+  if (pathname === "/" || isPublicPage || isAuthRoute || isForgotPassword) return NextResponse.next({ request });
   let response = NextResponse.next({ request });
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
