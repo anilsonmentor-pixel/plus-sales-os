@@ -1,10 +1,16 @@
 import Link from "next/link";
+import { PublicNav, PublicFooter } from "@/app/components/public-site";
+import PublicAiPet from "@/app/components/public-ai-pet";
 const questions = [
- ["O que é o Sellmore?","Uma plataforma de gestão empresarial para contactos, oportunidades, projectos e tarefas."],
- ["Como entro na minha conta?","Utilize a página de início de sessão e as opções de acesso disponíveis."],
- ["Como adiciono um contacto?","Entre no espaço de trabalho e abra a secção de contactos."],
- ["Como funcionam os cookies?","Os cookies essenciais mantêm a sessão. A medição e a publicidade são opcionais e dependem da sua escolha."],
- ["Como altero as minhas escolhas de cookies?","Utilize o botão Cookies no canto inferior esquerdo da página."],
- ["Como configuro a aparência?","No espaço de trabalho, consulte as definições disponíveis para a organização."]
+ ["O que é o Sellmore?","Uma plataforma de gestão empresarial para contactos, oportunidades, marketing, propostas, projectos, pagamentos e relatórios."],
+ ["Como entro na minha conta?","Acede à página Entrar e utiliza um dos métodos de autenticação configurados para a tua conta."],
+ ["Como adiciono um contacto?","Depois de entrares no workspace, abre o módulo CRM para registar contactos e acompanhar oportunidades."],
+ ["O Sellmore publica automaticamente nas redes sociais?","Não nesta versão. O módulo Marketing permite planear conteúdos e acompanhar o calendário editorial."],
+ ["O Sellmore tem um assistente de IA activo?","A conversa apresentada no site é uma demonstração com respostas pré-programadas. Não existe nesta versão um motor de IA ligado aos dados da organização."],
+ ["As integrações com Google, WhatsApp e Meta já estão activas?","O Google pode ser utilizado para autenticação. Outras ligações de negócio são possibilidades futuras e não devem ser consideradas activas sem implementação e configuração próprias."],
+ ["Como funcionam os pagamentos?","Os pagamentos são registados manualmente. Não existe gateway de pagamento online nem reconciliação bancária automática activa nesta fase."],
+ ["Como funcionam os cookies?","Os cookies essenciais mantêm a sessão. As categorias opcionais podem ser recusadas ou configuradas no painel de consentimento."],
+ ["Como altero as minhas escolhas de cookies?","Utiliza o botão Cookies no canto inferior esquerdo da página."],
+ ["Como altero a aparência do workspace?","Consulta as definições disponíveis para a organização, se estiverem activadas na tua conta."]
 ];
-export default function FAQ(){return <main style={{maxWidth:820,margin:"0 auto",padding:"48px 20px"}}><Link href="/">← Voltar ao início</Link><h1>Perguntas frequentes</h1><p>Respostas às dúvidas mais comuns sobre o Sellmore.</p>{questions.map(([q,a])=><details key={q} style={{border:"1px solid #ddd",borderRadius:16,padding:18,margin:"12px 0"}}><summary style={{cursor:"pointer",fontWeight:600}}>{q}</summary><p>{a}</p></details>)}</main>}
+export default function FAQ(){return <main className="sm-public sm-public-inner"><PublicNav/><section className="sm-public-page-hero"><span className="sm-public-eyebrow">Ajuda e informação</span><h1>Perguntas frequentes.</h1><p>Respostas directas sobre as funcionalidades, os acessos e os limites actuais do Sellmore.</p><Link className="sm-public-cta" href="/login">Entrar no workspace <span>→</span></Link></section><section className="sm-public-faq">{questions.map(([q,a])=><details key={q}><summary>{q}<span>＋</span></summary><p>{a}</p></details>)}</section><PublicFooter/><PublicAiPet/></main>}
