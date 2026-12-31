@@ -11,6 +11,7 @@ export async function middleware(request: NextRequest) {
   const isOnboarding = pathname.startsWith("/onboarding");
   const isIntake = pathname === "/onboarding/intake";
   const isClientArea = pathname.startsWith("/cliente");
+  const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
   const isPublicPage = ["/sobre", "/plataforma", "/integracoes", "/servicos", "/seguranca", "/faq"].includes(pathname);
 
   const isApiRoute = pathname === "/api/v1" || pathname.startsWith("/api/v1/");
@@ -46,6 +47,15 @@ export async function middleware(request: NextRequest) {
     return redirectWithSession(url);
   }
   if (!claims?.sub) return response;
+
+  if (isAdminRoute || isLogin) {
+    const { data: isPlatformAdmin, error: adminError } = await supabase.rpc("is_platform_admin");
+    if (!adminError && isPlatformAdmin === true) {
+      if (isLogin) return redirectWithSession(new URL("/admin", request.url));
+      return response;
+    }
+    if (isAdminRoute) return redirectWithSession(new URL("/", request.url));
+  }
 
   const intakeComplete = claims.user_metadata?.sellmore_intake_completed === true;
   if (!intakeComplete && !isIntake) return redirectWithSession(new URL("/onboarding/intake", request.url));
