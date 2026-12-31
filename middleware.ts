@@ -7,6 +7,7 @@ export async function middleware(request: NextRequest) {
   const isForgotPassword = pathname.startsWith("/forgot-password");
   const isAuthRoute = pathname.startsWith("/auth/");
   const isClientWaiting = pathname === "/cliente/aguarda";
+  const isPlansPage = pathname.startsWith("/planos");
   const isOnboarding = pathname.startsWith("/onboarding");
   const isIntake = pathname === "/onboarding/intake";
   const isClientArea = pathname.startsWith("/cliente");
@@ -47,6 +48,8 @@ export async function middleware(request: NextRequest) {
   if (membership) {
     if (isLogin || isClientArea || isOnboarding) return NextResponse.redirect(new URL("/dashboard", request.url));
     if (isClientWaiting) return NextResponse.redirect(new URL("/dashboard", request.url));
+    // The plans page must remain reachable when a workspace has no active subscription.
+    if (isPlansPage) return response;
     const { data: subscription, error: subscriptionError } = await supabase.from("organization_subscriptions")
       .select("plan_key,status,trial_ends_at,current_period_end").eq("organization_id", membership.organization_id).maybeSingle();
     if (subscriptionError || !subscription) return NextResponse.redirect(new URL("/planos", request.url));
