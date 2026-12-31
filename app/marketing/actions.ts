@@ -31,8 +31,9 @@ export async function createMarketingPost(formData: FormData) {
   const campaign = String(formData.get("campaign") ?? "").trim();
   const mediaUrl = String(formData.get("media_url") ?? "").trim();
   const scheduledValue = String(formData.get("scheduled_at") ?? "").trim();
+  const status = String(formData.get("status") ?? "draft");
 
-  if (title.length < 2 || title.length > 160 || !platforms.includes(platform) || caption.length > 5000 || campaign.length > 120) {
+  if (title.length < 2 || title.length > 160 || !platforms.includes(platform) || !["draft","ready","scheduled"].includes(status) || caption.length > 5000 || campaign.length > 120) {
     redirect("/marketing?error=invalid");
   }
 
@@ -42,6 +43,7 @@ export async function createMarketingPost(formData: FormData) {
     if (Number.isNaN(date.getTime())) redirect("/marketing?error=date");
     scheduledAt = date.toISOString();
   }
+  if (status === "scheduled" && !scheduledAt) redirect("/marketing?error=date");
 
   if (mediaUrl) {
     try {
@@ -62,7 +64,7 @@ export async function createMarketingPost(formData: FormData) {
     media_url: mediaUrl || null,
     scheduled_at: scheduledAt,
     created_by: user.id,
-    status: "draft",
+    status,
   });
 
   if (error) redirect("/marketing?error=save");
