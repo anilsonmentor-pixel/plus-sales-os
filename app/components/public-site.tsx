@@ -1,15 +1,24 @@
 import Link from "next/link";
 import BrandMark from "@/app/components/brand-mark";
 
-const links = [
-  ["/", "Início"],
-  ["/sobre", "Sobre o Sellmore"],
-  ["/plataforma", "Plataforma"],
-  ["/integracoes", "Integrações"],
-  ["/seguranca", "Segurança"],
-  ["/faq", "Perguntas frequentes"],
+const publicLinks = [
+  ["/", "Página inicial"], ["/sobre", "Sobre o Sellmore"], ["/plataforma", "Plataforma e módulos"],
+  ["/integracoes", "Integrações"], ["/seguranca", "Segurança"], ["/faq", "Perguntas frequentes"],
+] as const;
+const workspaceLinks = [
+  ["/dashboard", "Visão geral"], ["/crm", "CRM e vendas"], ["/marketing", "Marketing"],
+  ["/projects", "Projectos"], ["/reports", "Relatórios"], ["/servicos/proposta", "Propostas"],
+  ["/settings", "Definições"], ["/cliente", "Portal do cliente"], ["/planos", "Planos"],
 ] as const;
 
+function PageLinks() {
+  return <>
+    <p className="sm-public-menu-label">Informação pública</p>
+    {publicLinks.map(([href,label])=><Link key={href} href={href}>{label}<span>↗</span></Link>)}
+    <p className="sm-public-menu-label">Workspace · requer sessão</p>
+    {workspaceLinks.map(([href,label])=><Link key={href} href={href}>{label}<span>↗</span></Link>)}
+  </>;
+}
 export function PublicNav() {
   return <header className="sm-public-nav">
     <Link href="/" className="sm-public-brand"><BrandMark/><span>Sellmore<small>BUSINESS MANAGEMENT SOFTWARE</small></span></Link>
@@ -17,11 +26,11 @@ export function PublicNav() {
       <Link href="/sobre">Sobre</Link><Link href="/plataforma">Plataforma</Link><Link href="/integracoes">Integrações</Link>
       <details className="sm-public-pages">
         <summary><span>Todas as páginas</span><i aria-hidden="true">⌄</i></summary>
-        <div className="sm-public-pages-panel">{links.map(([href,label])=><Link key={href} href={href}>{label}<span>↗</span></Link>)}</div>
+        <div className="sm-public-pages-panel"><PageLinks/></div>
       </details>
       <Link href="/login" className="sm-public-login">Entrar <span>↗</span></Link>
     </nav>
-    <details className="sm-public-mobile-menu"><summary aria-label="Abrir páginas">☰</summary><div>{links.map(([href,label])=><Link key={href} href={href}>{label}</Link>)}<Link href="/login">Entrar</Link></div></details>
+    <details className="sm-public-mobile-menu"><summary aria-label="Abrir páginas">☰</summary><div><PageLinks/><Link href="/login">Entrar</Link></div></details>
   </header>;
 }
 
