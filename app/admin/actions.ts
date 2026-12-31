@@ -30,10 +30,15 @@ export async function approvePlatformAdmin(formData: FormData) {
   const { supabase, user } = await requirePlatformAdmin();
   const userId = String(formData.get("user_id") ?? "");
   if (!userId) throw new Error("Administrador inválido.");
+  const { data: pendingAdmin, error: lookupError } = await supabase.from("platform_admins")
+    .select("email").eq("user_id", userId).eq("status", "pending").neq("role", "owner").maybeSingle();
+  if (lookupError || !pendingAdmin) throw new Error("A conta não está pendente de validação.");
+  const now = new Date().toISOString();
   const { error } = await supabase.from("platform_admins").update({
-    status: "active", approved_by: user.id, approved_at: new Date().toISOString(), updated_at: new Date().toISOString(),
+    status: "active", approved_by: user.id, approved_at: now, updated_at: now,
   }).eq("user_id", userId).eq("status", "pending").neq("role", "owner");
   if (error) throw new Error(error.message);
+  await supabase.from("platform_admin_invitations").update({ status: "approved", approved_by: user.id, approved_at: now, updated_at: now }).eq("email", pendingAdmin.email);
   revalidatePath("/admin");
 }
 
