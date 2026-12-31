@@ -1,0 +1,8 @@
+import { PublicPage } from "@/app/components/public-site";
+export default function PlataformaPage(){return <PublicPage eyebrow="Plataforma e módulos" title="As áreas essenciais da operação, ligadas." intro="O Sellmore oferece um workspace para acompanhar a actividade comercial e operacional. A disponibilidade de cada módulo depende da configuração da organização." sections={[
+{title:"CRM e vendas",body:"Registo de contactos, oportunidades, etapas comerciais, pedidos e tarefas de seguimento. Os dados ficam associados à organização e podem alimentar a visão geral e os relatórios.",image:"/images/business-documents.webp",imageAlt:"Documentos e informação empresarial"},
+{title:"Marketing",body:"Calendário editorial para planear conteúdos e acompanhar o estado de cada publicação. Nesta versão, o calendário não publica automaticamente em Facebook, Instagram ou TikTok."},
+{title:"Propostas e projectos",body:"Criação e acompanhamento de propostas ligadas a projectos, entregáveis, responsáveis, estados e prazos."},
+{title:"Pagamentos e relatórios",body:"Registo manual de pagamentos e indicadores calculados a partir dos dados registados. Apenas pagamentos confirmados entram nos indicadores de receita. Não existe gateway de pagamento online activo nesta fase.",image:"/images/business-analytics.webp",imageAlt:"Painel de análise de dados"},
+{title:"Área do cliente",body:"Portal privado para consultar propostas, projectos, entregáveis e pagamentos, conforme o acesso atribuído."}
+]} note="Limites actuais: não existe motor de IA próprio, publicação automática nas redes sociais, gateway de pagamentos ou reconciliação bancária activa nesta versão."/>}
