@@ -140,3 +140,101 @@ body header{background:rgba(255,255,255,.94)!important;border-bottom:1px solid #
 .sellmore-intake .intent-field input{accent-color:#ed7a22;width:16px;height:16px}
 .sellmore-intake .intake-challenge{display:grid;gap:8px;font-weight:700;color:#172033}
 .sellmore-intake .intake-challenge textarea{width:100%;border:1px solid #d9dde4;border-radius:12px;padding:12px;font:inherit;resize:vertical}
+
+
+/* Sellmore internal application palette: white surfaces, orange actions, legible ink */
+:root{
+ --ink:#202124!important;--muted:#70757d!important;--line:#ece7e1!important;
+ --red:#f47b20!important;--bg:#fffaf6!important;--white:#ffffff!important;
+ --accent:#f47b20!important;--violet:#f47b20!important;
+}
+body,.shell,.crm-shell{background:#fffaf6!important;color:#202124!important}
+.shell .sidebar{
+ background:#fff!important;color:#252525!important;border-right:1px solid #eee5dc!important;
+ box-shadow:8px 0 28px rgba(35,25,15,.035)!important;
+}
+.shell .sidebar:before{display:none!important}
+.shell .sidebar .brand,.shell .sidebar .brand-wordmark{color:#202124!important}
+.shell .sidebar .brand-wordmark small{color:#e86a12!important}
+.shell .sidebar .workspace{background:#fff7f0!important;border:1px solid #f0e5da!important;color:#252525!important}
+.shell .sidebar .workspace small,.shell .sidebar .profile small{color:#777!important}
+.shell .sidebar .avatar{background:#fff0e3!important;color:#d65e08!important}
+.shell .sidebar .avatar.red{background:#fff0e3!important;color:#d65e08!important}
+.shell .sidebar .nav-label{color:#a16a42!important}
+.shell .sidebar nav a,.shell .sidebar .nav-disabled{color:#666!important;background:transparent!important}
+.shell .sidebar nav a:hover{background:#fff7f0!important;color:#c85c0b!important;transform:none!important}
+.shell .sidebar nav a.active{background:#fff0e3!important;color:#d65e08!important;box-shadow:inset 3px 0 #f47b20!important}
+.shell .sidebar .help{background:#fff9f4!important;border:1px solid #f0e5da!important;color:#444!important}
+.shell .sidebar .help small{color:#777!important}
+.shell .sidebar .profile{border-color:#eee5dc!important}
+.shell .sidebar-signout button{color:#666!important}
+.shell .sidebar-signout button:hover{background:#fff0e3!important;color:#c85c0b!important}
+.shell .sidebar-toggle{background:#fff7f0!important;border:1px solid #f0d5bf!important;color:#a84c08!important}
+.shell .sidebar-toggle:hover{background:#ffead8!important}
+.shell .main{background:#fffaf6!important;color:#202124!important}
+.shell .main>header{background:rgba(255,255,255,.96)!important;border-bottom:1px solid #eee5dc!important;color:#202124!important}
+.shell .crumb{color:#666!important}
+.shell .header-actions button{background:#fff7f0!important;color:#9a4a0b!important}
+.shell .content{color:#202124!important}
+.shell .welcome h1,.shell .section-head h2,.shell .panel-head h2,.shell .metric strong,
+.shell .panel b,.shell .empty b,.shell .dash-deal b,.shell .dash-task b{color:#202124!important}
+.shell .welcome h1 span,.shell .eyebrow{color:#e86a12!important}
+.shell .sub,.shell .section-head p,.shell .panel-head p{color:#70757d!important}
+.shell .primary,.shell .action-link.primary{background:linear-gradient(110deg,#f47b20,#ff9b45)!important;color:#fff!important;border:0!important;box-shadow:0 8px 20px rgba(244,123,32,.16)!important}
+.shell .notice{background:#fff7f0!important;border:1px solid #f3dfce!important;box-shadow:0 8px 22px rgba(60,35,15,.035)!important}
+.shell .notice:after{background:rgba(244,123,32,.10)!important}
+.shell .notice b{color:#29231f!important}
+.shell .notice p{color:#74685f!important}
+.shell .notice>span:first-child,.shell .notice-tag{color:#d9650d!important}
+.shell .notice-tag{background:#ffead8!important}
+.shell .metric,.shell .panel{background:#fff!important;border:1px solid #eee5dc!important;box-shadow:0 8px 24px rgba(45,30,15,.035)!important}
+.shell .metric-top{color:#666!important}
+.shell .metric-icon,.shell .empty-icon{background:#fff0e3!important;color:#d9650d!important}
+.shell .metric>small,.shell .dash-deal small,.shell .dash-task small{color:#777!important}
+.shell .panel-head a,.shell .panel a:not(.primary){color:#d9650d!important}
+.shell .dash-deal,.shell .dash-task{border-color:#f0e8e1!important}
+.shell .task-dot{background:#f47b20!important}
+.shell footer{color:#5d554f!important}
+.shell footer span{color:#91877f!important}
+.shell .outline,.shell .period{background:#fff!important;border:1px solid #eadfd5!important;color:#8f480f!important}
+.shell .outline:hover,.shell .period:hover{background:#fff7f0!important}
+
+/* CRM and internal modules */
+.crm-shell{background:#fffaf6!important;color:#202124!important}
+.crm-top{background:#fff!important;color:#202124!important;border-bottom:1px solid #eee5dc!important;box-shadow:0 4px 20px rgba(45,30,15,.025)!important}
+.crm-brand{color:#202124!important}
+.crm-brand span,.crm-brand small{color:#e86a12!important}
+.crm-top nav a,.crm-top nav button{color:#666!important}
+.crm-top nav .selected{color:#c85c0b!important;border-bottom-color:#f47b20!important}
+.crm-content{color:#202124!important}
+.crm-heading h1,.crm-panel-head h2,.crm-stats strong,.crm-table td b{color:#202124!important}
+.crm-heading h1 span{color:#e86a12!important}
+.crm-back{color:#8a5a38!important}
+.crm-stats article,.crm-panel{background:#fff!important;border-color:#eee5dc!important;box-shadow:0 8px 24px rgba(45,30,15,.03)!important}
+.crm-stats small,.crm-panel-head p,.crm-table td,.crm-empty p{color:#70757d!important}
+.crm-form label{color:#51483f!important}
+.crm-form input,.crm-form select,.crm-table select,.crm-task form select,
+.crm-payment-form input,.crm-payment-form select,.crm-payment-form textarea,
+.crm-form textarea,.crm-task textarea{
+ background:#fff!important;color:#252525!important;border:1px solid #e8ddd3!important;border-radius:10px!important;
+}
+.crm-form input:focus,.crm-form select:focus,.crm-table select:focus,.crm-form textarea:focus{
+ border-color:#f4a66e!important;box-shadow:0 0 0 3px rgba(244,123,32,.12)!important;outline:0!important;
+}
+.crm-form button,.crm-content button[type="submit"],.crm-content .primary{
+ background:linear-gradient(110deg,#f47b20,#ff9b45)!important;color:#fff!important;border:0!important;border-radius:999px!important;
+}
+.crm-table th{color:#94613d!important;border-bottom-color:#eee5dc!important}
+.crm-table td{border-bottom-color:#f2ebe5!important}
+.crm-table td small{color:#898078!important}
+.crm-table select,.crm-task form select,.payment-status select{color:#5a4637!important}
+.stage-save{background:#fff0e3!important;color:#a84c08!important}
+.danger-link{color:#c24132!important}
+.crm-empty span,.crm-empty>span{color:#e86a12!important}
+.crm-alert.success{background:#eefaf2!important;color:#23764c!important}
+.crm-alert.error{background:#fff1ed!important;color:#b42318!important}
+.crm-payment-form,.payment-readonly{color:#51483f!important}
+.payment-readonly{background:#fff7f0!important}
+.mobile-menu-trigger{background:#fff!important;color:#a84c08!important;border-color:#f0d5bf!important}
+.sidebar-backdrop{background:rgba(35,25,15,.35)!important}
+@media(prefers-reduced-motion:reduce){.shell *,.crm-shell *{transition:none!important}}
