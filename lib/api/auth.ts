@@ -6,7 +6,9 @@ export type ApiContext =
  | { ok:true; supabase:Awaited<ReturnType<typeof createClient>>; user:{id:string;email?:string}; organizationId:string; role:string; scopes:string[] }
  | { ok:false; response:NextResponse };
 
-export async function requireApiWorkspace(request?:Request, roles?:string[]):Promise<ApiContext>{
+export async function requireApiWorkspace(requestOrRoles?:Request|string[], rolesArg?:string[]):Promise<ApiContext>{
+ const request=Array.isArray(requestOrRoles)?undefined:requestOrRoles;
+ const roles=Array.isArray(requestOrRoles)?requestOrRoles:rolesArg;
  const supabase=await createClient();
  if(request){
   const authorization=request.headers.get("authorization")??"";
