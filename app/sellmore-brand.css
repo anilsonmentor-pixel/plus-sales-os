@@ -68,9 +68,15 @@ body header{background:rgba(255,255,255,.94)!important;border-bottom:1px solid #
 .sellmore-sound-toggle{
  position:fixed;z-index:1000;right:18px;bottom:18px;display:flex;align-items:center;gap:8px;
  padding:10px 14px;background:#fff;color:#9a4a0b;border:1px solid #f1d8c3;
- box-shadow:0 8px 26px rgba(45,30,15,.12);font:700 11px/1.2 inherit;cursor:pointer;
+ box-shadow:0 8px 26px rgba(45,30,15,.12);font-family:inherit;font-size:11px;font-weight:700;line-height:1.2;cursor:pointer;
 }
 .sellmore-sound-toggle span:first-child{font-size:16px;color:#f47b20}
 .sellmore-sound-toggle:hover{background:#fff7f0}
 @media(max-width:600px){.sellmore-sound-toggle{right:12px;bottom:12px;padding:9px 12px}.sellmore-sound-toggle span:last-child{display:none}}
 @media(prefers-reduced-motion:reduce){button,a{transition:none!important}}
+
+.software-oauth-stack{display:grid;gap:10px}
+.software-oauth-stack .software-oauth{width:100%;justify-content:center}
+.software-oauth-facebook{background:#fff!important;color:#252525!important;border:1px solid #e9e1da!important}
+.facebook-mark{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#1877f2;color:#fff;font:800 16px/1 Arial,sans-serif}
+.sellmore-sound-toggle{font-family:inherit;font-size:11px;font-weight:700;line-height:1.2}
