@@ -242,3 +242,14 @@ export async function importContactsCsv(data: FormData) {
   if(error) redirect("/crm/import?error=save");
   refresh("/crm","/crm/import"); redirect(`/crm/import?imported=${payload.length}`);
 }
+
+export async function linkContactToCompany(data:FormData) {
+ const contactId=textValue(data,"contact_id",64), companyId=textValue(data,"company_id",64);
+ const {supabase,org}=await workspace();
+ let companyName:string|null=null;
+ if(companyId){const {data:company}=await supabase.from("companies").select("id,name").eq("id",companyId).eq("organization_id",org).maybeSingle();if(!company) redirect("/workspace/companies?error=relation");companyName=company.name;}
+ const {error}=await supabase.from("contacts").update({company_id:companyId||null,company:companyName}).eq("id",contactId).eq("organization_id",org);
+ if(error) redirect("/workspace/companies?error=relation");
+ refresh("/workspace/companies","/workspace/segments","/crm",`/crm/contacts/${contactId}`);
+ redirect("/workspace/companies?saved=link");
+}
