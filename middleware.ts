@@ -4,7 +4,6 @@ import { NextResponse, type NextRequest } from "next/server";
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const isLogin = pathname.startsWith("/login");
-  const isLoginError = isLogin && request.nextUrl.searchParams.has("error");
   const isForgotPassword = pathname.startsWith("/forgot-password");
   const isAuthRoute = pathname.startsWith("/auth/");
   const isClientWaiting = pathname === "/cliente/aguarda";
@@ -45,6 +44,7 @@ export async function middleware(request: NextRequest) {
     return redirectWithSession(url);
   }
   if (!claims?.sub) return response;
+
   const intakeComplete = claims.user_metadata?.sellmore_intake_completed === true;
   if (!intakeComplete && !isIntake) return redirectWithSession(new URL("/onboarding/intake", request.url));
   if (intakeComplete && isIntake) return redirectWithSession(new URL("/auth/route", request.url));
@@ -53,7 +53,9 @@ export async function middleware(request: NextRequest) {
     .select("organization_id,role").eq("user_id", claims.sub).limit(1).maybeSingle();
   if (membershipError) return redirectWithSession(new URL("/login?error=permissions", request.url));
   if (membership) {
-    if (isLogin || isClientArea || isOnboarding) return redirectWithSession(new URL("/dashboard", request.url));
+    // An authenticated member who has not completed setup must be allowed to remain on the intake page.
+    if (!intakeComplete && isIntake) return response;
+    if (isLogin || isClientArea || (isOnboarding && intakeComplete)) return redirectWithSession(new URL("/dashboard", request.url));
     if (isClientWaiting) return redirectWithSession(new URL("/dashboard", request.url));
     // The plans page must remain reachable when a workspace has no active subscription.
     if (isPlansPage) return response;
