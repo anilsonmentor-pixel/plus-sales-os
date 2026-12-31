@@ -3,7 +3,7 @@ import { apiError, apiSuccess, readJson, requireApiWorkspace } from "@/lib/api/a
 type RouteContext = { params: Promise<{ id: string }> };
 
 export async function PATCH(request: Request, { params }: RouteContext) {
-  const context = await requireApiWorkspace();
+  const context = await requireApiWorkspace(request);
   if (!context.ok) return context.response;
   const { id } = await params;
   const body = await readJson(request);
@@ -28,8 +28,8 @@ export async function PATCH(request: Request, { params }: RouteContext) {
   return apiSuccess(data);
 }
 
-export async function DELETE(_request: Request, { params }: RouteContext) {
-  const context = await requireApiWorkspace();
+export async function DELETE(request: Request, { params }: RouteContext) {
+  const context = await requireApiWorkspace(request);
   if (!context.ok) return context.response;
   const { id } = await params;
   const { data, error } = await context.supabase.from("contacts").delete()
