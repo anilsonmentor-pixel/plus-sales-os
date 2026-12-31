@@ -1,7 +1,7 @@
 "use client";
 
 import BrandMark from "@/app/components/brand-mark";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 
@@ -14,6 +14,19 @@ export default function LoginPage() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [isError, setIsError] = useState(false);
+
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("error");
+    if (!code) return;
+    const messages: Record<string, string> = {
+      permissions: "Não foi possível confirmar o acesso ao workspace. Tenta novamente ou contacta o administrador.",
+      configuration: "A autenticação não está configurada correctamente.",
+      provider: "O Google não concluiu a autenticação. Tenta novamente.",
+      auth: "Não foi possível concluir a sessão. Tenta novamente."
+    };
+    setMessage(messages[code] || "Não foi possível concluir o acesso.");
+    setIsError(true);
+  }, []);
 
   async function signInWithProvider(provider: "google" | "facebook") {
     setBusy(true); setMessage(""); setIsError(false);
