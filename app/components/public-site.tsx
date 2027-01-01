@@ -53,7 +53,7 @@ type Section = { title: string; body: string; image?: string; imageAlt?: string;
 export async function PublicPage({ pageKey, eyebrow, title, intro, sections, note }: { pageKey?:string; eyebrow: string; title: string; intro: string; sections: Section[]; note?: string }) {
   const d=pageKey?await published(pageKey):{};
   eyebrow=d.eyebrow||eyebrow; title=d.title||title; intro=d.description||intro;
-  if(d.items){sections=String(d.items).split("\n").filter(Boolean).map((line:string)=>{const [title,body,image]=line.split("|").map(s=>s.trim());return {title,body,image:image&&/^https:\\/\\//.test(image)?image:undefined};});}
+  if(d.items){sections=String(d.items).split("\n").filter(Boolean).map((line:string)=>{const [title,body,image]=line.split("|").map(s=>s.trim());return {title,body,image:image&&image.startsWith("https://")?image:undefined};});}
   return <main className="sm-public sm-public-inner">
     <PublicNav/>
     <section className="sm-public-page-hero"><span className="sm-public-eyebrow">{eyebrow}</span><h1>{title}</h1><p>{intro}</p><Link className="sm-public-cta" href="/login">Conhecer o workspace <span>→</span></Link></section>
