@@ -26,6 +26,7 @@ export default async function HomePage(){
       <div className="sm-public-hero-art">
         <img className="sm-public-photo-main" src={image} alt="Equipa a colaborar em ambiente profissional"/>
         <img className="sm-public-photo-small" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=88" alt="Análise de dados empresariais"/>
+        <img className="sm-public-photo-small" src="/illustrations/growth.webp" alt="Crescimento comercial"/>
         <div className="sm-public-orbit-label">Operação conectada<small>CRM · Projectos · Relatórios</small></div>
       </div>
     </section>
