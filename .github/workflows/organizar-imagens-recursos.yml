@@ -1,0 +1,75 @@
+name: Organizar imagens da biblioteca de recursos
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "uploads/images/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: site-resource-images
+  cancel-in-progress: false
+
+jobs:
+  organize-images:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter repositório
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Validar e organizar imagens
+        id: organize
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p public/site-resources/images
+          shopt -s nullglob
+          count=0
+          for file in uploads/images/*; do
+            [ -f "$file" ] || continue
+            name="$(basename "$file")"
+            ext="${name##*.}"
+            ext="$(printf '%s' "$ext" | tr '[:upper:]' '[:lower:]')"
+            case "$ext" in
+              png|jpg|jpeg|webp|gif|svg|avif) ;;
+              *) echo "Ignorado (formato não suportado): $name"; continue ;;
+            esac
+            target="public/site-resources/images/$name"
+            if [ -e "$target" ]; then
+              base="${name%.*}"
+              target="public/site-resources/images/${base}-${GITHUB_RUN_ID}.${ext}"
+            fi
+            mv -- "$file" "$target"
+            echo "Imagem organizada: $target"
+            count=$((count + 1))
+          done
+          find uploads/images -type d -empty -delete || true
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          if [ "$count" -eq 0 ]; then
+            echo "Nenhuma imagem compatível encontrada."
+          fi
+
+      - name: Criar pull request com os recursos
+        if: steps.organize.outputs.count != '0'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/import-site-resource-images
+          delete-branch: false
+          commit-message: "Organizar imagens na biblioteca de recursos"
+          title: "Adicionar imagens à biblioteca de recursos dos sites"
+          body: |
+            Importação automática de imagens enviadas para `uploads/images/`.
+
+            Os ficheiros foram movidos para `public/site-resources/images/`.
+            Verifica os recursos antes de integrar. Este workflow não publica directamente em produção.
+          labels: assets, automation
