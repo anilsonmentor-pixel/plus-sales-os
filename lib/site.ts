@@ -1,7 +1,7 @@
 /* Todo o conteúdo editável do site. O editor em /admin é gerado a partir desta estrutura. */
 export const defaultSite={
  brand:{name:"+VENDAS",tagline:"OPERATING SYSTEM",logoImage:""},
- theme:{primary:"#c65a1c",secondary:"#e07832",accent:"#f29a60",background:"#090909",surface:"#161616",surface2:"#242424",text:"#ffffff",muted:"#b7b7b7",border:"#383838",sidebar:"#101010",sidebarText:"#eeeeee",success:"#48c99a",warning:"#f0b44d",danger:"#ff647c",gradientA:"#c65a1c",gradientB:"#e07832",radius:16,shadow:"55",blur:"16",motion:"75",speed:"1",motionEnabled:true},
+ theme:{primary:"#c65a1c",secondary:"#e07832",accent:"#f29a60",background:"#090909",surface:"#161616",surface2:"#242424",text:"#ffffff",muted:"#b7b7b7",border:"#383838",sidebar:"#101010",sidebarText:"#eeeeee",success:"#48c99a",warning:"#f0b44d",danger:"#ff647c",gradientA:"#c65a1c",gradientB:"#e07832",radius:16,shadow:55,blur:16,motion:75,speed:1,motionEnabled:true},
  homeColors:{background:"#071321",surface:"#101f30",highlight:"#ffae70",buttonFrom:"#ff8a4d",buttonTo:"#f1bd48"},
  sections:[
   {id:"hero",visible:true},{id:"stats",visible:true},{id:"hub",visible:true},{id:"pipeline",visible:true},{id:"flow",visible:true},
@@ -50,7 +50,13 @@ function merge(base:unknown,value:unknown,key:string):unknown{
   return Object.fromEntries(Object.entries(base).map(([k,v])=>[k,merge(v,source[k],k)]));
  }
  if(typeof value!==typeof base)return base;
- if(typeof value==="number")return Number.isFinite(value)?Math.min(Math.max(value,0),48):base;
+ if(typeof value==="number"){
+  if(!Number.isFinite(value))return base;
+  if(key==="shadow"||key==="motion")return Math.min(Math.max(value,0),100);
+  if(key==="blur")return Math.min(Math.max(value,0),30);
+  if(key==="speed")return Math.min(Math.max(value,0.5),2.5);
+  return Math.min(Math.max(value,0),48);
+ }
  if(typeof value==="string"){
   if(typeof base==="string"&&HEX.test(base))return HEX.test(value)?value:base;
   if(/link$/i.test(key)&&key!=="link"&&typeof base==="string"&&SAFE_LINK.test(base))return SAFE_LINK.test(value)?value:base;
