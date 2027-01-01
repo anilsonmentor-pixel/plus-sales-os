@@ -349,3 +349,8 @@ Foi iniciada a implementação no código da aplicação, mantendo os componente
 **Limites desta entrega:** o registo de colaborador é um directório interno; não envia convites nem cria contas de acesso. As reuniões guardam agenda e link externo; não incluem videoconferência nativa. Os relatórios avançados, exportações e fluxos de convite permanecem por implementar. A migração continua sem aplicação em produção.
 
 **Próxima validação obrigatória:** concluir o build do commit mais recente, aplicar a migração apenas num projecto Supabase de desenvolvimento e testar dois workspaces distintos, permissões de owner/manager e isolamento de dados antes de qualquer aplicação em produção.
+
+
+### Revisão adicional de segurança — 1 de Janeiro de 2027
+
+A migração foi endurecida antes da aplicação: a função `SECURITY DEFINER` de verificação de gestor passa a residir no schema não exposto `private`; a função pública usada pelo RPC é apenas `SECURITY INVOKER`; o helper também rejeita sessões anónimas; e os privilégios `PUBLIC`/`anon` são explicitamente revogados nas novas tabelas, concedendo acesso de tabela apenas a `authenticated`, sempre sujeito a RLS. A documentação actual do Supabase separa privilégios SQL de políticas RLS e recomenda não colocar funções `SECURITY DEFINER` em schemas expostos. Esta revisão ainda precisa de teste numa base de desenvolvimento antes de ser aplicada.
