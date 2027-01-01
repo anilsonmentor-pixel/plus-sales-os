@@ -72,4 +72,3 @@ jobs:
 
             Os ficheiros foram movidos para `public/site-resources/images/`.
             Verifica os recursos antes de integrar. Este workflow não publica directamente em produção.
-          labels: assets, automation
