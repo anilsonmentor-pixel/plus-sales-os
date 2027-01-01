@@ -44,9 +44,14 @@ jobs:
               raise SystemExit("Nenhum ZIP encontrado na raiz do repositório.")
           selected = os.environ.get("SELECTED_ARCHIVE", "").strip()
           inventories = {}
+          stage_root = pathlib.Path(".__zip_audit")
+          stage_root.mkdir(exist_ok=True)
           total_limit = 500 * 1024 * 1024
           for archive in archives:
               inventory = {}
+              destination = stage_root / archive.stem
+              destination.mkdir(parents=True, exist_ok=True)
+              root = destination.resolve()
               with zipfile.ZipFile(archive) as z:
                   infos = z.infolist()
                   if len(infos) > 10000:
@@ -64,6 +69,10 @@ jobs:
                           raise SystemExit(f"{archive}: links simbólicos não permitidos: {info.filename}")
                       data = z.read(info)
                       inventory[info.filename] = hashlib.sha256(data).hexdigest()
+                      target = (destination / info.filename).resolve()
+                      if target != root and root not in target.parents:
+                          raise SystemExit(f"{archive}: extração fora da pasta: {info.filename}")
+                  z.extractall(destination)
               if not any(name.lstrip("./").startswith("app/") for name in inventory):
                   raise SystemExit(f"{archive}: não contém app/; ZIP não reconhecido como projeto Next.js.")
               inventories[archive.name] = inventory
@@ -74,7 +83,7 @@ jobs:
                   for path in sorted(set(inventories[left]) & set(inventories[right])):
                       if inventories[left][path] != inventories[right][path]:
                           conflicts.append((path, left, right))
-          print("ZIPs encontrados:", ", ".join(names))
+          print("ZIPs reunidos e extraídos separadamente:", ", ".join(names))
           print("Ficheiros por ZIP:", {k: len(v) for k,v in inventories.items()})
           print("Conflitos entre ZIPs:", len(conflicts))
           for path,left,right in conflicts[:100]:
@@ -85,25 +94,20 @@ jobs:
           elif len(names) == 1:
               selected = names[0]
           else:
-              raise SystemExit("Foram reunidos e comparados vários ZIPs. Escolhe explicitamente o ZIP final no campo 'archive'; nenhum será aplicado automaticamente.")
-          pathlib.Path(".__zip_selected").mkdir(exist_ok=True)
-          with zipfile.ZipFile(selected) as z:
-              z.extractall(".__zip_selected")
-          report = {
-              "archives": {k: {"files": len(v), "hashes": v} for k,v in inventories.items()},
-              "conflicts": [{"path":p,"left":a,"right":b} for p,a,b in conflicts],
-              "selected": selected
-          }
-          pathlib.Path(".__zip_audit.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+              raise SystemExit("Todos os ZIPs foram reunidos, extraídos e comparados. Escolhe explicitamente o ZIP final no campo 'archive'; nenhum será aplicado automaticamente.")
+          selected_stage = stage_root / pathlib.Path(selected).stem
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               out.write(f"selected={selected}\n")
+              out.write(f"stage={selected_stage.as_posix()}\n")
               out.write(f"conflict_count={len(conflicts)}\n")
           PY
 
       - name: Aplicar ZIP selecionado numa branch isolada (sem apagar ficheiros)
+        env:
+          STAGE: ${{ steps.audit.outputs.stage }}
         run: |
-          rsync -a --exclude='.git' --exclude='.github' --exclude='.vercel' --exclude='supabase' --exclude='.env*' --exclude='*.zip' --exclude='node_modules' --exclude='.next' .__zip_selected/ ./
-          rm -rf .__zip_selected .__zip_audit.json
+          rsync -a --exclude='.git' --exclude='.github' --exclude='.vercel' --exclude='supabase' --exclude='.env*' --exclude='*.zip' --exclude='node_modules' --exclude='.next' "$STAGE"/ ./
+          rm -rf .__zip_audit
 
       - name: Instalar dependências e validar build
         run: |
@@ -140,4 +144,4 @@ jobs:
         run: |
           gh pr create --draft --base main --head "$BRANCH" \
             --title "Redesign Claude auditado: ${ARCHIVE}" \
-            --body "ZIP selecionado: ${ARCHIVE}. ZIPs da raiz reunidos e inventariados; conflitos entre arquivos com o mesmo caminho foram comparados por SHA-256. Conflitos encontrados: ${CONFLICTS}. Alterações aplicadas apenas nesta branch e submetidas como PR em rascunho para preview e revisão. Nenhum ficheiro existente é apagado automaticamente. Pastas Supabase, .env*, .vercel e .github são excluídas da importação. Nenhuma migração Supabase é executada."
+            --body "ZIP selecionado: ${ARCHIVE}. Todos os ZIPs da raiz foram reunidos, extraídos em pastas isoladas e comparados por SHA-256. Conflitos encontrados: ${CONFLICTS}. Alterações aplicadas apenas nesta branch e submetidas como PR em rascunho para preview e revisão. Nenhum ficheiro existente é apagado automaticamente. Pastas Supabase, .env*, .vercel e .github são excluídas da importação. Nenhuma migração Supabase é executada."
