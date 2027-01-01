@@ -27,7 +27,7 @@ export async function PublicNav() {
   const font=design.font==="serif"?"Georgia,serif":design.font==="monospace"?"monospace":"system-ui,sans-serif";
   const links=typeof nav.menu==="string" ? nav.menu.split("\n").map((line:string)=>line.split("|").map((s:string)=>s.trim())).filter((a:string[])=>a.length===2 && /^\/[a-z0-9/-]*$/i.test(a[1]) && !a[1].startsWith("//")):[];
   return <header className="sm-public-nav">
-    <style>{`.sm-public{--sm-admin-bg:${bg};--sm-admin-fg:${fg};--sm-admin-accent:${accent};font-family:${font}} .sm-public .sm-public-page-hero,.sm-public .sm-public-hero,.sm-public .sm-public-section{background-color:var(--sm-admin-bg);color:var(--sm-admin-fg)} .sm-public .sm-public-cta,.sm-public .sm-public-login{background-color:var(--sm-admin-accent);color:#16191f} .sm-public .sm-public-eyebrow{color:var(--sm-admin-fg)}`}</style>
+    <style>{`.sm-public{--sm-admin-bg:${bg};--sm-admin-fg:${fg};--sm-admin-accent:${accent};font-family:${font}} .sm-public .sm-public-section{background-color:var(--sm-admin-bg);color:var(--sm-admin-fg)} .sm-public .sm-public-cta,.sm-public .sm-public-login{background-color:var(--sm-admin-accent);color:#16191f} .sm-public .sm-public-eyebrow{color:var(--sm-admin-fg)} .sm-public .sm-public-nav{background:#101722;color:#f5f7fb;border-bottom:1px solid #2b3645} .sm-public .sm-public-nav a,.sm-public .sm-public-nav summary{color:#f5f7fb} .sm-public .sm-public-nav .sm-public-login{color:#16191f} .sm-public .sm-public-hero,.sm-public .sm-public-page-hero{background:linear-gradient(112deg,#121c2b,#273346 70%,#4b3429);color:#f5f7fb} .sm-public .sm-public-hero .sm-public-eyebrow,.sm-public .sm-public-page-hero .sm-public-eyebrow{color:#f0a16b} .sm-public .sm-public-hero h1,.sm-public .sm-public-page-hero h1,.sm-public .sm-public-hero p,.sm-public .sm-public-page-hero p{color:#f5f7fb} .sm-public .sm-public-hero h1 span{color:#f0a16b}`}</style>
     <Link href="/" className="sm-public-brand"><BrandMark/><span>Sellmore<small>BUSINESS MANAGEMENT SOFTWARE</small></span></Link>
     <nav className="sm-public-nav-links" aria-label="Navegação pública">
       <Link href="/sobre">Sobre</Link><Link href="/plataforma">Plataforma</Link><Link href="/integracoes">Integrações</Link><Link href="/servicos">Serviços</Link>
@@ -37,7 +37,7 @@ export async function PublicNav() {
       </details>
       <Link href="/login" className="sm-public-login">Entrar <span>↗</span></Link>
     </nav>
-    <details className="sm-public-mobile-menu"><summary aria-label="Abrir páginas">☰</summary><div><PageLinks/><Link href="/login">Entrar</Link></div></details>
+    <details className="sm-public-mobile-menu"><summary aria-label="Abrir páginas">☰</summary><div><PageLinks/>{links.map(([label,href]:string[])=><Link key={href} href={href}>{label}</Link>)}<Link href="/login">Entrar</Link></div></details>
   </header>;
 }
 
