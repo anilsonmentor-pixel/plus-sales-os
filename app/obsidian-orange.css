@@ -217,3 +217,73 @@ html body .settings-page .settings-form input{background:#090909!important;color
 .client-table{overflow:auto;border:1px solid #333;border-radius:12px}.client-table table{width:100%;border-collapse:collapse;font-size:12px}.client-table th,.client-table td{text-align:left;padding:13px;border-bottom:1px solid #292929}.client-table th{color:#d8753b}.client-portal footer{display:flex;justify-content:space-between;border-top:1px solid #333;margin-top:50px;padding-top:20px;font-size:10px;color:#999}.client-portal footer a{color:#e07832}
 .client-waiting{display:grid;place-items:center;padding:24px}.client-waiting-card{max-width:520px;background:#141414;border:1px solid #333;border-radius:18px;padding:34px}.client-waiting-card>span{font-size:22px;font-weight:900}.client-waiting-card h1{font-size:30px}.client-waiting-card p{color:#bbb;line-height:1.7;font-size:13px}.client-waiting-card small{color:#d8753b}.client-waiting-card>div{display:flex;gap:15px;margin-top:24px;align-items:center}.client-waiting-card a{color:#e07832}
 @media(max-width:650px){.client-stats{grid-template-columns:1fr}.client-portal header>div>span{display:none}.client-portal footer{flex-direction:column;gap:10px}}
+
+
+/* FINAL FIX — authenticated workspace must use the same Obsidian dark theme.
+   Overrides legacy light sidebar and CRM header declarations above. */
+html body .shell > .sidebar,
+html body .shell .sidebar {
+  background:#101010!important;
+  color:#fff!important;
+  border-right:1px solid #303030!important;
+  box-shadow:8px 0 30px #0008!important;
+}
+html body .shell .sidebar .brand,
+html body .shell .sidebar .brand-wordmark,
+html body .shell .sidebar .workspace,
+html body .shell .sidebar .workspace b,
+html body .shell .sidebar .profile b,
+html body .shell .sidebar .help,
+html body .shell .sidebar .sidebar-signout button {
+  color:#fff!important;
+}
+html body .shell .sidebar .brand-wordmark small,
+html body .shell .sidebar .workspace small,
+html body .shell .sidebar .profile small,
+html body .shell .sidebar .nav-label,
+html body .shell .sidebar .help small {
+  color:#aaa!important;
+}
+html body .shell .sidebar .workspace {
+  background:#191919!important;
+  border:1px solid #383838!important;
+}
+html body .shell .sidebar nav a {
+  color:#c8c8c8!important;
+  background:transparent!important;
+}
+html body .shell .sidebar nav a:hover,
+html body .shell .sidebar nav a.active {
+  background:#2a1a12!important;
+  color:#fff!important;
+  box-shadow:inset 3px 0 var(--brand-accent)!important;
+}
+html body .shell .sidebar .nav-icon,
+html body .shell .sidebar .soon {color:#e07832!important}
+html body .shell .sidebar .help {
+  background:#151515!important;
+  border:1px solid #383838!important;
+}
+html body .shell .sidebar .profile {border-color:#383838!important}
+html body .shell .sidebar .avatar {background:#292929!important;color:#fff!important}
+html body .shell .sidebar .avatar.red {background:var(--brand-accent)!important;color:#fff!important}
+html body .shell .sidebar .sidebar-signout button:hover {background:#2a1a12!important;color:#fff!important}
+html body .shell .sidebar-toggle,
+html body .shell .mobile-menu-trigger {
+  background:var(--brand-accent)!important;
+  color:#fff!important;
+  border-color:var(--brand-accent-soft)!important;
+}
+html body .crm-top {
+  background:#101010!important;
+  color:#fff!important;
+  border-bottom:1px solid #333!important;
+}
+html body .crm-top .crm-brand,
+html body .crm-top .crm-brand small,
+html body .crm-top nav a,
+html body .crm-top nav button {color:#eee!important}
+html body .crm-top nav .selected {
+  color:#fff!important;
+  border-color:var(--brand-accent)!important;
+}
