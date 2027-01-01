@@ -33,7 +33,8 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <Link href="/" className="admin-brand"><BrandMark/><span>Sellmore<small>PLATFORM CONTROL</small></span></Link>
       <div className="admin-sidebar-label">ADMINISTRAÇÃO GLOBAL</div>
       <a className="admin-nav-active" href="#overview">▦ <span>Visão geral</span></a>
-      <Link href="/admin/conteudo">▤ <span>Editor do site</span></Link>
+      <Link href="/admin/conteudo">▤ <span>Conteúdo do site</span></Link>
+      <Link href="/admin/visual">◈ <span>Editor visual global</span></Link>
       <a href="#administrators">♙ <span>Administradores</span></a>
       <a href="#invitations">✉ <span>Convites e validações</span></a>
       <a href="#security">◇ <span>Segurança e acesso</span></a>
