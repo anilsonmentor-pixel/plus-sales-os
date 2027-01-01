@@ -81,3 +81,18 @@
 @media(max-width:950px){.software-auth-split{grid-template-columns:1fr!important}.software-auth-visual{min-height:390px;padding:28px 25px}.auth-visual-art{width:400px;height:400px;right:-100px;top:4%}.auth-visual-copy{margin:60px 0 35px;max-width:60%}.auth-visual-copy h2{font-size:42px}.software-auth-side{min-height:auto;padding:32px 18px}.auth-visual-foot{display:none}}
 @media(max-width:560px){.software-auth-visual{min-height:300px}.auth-visual-art{width:260px;height:260px;right:-90px;top:10%}.auth-visual-core{width:110px;height:110px;border-radius:27px}.auth-visual-core svg{width:45px;height:45px}.auth-visual-node{width:54px;height:54px;border-radius:16px;font-size:16px}.auth-visual-node small{font-size:6px}.auth-visual-copy{max-width:75%;margin:48px 0 15px}.auth-visual-copy h2{font-size:34px}.auth-visual-copy>p:last-child{font-size:11px}.auth-visual-brand{font-size:16px}.auth-visual-brand svg{width:34px;height:34px}}
 @media(prefers-reduced-motion:reduce){.auth-visual-ring,.auth-visual-core,.auth-visual-node,.auth-visual-spark{animation:none!important}}
+
+
+/* Login uses the same navy / indigo surfaces and coral action colors as the workspace sidebar. */
+.software-auth-split{--ui-bg:#101522;--ui-surface:#171d31;--ui-surface-2:#20203a;--ui-text:#f8f8fb;--ui-muted:#a7adbf;--ui-border:rgba(255,255,255,.12);--ui-sidebar:#101522;--ui-sidebar-text:#f8f8fb;--ui-primary:#f04452;--ui-secondary:#ff785b;--ui-accent:#ff665e;--ui-gradient-a:#f04452;--ui-gradient-b:#ff785b;color:var(--ui-text)}
+.software-auth-split .software-auth-side{background:linear-gradient(160deg,#101522 0%,#171d31 58%,#20203a 100%)}
+.software-auth-split .software-auth-side .software-auth-panel{background:rgba(23,29,49,.96);border-color:rgba(255,255,255,.12);box-shadow:0 24px 80px rgba(0,0,0,.28)}
+.software-auth-split .software-auth-side .software-oauth{background:#20203a;border-color:rgba(255,255,255,.14);color:#f8f8fb}
+.software-auth-split .software-auth-side .software-oauth:hover{background:#292f49;border-color:rgba(255,255,255,.24)}
+.software-auth-split .software-auth-side .software-auth-form input{background:#20203a;border-color:rgba(255,255,255,.14);color:#f8f8fb}
+.software-auth-split .software-auth-side .software-auth-form input:focus{outline:2px solid rgba(240,68,82,.35);border-color:#f04452}
+.software-auth-split .software-auth-side .software-auth-submit{background:linear-gradient(105deg,#f04452,#ff785b);color:#fff;box-shadow:0 10px 28px rgba(240,68,82,.22)}
+.software-auth-split .software-auth-side .software-auth-submit:hover{filter:brightness(1.08)}
+.software-auth-split .software-auth-side .software-auth-kicker,.software-auth-split .software-auth-side .software-forgot a,.software-auth-split .software-auth-side .software-auth-switch button,.software-auth-split .software-auth-side .software-auth-switch a{color:#ff785b}
+.software-auth-split .software-auth-side .software-auth-brand small,.software-auth-split .software-auth-side .software-auth-heading>p:last-child,.software-auth-split .software-auth-side .software-auth-switch,.software-auth-split .software-auth-side .software-auth-foot,.software-auth-split .software-auth-side .software-auth-footer{color:#a7adbf}
+.software-auth-split .software-auth-side .software-auth-foot{border-color:rgba(255,255,255,.12)}
