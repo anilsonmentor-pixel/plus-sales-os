@@ -115,3 +115,32 @@ html body .shell :is(h1,h2,h3),html body .crm-content :is(h1,h2,h3){color:#fff!i
 html body .shell :is(p,small,.crumb),html body .crm-content :is(p,small){color:#b7b7b7!important}
 html body :is(input,select,textarea){color-scheme:dark}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Public homepage — remove the leftover blue/coral/gold cinematic palette. */
+html body .cinematic-home{
+  --ui-bg:#090909!important;--ui-surface:#151515!important;--ui-surface-2:#202020!important;
+  --ui-text:#f7f7f7!important;--ui-muted:#b7b7b7!important;--ui-border:#353535!important;
+  --ui-primary:#b94d12!important;--ui-secondary:#d45a16!important;--ui-accent:#f1a06b!important;
+  background:#090909!important;color:#f7f7f7!important;
+}
+.cinematic-home .cinematic-nav{background:#090909ed!important;border-color:#353535!important}
+.cinematic-home .product-home-nav-actions a{color:#eee!important}
+.cinematic-home .product-home-nav-actions .home-login{border-color:#494949!important;color:#fff!important}
+.cinematic-copy .home-kicker{color:#f1a06b!important}
+.cinematic-copy h1 span{background:none!important;color:#f1a06b!important;-webkit-text-fill-color:#f1a06b!important}
+.cinematic-home .product-home-cta .home-primary,.cinematic-home .home-primary{
+  background:linear-gradient(110deg,#b94d12,#d45a16)!important;color:#fff!important;
+  border:1px solid #d8753b!important;box-shadow:0 12px 30px #0008!important;
+}
+.cinematic-home .product-home-cta .home-secondary{background:#151515!important;border-color:#494949!important;color:#fff!important}
+.cinematic-stats{background:#101010!important;border-color:#353535!important}
+.cinematic-stats article{border-color:#353535!important}
+.cinematic-stats article>span,.cinematic-intro h2 span{color:#f1a06b!important}
+.cinematic-home .cinematic-intro,.cinematic-home .cinematic-modules,.cinematic-home .product-home-section{background:transparent!important;color:#f7f7f7!important}
+.cinematic-home .cinematic-intro h2,.cinematic-home .cinematic-modules h2{color:#fff!important}
+.cinematic-home .home-module-grid article{background:#151515!important;border-color:#383838!important}
+.cinematic-home .home-module-grid article:hover{border-color:#b94d12!important}
+.cinematic-home .home-module-grid h3{color:#fff!important}
+.cinematic-home .home-module-grid p{color:#b7b7b7!important}
+.cinematic-footer{background:#101010!important;border-color:#353535!important;color:#b7b7b7!important}
+.cinematic-footer a{color:#f1a06b!important}
