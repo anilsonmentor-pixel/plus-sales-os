@@ -32,8 +32,8 @@ export default function ThemeEditor(){
    sidebar:theme["--ui-sidebar"],sidebarText:theme["--ui-sidebar-text"],
    gradientA:theme["--ui-gradient-a"],gradientB:theme["--ui-gradient-b"],
    success:theme["--ui-success"],warning:theme["--ui-warning"],danger:theme["--ui-danger"],
-   radius:Number(theme["--ui-radius"]),shadow:theme["--ui-shadow"],blur:theme["--ui-blur"],
-   motion:theme["--ui-motion"],speed:theme["--ui-speed"],motionEnabled:theme.motionEnabled!=="false"
+   radius:Number(theme["--ui-radius"]),shadow:Number(theme["--ui-shadow"]),blur:Number(theme["--ui-blur"]),
+   motion:Number(theme["--ui-motion"]),speed:Number(theme["--ui-speed"]),motionEnabled:theme.motionEnabled!=="false"
   };
   const result=await publishSite({...site,theme:nextTheme});
   setStatus(result.message);setBusy(false);
