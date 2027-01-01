@@ -1,6 +1,10 @@
 "use client";
 import {useEffect,useState} from "react";
-import {VISUAL_THEME_KEY,VISUAL_THEME_DEFAULTS,applyVisualTheme} from "./theme-runtime";
+import {useRouter} from "next/navigation";
+import {defaultSite} from "@/lib/site";
+import {useSite} from "./site-provider";
+import {publishSite} from "@/app/admin/actions";
+import {visualThemeToCss,applyVisualThemeValues} from "./theme-runtime";
 
 const colorFields=[
  ["--ui-primary","Cor principal"],["--ui-secondary","Cor secundária"],["--ui-accent","Cor de destaque"],
@@ -10,16 +14,38 @@ const colorFields=[
  ["--ui-gradient-a","Gradiente — início"],["--ui-gradient-b","Gradiente — fim"],
  ["--ui-success","Estado de sucesso"],["--ui-warning","Estado de atenção"],["--ui-danger","Estado de erro"]
 ] as const;
-const initial={...VISUAL_THEME_DEFAULTS,motionEnabled:"true"};
 export default function ThemeEditor(){
- const [theme,setTheme]=useState<Record<string,string>>(initial);
+ const site=useSite();
+ const router=useRouter();
+ const [theme,setTheme]=useState<Record<string,string>>(()=>visualThemeToCss(site.theme));
  const [saved,setSaved]=useState(false);
- useEffect(()=>{try{const raw=localStorage.getItem(VISUAL_THEME_KEY);if(raw){const next={...initial,...JSON.parse(raw)};setTheme(next);applyVisualTheme(next);}}catch{}},[]);
- function change(key:string,value:string){const next={...theme,[key]:value};setTheme(next);applyVisualTheme(next);setSaved(false);}
- function save(){localStorage.setItem(VISUAL_THEME_KEY,JSON.stringify(theme));setSaved(true);}
- function reset(){const next={...initial};setTheme(next);applyVisualTheme(next);localStorage.removeItem(VISUAL_THEME_KEY);setSaved(false);}
+ const [busy,setBusy]=useState(false);
+ const [status,setStatus]=useState("");
+ useEffect(()=>{setTheme(visualThemeToCss(site.theme));},[site.theme]);
+ function change(key:string,value:string){const next={...theme,[key]:value};setTheme(next);applyVisualThemeValues(next);setSaved(false);setStatus("");}
+ async function save(){
+  setBusy(true);setStatus("");
+  const nextTheme={...site.theme,
+   primary:theme["--ui-primary"],secondary:theme["--ui-secondary"],accent:theme["--ui-accent"],
+   background:theme["--ui-bg"],surface:theme["--ui-surface"],surface2:theme["--ui-surface-2"],
+   text:theme["--ui-text"],muted:theme["--ui-muted"],border:theme["--ui-border"],
+   sidebar:theme["--ui-sidebar"],sidebarText:theme["--ui-sidebar-text"],
+   gradientA:theme["--ui-gradient-a"],gradientB:theme["--ui-gradient-b"],
+   success:theme["--ui-success"],warning:theme["--ui-warning"],danger:theme["--ui-danger"],
+   radius:Number(theme["--ui-radius"]),shadow:Number(theme["--ui-shadow"]),blur:Number(theme["--ui-blur"]),
+   motion:Number(theme["--ui-motion"]),speed:Number(theme["--ui-speed"]),motionEnabled:theme.motionEnabled!=="false"
+  };
+  const result=await publishSite({...site,theme:nextTheme});
+  setStatus(result.message);setBusy(false);
+  if(result.ok){setSaved(true);router.refresh();}
+ }
+ function reset(){
+  const next=visualThemeToCss(defaultSite.theme);
+  setTheme(next);applyVisualThemeValues(next);setSaved(false);
+  setStatus("Identidade original carregada na pré-visualização. Publica para aplicar a todos.");
+ }
  return <section className="visual-editor">
-  <div className="visual-editor-head"><div><p className="visual-editor-kicker">CENTRO DE CONTROLO VISUAL</p><h2>Personalização total</h2><p>Altera as cores e os efeitos em tempo real. As alterações aplicam-se às páginas públicas e às áreas internas neste navegador.</p></div><span className="visual-live"><i/> PRÉ-VISUALIZAÇÃO ACTIVA</span></div>
+  <div className="visual-editor-head"><div><p className="visual-editor-kicker">CENTRO DE CONTROLO VISUAL</p><h2>Personalização total</h2><p>Altera as cores e os efeitos em tempo real. Ao publicar, a identidade visual é guardada centralmente e aplicada a todos os utilizadores.</p></div><span className="visual-live"><i/> PRÉ-VISUALIZAÇÃO ACTIVA</span></div>
   <div className="visual-editor-preview" style={{background:theme["--ui-bg"],borderColor:theme["--ui-border"]}}>
    <div className="visual-preview-sidebar" style={{background:theme["--ui-sidebar"],color:theme["--ui-sidebar-text"]}}><b>+VENDAS</b><span>Visão geral</span><span>CRM</span><span>Marketing</span></div>
    <div className="visual-preview-main"><div className="visual-preview-top" style={{background:theme["--ui-surface"],color:theme["--ui-text"]}}>Pré-visualização do workspace <i style={{background:theme["--ui-primary"]}}/></div><div className="visual-preview-cards"><div style={{background:theme["--ui-surface"],borderColor:theme["--ui-border"]}}><small style={{color:theme["--ui-muted"]}}>Indicador</small><b style={{color:theme["--ui-text"]}}>12.480</b></div><div style={{background:theme["--ui-surface"],borderColor:theme["--ui-border"]}}><small style={{color:theme["--ui-muted"]}}>Desempenho</small><b style={{color:theme["--ui-secondary"]}}>+24%</b></div></div><button style={{background:theme["--ui-primary"]}}>Acção principal</button></div>
@@ -35,6 +61,6 @@ export default function ThemeEditor(){
    </div>
    <label className="visual-motion-toggle"><input type="checkbox" checked={theme.motionEnabled!=="false"} onChange={e=>change("motionEnabled",e.target.checked?"true":"false")}/> Activar efeitos e animações em todo o produto</label>
   </div>
-  <div className="visual-editor-actions"><button onClick={save} className="visual-save">{saved?"Alterações guardadas":"Guardar personalização"}</button><button onClick={reset} className="visual-reset">Repor identidade original</button><small>As alterações são aplicadas imediatamente; guardar mantém a configuração neste navegador.</small></div>
+  <div className="visual-editor-actions"><button onClick={save} className="visual-save" disabled={busy}>{busy?"A publicar…":saved?"Alterações publicadas":"Publicar alterações para todos"}</button><button onClick={reset} className="visual-reset" disabled={busy}>Repor identidade original</button><small role="status">{status||"A pré-visualização é local; só a publicação guarda a nova identidade para toda a plataforma."}</small></div>
  </section>;
 }

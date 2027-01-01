@@ -23,5 +23,5 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const site = await getSite();
-  return <html lang="pt"><body><style>{themeCss(site)}</style><SiteProvider value={site}><ThemeRuntime />{children}<PageTransition /><Effects /></SiteProvider></body></html>;
+  return <html lang="pt"><body><style>{themeCss(site)}</style><SiteProvider value={site}><ThemeRuntime theme={site.theme} />{children}<PageTransition /><Effects /></SiteProvider></body></html>;
 }
