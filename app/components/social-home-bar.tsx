@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function SocialHomeBar(){return <div className="social-home-bar"><Link href="/" aria-label="Página inicial" title="Página inicial">⌂</Link><a href="#plataforma" title="Plataforma">Plataforma</a><a href="#modulos" title="Módulos">Módulos</a><Link href="/login" title="Entrar">Entrar</Link></div>}
