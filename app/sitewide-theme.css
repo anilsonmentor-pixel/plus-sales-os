@@ -1,0 +1,117 @@
+/* +VENDAS — canonical Obsidian / Burnt Orange theme.
+   Loaded after shared styles so every route uses the same product identity.
+   Page-level CSS keeps layout; this layer owns colours, surfaces, borders and controls. */
+:root{
+  --ui-bg:#090909;--ui-surface:#151515;--ui-surface-2:#202020;
+  --ui-text:#f7f7f7;--ui-muted:#b7b7b7;--ui-border:#353535;
+  --ui-primary:#b94d12;--ui-secondary:#d45a16;--ui-accent:#f1a06b;
+  --ui-sidebar:#101010;--ui-sidebar-text:#eeeeee;
+  --brand-accent:#b94d12;--brand-accent-hover:#d45a16;
+}
+html,body{background:#090909!important;color:#f7f7f7!important}
+body{font-family:var(--brand-font,"Avenir Next","Nunito Sans",ui-rounded,system-ui,sans-serif)!important}
+:where(.plans-page,.projects-shell,.reports-page,.settings-page,.sales-services,.ss-content,.crm-shell,.shell,.client-portal,.client-waiting){
+  background:#090909!important;color:#f7f7f7!important;
+}
+:where(.plans-page,.projects-shell,.reports-page,.settings-page,.sales-services,.ss-content) :is(h1,h2,h3,h4,strong,b){color:#f7f7f7}
+:where(.plans-page,.projects-shell,.reports-page,.settings-page,.sales-services,.ss-content) :is(p,small,label,dt,dd){color:#b7b7b7}
+:where(.plans-page,.projects-shell,.reports-page,.settings-page,.sales-services,.ss-content) :is(a:not(.primary),button:not(.primary)){transition:color .2s,border-color .2s,background .2s,transform .2s}
+
+/* Plans and subscription */
+html body .plans-page{background:#090909!important;color:#f7f7f7!important}
+.plans-top{border-color:#353535!important;color:#aaa!important}
+.plans-brand,.plans-top button{color:#fff!important}
+.plans-mark{background:#b94d12!important;color:#fff!important}
+.plans-eyebrow{color:#f1a06b!important}
+.plans-intro h1,.plans-intro h1 em{color:#fff!important}
+.plans-intro h1 em{font-style:normal}
+.plans-grid .plan-card,.plan-card{
+  background:linear-gradient(145deg,#191919,#111)!important;
+  color:#f7f7f7!important;border:1px solid #383838!important;
+  border-radius:16px!important;box-shadow:0 18px 45px #0008!important;
+}
+.plan-card :is(h2,strong,.plan-price){color:#fff!important}
+.plan-card :is(p,li,small){color:#b7b7b7!important}
+.plan-card .plan-tag,.plan-card .plan-label{color:#f1a06b!important}
+.plan-card a,.plans-page .primary{background:#b94d12!important;color:#fff!important;border:1px solid #d8753b!important}
+.plan-card a:hover,.plans-page .primary:hover{background:#d45a16!important}
+.plan-card ul{border-color:#383838!important}
+.trial-running{background:#171717!important;border-color:#383838!important;color:#fff!important}
+
+/* Projects */
+html body .projects-shell{background:#090909!important;color:#f7f7f7!important}
+.projects-top{border-color:#353535!important}
+.projects-brand,.projects-top nav{color:#fff!important}
+.projects-brand span,.projects-eyebrow,.projects-heading h1 span{color:#f1a06b!important}
+.projects-brand small,.projects-top nav a,.projects-heading>div>p:last-child,.projects-list-head p{color:#b7b7b7!important}
+.projects-stats article,.projects-panel,.project-card,.projects-list article{
+  background:#151515!important;color:#f7f7f7!important;border-color:#383838!important;
+  box-shadow:0 12px 32px #0007!important;
+}
+.projects-shell :is(input,select,textarea){background:#202020!important;color:#fff!important;border-color:#414141!important}
+.projects-shell :is(button,.projects-button,.primary){background:#b94d12!important;color:#fff!important;border-color:#d8753b!important}
+.projects-shell :is(.projects-table th,.projects-table td){border-color:#353535!important;color:#d0d0d0!important}
+.projects-shell :is(.projects-table th,.projects-stats small){color:#f1a06b!important}
+
+/* Reports */
+html body .reports-page{background:#090909!important;color:#f7f7f7!important}
+.reports-heading h1,.reports-panel h2{color:#fff!important}
+.reports-heading h1 span{color:#f1a06b!important}
+.reports-heading>p:last-child,.reports-kpis small,.reports-kpis span,.reports-panel p{color:#b7b7b7!important}
+.reports-kpis article,.reports-panel{
+  background:#151515!important;color:#f7f7f7!important;border:1px solid #383838!important;
+  border-radius:14px!important;box-shadow:0 12px 32px #0007!important;
+}
+.reports-kpis strong{color:#fff!important}
+.reports-stage-list>div{border-color:#383838!important}
+.reports-stage-list b{color:#f1a06b!important}
+
+/* Account settings and visual editor */
+html body .settings-page{background:transparent!important;color:#f7f7f7!important}
+.settings-heading h1,.settings-card-head h2{color:#fff!important}
+.settings-heading h1 span,.settings-card-head>span{color:#f1a06b!important}
+.settings-card,.visual-settings-card{
+  background:#151515!important;color:#f7f7f7!important;border:1px solid #383838!important;
+  border-radius:16px!important;box-shadow:0 12px 32px #0007!important;
+}
+.settings-card-head p,.settings-heading>p:last-child,.settings-details dt{color:#b7b7b7!important}
+.settings-form label,.settings-details dd{color:#e5e5e5!important}
+
+/* Services and proposal screens inside the authenticated workspace */
+html body .sales-services{background:transparent!important;color:#f7f7f7!important}
+.sales-services .ss-nav,.sales-services .ss-footer{
+  background:#101010!important;color:#fff!important;border-color:#353535!important;
+}
+.sales-services .ss-nav a,.sales-services .ss-footer a{color:#eee!important}
+.sales-services .ss-hero{background:radial-gradient(ellipse at 85% 10%,#b94d1222,transparent 45%),linear-gradient(120deg,#151515,#090909)!important}
+.sales-services .ss-hero h1,.sales-services .ss-content h2,.sales-services .ss-grid h3{color:#fff!important}
+.sales-services .ss-hero em,.sales-services .ss-kicker{color:#f1a06b!important}
+.sales-services .ss-hero>p:not(.ss-kicker),.sales-services .ss-content>p,.sales-services .ss-grid p{color:#b7b7b7!important}
+.sales-services .ss-grid article,.sales-services .ss-proposal,.ss-proposal{
+  background:#151515!important;color:#f7f7f7!important;border:1px solid #383838!important;
+  border-radius:14px!important;box-shadow:0 12px 32px #0007!important;
+}
+.ss-form label{color:#e5e5e5!important}
+.ss-form input,.ss-form select,.ss-form textarea,.ss-proposal input,.ss-proposal select,.ss-proposal textarea{
+  background:#202020!important;color:#fff!important;border:1px solid #414141!important;
+}
+.ss-form input::placeholder,.ss-form textarea::placeholder{color:#999!important}
+.ss-form button,.ss-actions button,.ss-button{background:#b94d12!important;color:#fff!important;border:1px solid #d8753b!important}
+.ss-feedback{background:#202020!important;color:#eee!important;border-color:#414141!important}
+
+/* Consistent workspace and CRM surfaces across every internal route */
+html body .shell .main,html body .shell .main>header,html body .crm-shell,html body .crm-top{
+  background:#090909!important;color:#f7f7f7!important;border-color:#353535!important;
+}
+html body .shell .sidebar{background:#101010!important;color:#eee!important;border-color:#353535!important}
+html body .shell .sidebar nav a{color:#c8c8c8!important}
+html body .shell .sidebar nav a.active{background:#2a1a12!important;color:#fff!important;box-shadow:inset 3px 0 #b94d12!important}
+html body .shell .sidebar .workspace,html body .shell .sidebar .help{background:#171717!important;border-color:#383838!important;color:#fff!important}
+html body .shell .content,html body .crm-content{background:transparent!important;color:#f7f7f7!important}
+html body .shell .metric,html body .shell .panel,html body .crm-panel,html body .crm-stats article{
+  background:#151515!important;color:#f7f7f7!important;border-color:#383838!important;
+}
+html body .shell :is(h1,h2,h3),html body .crm-content :is(h1,h2,h3){color:#fff!important}
+html body .shell :is(p,small,.crumb),html body .crm-content :is(p,small){color:#b7b7b7!important}
+html body :is(input,select,textarea){color-scheme:dark}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
