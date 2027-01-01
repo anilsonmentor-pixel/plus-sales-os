@@ -1,21 +1,39 @@
 -- Sellmore Virtual Company Workspace foundation.
 -- Review and apply in a development Supabase project first. Production is not changed by this commit.
 
-create or replace function public.is_org_manager(target_org uuid)
+-- Keep the SECURITY DEFINER helper in a non-exposed schema.
+create schema if not exists private;
+revoke all on schema private from public, anon;
+grant usage on schema private to authenticated;
+
+create or replace function private.is_org_manager(target_org uuid)
 returns boolean
 language sql
 stable
 security definer
 set search_path = ''
-as $$
+as $
   select exists (
     select 1 from public.organization_members m
     where m.organization_id = target_org
       and m.user_id = (select auth.uid())
       and m.role in ('owner','admin','manager')
+      and ((select (auth.jwt()->>'is_anonymous')::boolean) is false)
   );
-$$;
+$;
+revoke all on function private.is_org_manager(uuid) from public, anon;
+grant execute on function private.is_org_manager(uuid) to authenticated;
 
+-- Public invoker wrapper is needed for the existing server-side RPC call.
+create or replace function public.is_org_manager(target_org uuid)
+returns boolean
+language sql
+stable
+security invoker
+set search_path = ''
+as $
+  select private.is_org_manager(target_org);
+$;
 revoke all on function public.is_org_manager(uuid) from public, anon;
 grant execute on function public.is_org_manager(uuid) to authenticated;
 
@@ -219,8 +237,8 @@ on public.departments for select to authenticated
 using (public.is_org_member(organization_id));
 create policy "managers manage departments"
 on public.departments for all to authenticated
-using (public.is_org_manager(organization_id))
-with check (public.is_org_manager(organization_id));
+using (private.is_org_manager(organization_id))
+with check (private.is_org_manager(organization_id));
 
 create policy "members view employees"
 on public.employees for select to authenticated
@@ -228,7 +246,7 @@ using (public.is_org_member(organization_id));
 create policy "managers create employees"
 on public.employees for insert to authenticated
 with check (
-  public.is_org_manager(organization_id)
+  private.is_org_manager(organization_id)
   and created_by = (select auth.uid())
   and (user_id is null or exists (
     select 1 from public.organization_members m
@@ -238,9 +256,9 @@ with check (
 );
 create policy "managers update employees"
 on public.employees for update to authenticated
-using (public.is_org_manager(organization_id))
+using (private.is_org_manager(organization_id))
 with check (
-  public.is_org_manager(organization_id)
+  private.is_org_manager(organization_id)
   and (user_id is null or exists (
     select 1 from public.organization_members m
     where m.organization_id = employees.organization_id
@@ -253,26 +271,26 @@ on public.meetings for select to authenticated
 using (public.is_org_member(organization_id));
 create policy "managers create meetings"
 on public.meetings for insert to authenticated
-with check (public.is_org_manager(organization_id) and created_by = (select auth.uid()));
+with check (private.is_org_manager(organization_id) and created_by = (select auth.uid()));
 create policy "managers update meetings"
 on public.meetings for update to authenticated
-using (public.is_org_manager(organization_id))
-with check (public.is_org_manager(organization_id));
+using (private.is_org_manager(organization_id))
+with check (private.is_org_manager(organization_id));
 
 create policy "members view meeting attendees"
 on public.meeting_attendees for select to authenticated
 using (public.is_org_member(organization_id));
 create policy "managers manage meeting attendees"
 on public.meeting_attendees for all to authenticated
-using (public.is_org_manager(organization_id))
-with check (public.is_org_manager(organization_id));
+using (private.is_org_manager(organization_id))
+with check (private.is_org_manager(organization_id));
 
 create policy "members view cashflow"
 on public.cashflow_entries for select to authenticated
 using (public.is_org_member(organization_id));
 create policy "managers record cashflow"
 on public.cashflow_entries for insert to authenticated
-with check (public.is_org_manager(organization_id) and created_by = (select auth.uid()));
+with check (private.is_org_manager(organization_id) and created_by = (select auth.uid()));
 create policy "admins void cashflow"
 on public.cashflow_entries for update to authenticated
 using (public.is_org_admin(organization_id))
@@ -292,11 +310,15 @@ on public.financial_forecasts for select to authenticated
 using (public.is_org_member(organization_id));
 create policy "managers create financial forecasts"
 on public.financial_forecasts for insert to authenticated
-with check (public.is_org_manager(organization_id) and created_by = (select auth.uid()));
+with check (private.is_org_manager(organization_id) and created_by = (select auth.uid()));
 create policy "managers update financial forecasts"
 on public.financial_forecasts for update to authenticated
-using (public.is_org_manager(organization_id))
-with check (public.is_org_manager(organization_id));
+using (private.is_org_manager(organization_id))
+with check (private.is_org_manager(organization_id));
+
+revoke all on table public.company_profiles, public.departments, public.employees,
+  public.meetings, public.meeting_attendees, public.cashflow_entries,
+  public.financial_forecasts from public, anon;
 
 grant select, insert, update on public.company_profiles to authenticated;
 grant select, insert, update on public.departments to authenticated;
