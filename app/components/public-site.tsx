@@ -25,7 +25,7 @@ export async function PublicNav() {
   const hex=(v:unknown,f:string)=>typeof v==="string" && /^#[0-9a-f]{6}$/i.test(v)?v:f;
   const bg=hex(design.background,"#f4f5f7"), fg=hex(design.foreground,"#16191f"), accent=hex(design.accent,"#f0a16b");
   const font=design.font==="serif"?"Georgia,serif":design.font==="monospace"?"monospace":"system-ui,sans-serif";
-  const links=typeof nav.menu==="string" ? nav.menu.split("\\n").map((line:string)=>line.split("|").map((s:string)=>s.trim())).filter((a:string[])=>a.length===2 && /^\\/[a-z0-9/-]*$/i.test(a[1]) && !a[1].startsWith("//")):[];
+  const links=typeof nav.menu==="string" ? nav.menu.split("\n").map((line:string)=>line.split("|").map((s:string)=>s.trim())).filter((a:string[])=>a.length===2 && /^\/[a-z0-9/-]*$/i.test(a[1]) && !a[1].startsWith("//")):[];
   return <header className="sm-public-nav">
     <style>{`.sm-public{--sm-admin-bg:${bg};--sm-admin-fg:${fg};--sm-admin-accent:${accent};font-family:${font}} .sm-public .sm-public-page-hero,.sm-public .sm-public-hero,.sm-public .sm-public-section{background-color:var(--sm-admin-bg);color:var(--sm-admin-fg)} .sm-public .sm-public-cta,.sm-public .sm-public-login{background-color:var(--sm-admin-accent);color:#16191f} .sm-public .sm-public-eyebrow{color:var(--sm-admin-fg)}`}</style>
     <Link href="/" className="sm-public-brand"><BrandMark/><span>Sellmore<small>BUSINESS MANAGEMENT SOFTWARE</small></span></Link>
@@ -53,7 +53,7 @@ type Section = { title: string; body: string; image?: string; imageAlt?: string;
 export async function PublicPage({ pageKey, eyebrow, title, intro, sections, note }: { pageKey?:string; eyebrow: string; title: string; intro: string; sections: Section[]; note?: string }) {
   const d=pageKey?await published(pageKey):{};
   eyebrow=d.eyebrow||eyebrow; title=d.title||title; intro=d.description||intro;
-  if(d.items){sections=String(d.items).split("\\n").filter(Boolean).map((line:string)=>{const [title,body,image]=line.split("|").map(s=>s.trim());return {title,body,image:image&&/^https:\\/\\//.test(image)?image:undefined};});}
+  if(d.items){sections=String(d.items).split("\n").filter(Boolean).map((line:string)=>{const [title,body,image]=line.split("|").map(s=>s.trim());return {title,body,image:image&&/^https:\\/\\//.test(image)?image:undefined};});}
   return <main className="sm-public sm-public-inner">
     <PublicNav/>
     <section className="sm-public-page-hero"><span className="sm-public-eyebrow">{eyebrow}</span><h1>{title}</h1><p>{intro}</p><Link className="sm-public-cta" href="/login">Conhecer o workspace <span>→</span></Link></section>
