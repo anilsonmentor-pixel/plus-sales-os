@@ -1,3 +1,4 @@
+import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
 import { PublicNav, PublicFooter } from "@/app/components/public-site";
 import PublicAiPet from "@/app/components/public-ai-pet";
@@ -9,18 +10,21 @@ const modules = [
   ["▤","Relatórios","Consulta indicadores derivados da actividade registada."],
 ];
 export default async function HomePage(){
+  const { data: publication } = await (await createClient()).from("site_publications").select("content").eq("key","home").maybeSingle();
+  const h = publication?.content ?? {};
+  const image = typeof h.image === "string" && /^https:\/\//.test(h.image) ? h.image : "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1600&q=88";
   return <main className="sm-public">
     <PublicNav/>
     <section className="sm-public-hero">
       <div className="sm-public-hero-copy">
-        <span className="sm-public-eyebrow">Gestão empresarial · Sellmore OS</span>
-        <h1>O teu negócio.<br/><span>Em movimento.</span></h1>
-        <p>Clientes, vendas, marketing, projectos e informação organizados num espaço de trabalho. O Sellmore ajuda a equipa a acompanhar a operação sem perder o fio à meada.</p>
+        <span className="sm-public-eyebrow">{h.eyebrow || "Gestão empresarial · Sellmore OS"}</span>
+        <h1>{h.title || "O teu negócio."}<br/><span>{h.subtitle || "Em movimento."}</span></h1>
+        <p>{h.description || "Clientes, vendas, marketing, projectos e informação organizados num espaço de trabalho. O Sellmore ajuda a equipa a acompanhar a operação sem perder o fio à meada."}</p>
         <div className="sm-public-actions"><Link className="sm-public-cta" href="/login">Entrar no Sellmore <span>→</span></Link><Link className="sm-public-secondary" href="/plataforma">Explorar a plataforma</Link></div>
         <div className="sm-public-hero-note"><b>Um workspace por organização</b><span>·</span><span>Controlo de acesso por utilizador</span></div>
       </div>
       <div className="sm-public-hero-art">
-        <img className="sm-public-photo-main" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1600&q=88" alt="Equipa a colaborar em ambiente profissional"/>
+        <img className="sm-public-photo-main" src={image} alt="Equipa a colaborar em ambiente profissional"/>
         <img className="sm-public-photo-small" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=88" alt="Análise de dados empresariais"/>
         <div className="sm-public-orbit-label">Operação conectada<small>CRM · Projectos · Relatórios</small></div>
       </div>
