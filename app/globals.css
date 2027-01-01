@@ -270,3 +270,18 @@ button,.primary,.agency-primary,.agency-nav-cta,.crm-form button,.ss-form button
 .shell .main .ss-saved-top p,.shell .main .ss-saved-meta,.shell .main .ss-scope{color:#a7adbf!important}
 .shell .main .ss-status-actions button{background:#20203a!important;border-color:rgba(255,255,255,.15)!important;color:#f8f8fb!important}.shell .main .ss-status-actions button:nth-of-type(2){background:linear-gradient(105deg,#f04452,#ff785b)!important}
 @media(max-width:700px){.shell .main .crm-content,.shell .main .reports-page,.shell .main .settings-page{padding-left:16px;padding-right:16px}}
+
+/* Lead capture is an authenticated workspace module, not a standalone public service page. */
+.shell .main .sales-services.ss-internal-page{min-height:calc(100vh - 72px);background:transparent!important;color:#f8f8fb!important}
+.shell .main .sales-services.ss-internal-page .ss-content{max-width:1120px;margin:0 auto;padding:46px clamp(18px,4vw,48px) 70px}
+.shell .main .sales-services.ss-internal-page .ss-kicker{color:#ff8b83!important;font-weight:800;letter-spacing:.16em}
+.shell .main .sales-services.ss-internal-page h1,.shell .main .sales-services.ss-internal-page h2,.shell .main .sales-services.ss-internal-page h3{color:#f8f8fb!important}
+.shell .main .sales-services.ss-internal-page .ss-content>p:not(.ss-kicker){color:#a7adbf!important}
+.shell .main .sales-services.ss-internal-page .ss-form{max-width:760px;padding:26px;background:#171d31;border:1px solid rgba(255,255,255,.11);border-radius:16px;box-shadow:0 12px 34px rgba(0,0,0,.16)}
+.shell .main .sales-services.ss-internal-page .ss-form label{color:#e2e7f2!important}
+.shell .main .sales-services.ss-internal-page .ss-form input,.shell .main .sales-services.ss-internal-page .ss-form select,.shell .main .sales-services.ss-internal-page .ss-form textarea{background:#20203a!important;color:#f8f8fb!important;border:1px solid rgba(255,255,255,.15)!important}
+.shell .main .sales-services.ss-internal-page .ss-form input::placeholder{color:#929bb0!important}
+.shell .main .sales-services.ss-internal-page .ss-form input:focus,.shell .main .sales-services.ss-internal-page .ss-form select:focus,.shell .main .sales-services.ss-internal-page .ss-form textarea:focus{outline:2px solid rgba(240,68,82,.3);border-color:#f04452!important}
+.shell .main .sales-services.ss-internal-page .ss-button{background:linear-gradient(105deg,#f04452,#ff785b)!important;color:#fff!important;border:0;border-radius:10px}
+.shell .main .sales-services.ss-internal-page a{color:#ff785b!important}
+@media(max-width:700px){.shell .main .sales-services.ss-internal-page .ss-content{padding:28px 16px 50px}.shell .main .sales-services.ss-internal-page .ss-form{padding:18px}}
