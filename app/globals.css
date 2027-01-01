@@ -233,3 +233,40 @@ button,.primary,.agency-primary,.agency-nav-cta,.crm-form button,.ss-form button
 .shell .main .empty-icon{background:rgba(240,68,82,.14);color:var(--app-secondary)}
 .shell .sidebar-toggle{background:rgba(255,255,255,.08);border-color:var(--app-border);color:var(--app-text)}
 .shell .mobile-menu-trigger{background:var(--app-surface);border-color:var(--app-border);color:var(--app-text)}
+
+
+/* Page-specific coverage for authenticated modules whose own stylesheets define fixed light surfaces. */
+.shell .main .crm-shell,.shell .main .reports-page,.shell .main .settings-page{background:transparent!important;color:#f8f8fb!important}
+.shell .main .crm-content,.shell .main .reports-page,.shell .main .settings-page{color:#f8f8fb}
+.shell .main .crm-heading h1,.shell .main .reports-heading h1,.shell .main .settings-heading h1{color:#f8f8fb!important}
+.shell .main .crm-heading h1 span,.shell .main .reports-heading h1 span,.shell .main .settings-heading h1 span{color:#ff785b!important}
+.shell .main .crm-heading .sub,.shell .main .reports-heading>p:last-child,.shell .main .settings-heading>p:last-child{color:#a7adbf!important}
+.shell .main .crm-stats article,.shell .main .crm-panel,.shell .main .reports-kpis article,.shell .main .reports-panel,.shell .main .settings-card{background:#171d31!important;color:#f8f8fb!important;border:1px solid rgba(255,255,255,.11)!important;box-shadow:0 12px 34px rgba(0,0,0,.16)!important}
+.shell .main .crm-stats article:before{background:linear-gradient(90deg,#f04452,#ff785b)!important}
+.shell .main .crm-stats small,.shell .main .crm-panel-head p,.shell .main .reports-kpis small,.shell .main .reports-kpis span,.shell .main .reports-panel>div:first-child p,.shell .main .reports-empty,.shell .main .reports-note,.shell .main .settings-card-head p,.shell .main .settings-details dt,.shell .main .settings-note{color:#a7adbf!important}
+.shell .main .crm-stats strong,.shell .main .reports-kpis strong,.shell .main .reports-panel h2,.shell .main .settings-card-head h2,.shell .main .settings-details dd,.shell .main .crm-table td b{color:#f8f8fb!important}
+.shell .main .crm-form label,.shell .main .settings-form label{color:#e2e7f2!important}
+.shell .main .crm-form input,.shell .main .crm-form select,.shell .main .crm-table select,.shell .main .settings-form input{background:#20203a!important;color:#f8f8fb!important;border:1px solid rgba(255,255,255,.15)!important}
+.shell .main .crm-form input::placeholder,.shell .main .settings-form input::placeholder{color:#929bb0!important}
+.shell .main .crm-table th,.shell .main .crm-table td,.shell .main .settings-details>div{border-color:rgba(255,255,255,.11)!important}
+.shell .main .crm-table th{color:#a7adbf!important}.shell .main .crm-table td{color:#d7dceb!important}
+.shell .main .crm-back,.shell .main .reports-empty a{color:#ff785b!important}
+.shell .main .reports-stage-list>div{color:#cbd3e2!important}.shell .main .reports-stage-list b{color:#fff!important}.shell .main .reports-stage-list i{background:#303750!important}.shell .main .reports-stage-list em{background:linear-gradient(90deg,#f04452,#ff785b)!important}
+.shell .main .reports-activity article{background:#20203a!important;border:1px solid rgba(255,255,255,.11)!important}.shell .main .reports-activity span,.shell .main .reports-activity small{color:#a7adbf!important}.shell .main .reports-activity b{color:#fff!important}
+.shell .main .settings-card-head>span{background:rgba(240,68,82,.16)!important;color:#ff8b83!important}.shell .main .settings-form input[readonly]{background:#171d31!important;color:#a7adbf!important}
+.shell .main .settings-form button{background:linear-gradient(105deg,#f04452,#ff785b)!important;color:#fff!important}
+.shell .main .crm-alert.success,.shell .main .settings-feedback.success{background:rgba(35,160,105,.14)!important;color:#9ce6c2!important}.shell .main .crm-alert.error,.shell .main .settings-feedback.error{background:rgba(240,68,82,.14)!important;color:#ffb4bb!important}
+.shell .main .notice{background:linear-gradient(105deg,#171d31,#20203a)!important;border-color:rgba(255,255,255,.12)!important;color:#f8f8fb!important}.shell .main .notice b{color:#fff!important}.shell .main .notice p{color:#a7adbf!important}.shell .main .notice-tag{background:rgba(240,68,82,.16)!important;color:#ff9b9f!important}
+.shell .main .crm-empty,.shell .main .reports-empty{color:#a7adbf!important}
+.shell .main .crm-table-wrap{background:transparent!important}
+.shell .main .projects-shell{background:#101522!important;color:#f8f8fb!important}
+.shell .main .projects-stats article,.shell .main .projects-panel,.shell .main .project-card{background:#171d31!important;border-color:rgba(255,255,255,.11)!important;color:#f8f8fb!important}
+.shell .main .projects-form input,.shell .main .projects-form select,.shell .main .projects-form textarea,.shell .main .deliverable-add input,.shell .main .project-status-form select,.shell .main .deliverable-row select{background:#20203a!important;border-color:rgba(255,255,255,.15)!important;color:#f8f8fb!important}
+.shell .main .projects-form button,.shell .main .deliverable-add button,.shell .main .project-status-form button,.shell .main .deliverable-row button{background:linear-gradient(105deg,#f04452,#ff785b)!important}
+.shell .main .projects-brand span,.shell .main .projects-heading h1 span{color:#ff785b!important}.shell .main .projects-eyebrow,.shell .main .projects-back{color:#ff9b91!important}
+.shell .main .ss-proposal-form-panel,.shell .main .ss-saved-card,.shell .main .ss-empty{background:#171d31!important;border-color:rgba(255,255,255,.11)!important;color:#f8f8fb!important}
+.shell .main .ss-form label,.shell .main .ss-saved-card h3,.shell .main .ss-saved-card strong{color:#f8f8fb!important}
+.shell .main .ss-form input,.shell .main .ss-form select,.shell .main .ss-form textarea{background:#20203a!important;border-color:rgba(255,255,255,.15)!important;color:#f8f8fb!important}
+.shell .main .ss-saved-top p,.shell .main .ss-saved-meta,.shell .main .ss-scope{color:#a7adbf!important}
+.shell .main .ss-status-actions button{background:#20203a!important;border-color:rgba(255,255,255,.15)!important;color:#f8f8fb!important}.shell .main .ss-status-actions button:nth-of-type(2){background:linear-gradient(105deg,#f04452,#ff785b)!important}
+@media(max-width:700px){.shell .main .crm-content,.shell .main .reports-page,.shell .main .settings-page{padding-left:16px;padding-right:16px}}
