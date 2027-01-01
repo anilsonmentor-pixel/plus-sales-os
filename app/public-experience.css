@@ -119,3 +119,6 @@ body :is(a,button):hover{letter-spacing:.012em}
 .sm-public-menu-label{margin:9px 9px 3px;padding:7px 4px 4px;border-top:1px solid #f0f1f2;color:#a0a6ac;font-size:8px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
 .sm-public-pages-panel{max-height:min(72vh,560px);overflow-y:auto}
 .sm-public-mobile-menu>div{max-height:75vh;overflow:auto}
+
+/* Homepage: pure white canvas, without grey or tinted overlays. */
+.sm-public,.sm-public .sm-public-hero,.sm-public .sm-public-nav,.sm-public .sm-public-section,.sm-public .sm-public-image-band,.sm-public .sm-public-footer,.sm-public .sm-public-ticker{background:#fff!important;background-image:none!important}
