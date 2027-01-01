@@ -1,5 +1,5 @@
 import { PublicPage } from "@/app/components/public-site";
-export default function PlataformaPage(){return <PublicPage eyebrow="Plataforma e módulos" title="As áreas essenciais da operação, ligadas." intro="O Sellmore oferece um workspace para acompanhar a actividade comercial e operacional. A disponibilidade de cada módulo depende da configuração da organização." sections={[
+export default function PlataformaPage(){return <PublicPage pageKey="plataforma" eyebrow="Plataforma e módulos" title="As áreas essenciais da operação, ligadas." intro="O Sellmore oferece um workspace para acompanhar a actividade comercial e operacional. A disponibilidade de cada módulo depende da configuração da organização." sections={[
 {title:"CRM e vendas",body:"Registo de contactos, oportunidades, etapas comerciais, pedidos e tarefas de seguimento. Os dados ficam associados à organização e podem alimentar a visão geral e os relatórios.",image:"/images/business-documents.webp",imageAlt:"Documentos e informação empresarial"},
 {title:"Marketing",body:"Calendário editorial para planear conteúdos e acompanhar o estado de cada publicação. Nesta versão, o calendário não publica automaticamente em Facebook, Instagram ou TikTok."},
 {title:"Propostas e projectos",body:"Criação e acompanhamento de propostas ligadas a projectos, entregáveis, responsáveis, estados e prazos."},
