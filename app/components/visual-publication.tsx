@@ -9,7 +9,8 @@ export default function VisualPublication({data}:{data:any}){
   document.head.appendChild(style);
   const added:Element[]=[];const hidden:HTMLElement[]=[];
   for(const m of Array.isArray(data.media)?data.media:[]){
-   if(!m.selector||!/^data:(image\\/(png|jpeg|webp|gif)|video\\/(mp4|webm));base64,/.test(m.url))continue;
+   const safeUrl=typeof m.url==="string"&&(m.url.startsWith("data:image/png;base64,")||m.url.startsWith("data:image/jpeg;base64,")||m.url.startsWith("data:image/webp;base64,")||m.url.startsWith("data:image/gif;base64,")||m.url.startsWith("data:video/mp4;base64,")||m.url.startsWith("data:video/webm;base64,"));
+   if(!m.selector||!safeUrl)continue;
    try{document.querySelectorAll(m.selector).forEach(el=>{
     if(!(el instanceof HTMLElement))return;
     const media=document.createElement(m.type==="video"?"video":"img");
