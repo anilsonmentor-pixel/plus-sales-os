@@ -1,10 +1,17 @@
-name: Build +SALES OS
+name: Build +VENDAS
 
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -17,7 +24,14 @@ jobs:
         with:
           node-version: 20
       - name: Install dependencies
-        run: npm install
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --package-lock=false
+          fi
+      - name: TypeScript validation
+        run: npx tsc --noEmit
       - name: Build application
         run: npm run build
         env:
