@@ -6,6 +6,7 @@ import "./obsidian-orange.css";
 import "./visual-system.css";
 import "./homepage.css";
 import "./pulse.css";
+import "./sitewide-theme.css";
 import SiteProvider from "./components/site-provider";
 import { getSite } from "@/lib/site-server";
 import { themeCss } from "@/lib/site";
