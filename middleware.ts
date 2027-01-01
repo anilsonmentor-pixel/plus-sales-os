@@ -9,9 +9,10 @@ export async function middleware(request: NextRequest) {
   const isClientWaiting = pathname === "/cliente/aguarda";
   const isOnboarding = pathname.startsWith("/onboarding");
   const isClientArea = pathname.startsWith("/cliente");
+  const isPublicBusinessRoute = pathname === "/servicos" || pathname === "/solicitar-orcamento";
 
   // Public product homepage. The page itself routes authenticated members to their workspace.
-  if (pathname === "/" || isAuthRoute || isForgotPassword) return NextResponse.next({ request });
+  if (pathname === "/" || isAuthRoute || isForgotPassword || isPublicBusinessRoute) return NextResponse.next({ request });
 
   let response = NextResponse.next({ request });
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
