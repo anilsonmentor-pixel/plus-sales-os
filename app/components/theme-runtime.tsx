@@ -11,8 +11,8 @@ export function visualThemeToCss(theme:VisualTheme):Record<string,string>{
   "--ui-sidebar":theme.sidebar,"--ui-sidebar-text":theme.sidebarText,
   "--ui-gradient-a":theme.gradientA,"--ui-gradient-b":theme.gradientB,
   "--ui-success":theme.success,"--ui-warning":theme.warning,"--ui-danger":theme.danger,
-  "--ui-radius":String(theme.radius),"--ui-shadow":theme.shadow,"--ui-blur":theme.blur,
-  "--ui-motion":theme.motion,"--ui-speed":theme.speed,
+  "--ui-radius":String(theme.radius),"--ui-shadow":String(theme.shadow),"--ui-blur":String(theme.blur),
+  "--ui-motion":String(theme.motion),"--ui-speed":String(theme.speed),
   motionEnabled:theme.motionEnabled?"true":"false"
  };
 }
