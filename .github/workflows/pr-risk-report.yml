@@ -1,0 +1,47 @@
+name: Relatório de risco do Pull Request
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  change-impact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Classificar ficheiros alterados
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          git diff --name-only "$BASE_SHA" "$HEAD_SHA" > /tmp/changed-files.txt
+          {
+            echo "# Revisão de impacto"
+            echo ""
+            echo "Este relatório é informativo; não integra código nem altera serviços externos."
+            echo ""
+            echo "## Ficheiros alterados"
+            sed 's/^/- /' /tmp/changed-files.txt
+            echo ""
+            echo "## Áreas que exigem revisão específica"
+            for rule in "supabase/|Base de dados: validar migrações, RLS, grants, rollback e isolamento por organização." "middleware.ts|Autenticação e autorização: testar rotas públicas, privadas e redireccionamentos." "app/|Interface e lógica: verificar estados vazios, erros, permissões e responsividade." "package.json|Dependências e scripts: rever versões, lockfile e impacto de build." ".github/workflows/|Automação: confirmar permissões mínimas e ausência de deploy ou escrita não autorizada."
+            do
+              pattern="${rule%%|*}"
+              description="${rule#*|}"
+              if grep -E "$pattern" /tmp/changed-files.txt >/dev/null; then
+                echo "- **$pattern** — $description"
+              fi
+            done
+            echo ""
+            echo "## Limites de segurança"
+            echo "- Este workflow não aplica migrações Supabase."
+            echo "- Não publica nem faz merge automaticamente."
+            echo "- Não altera dados, configurações ou segredos."
+          } >> "$GITHUB_STEP_SUMMARY"

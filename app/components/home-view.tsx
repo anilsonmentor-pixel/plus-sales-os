@@ -18,7 +18,7 @@ function Head({kicker,title,highlight,text,id}:{kicker:string;title:string;highl
 
 /* A mesma vista serve a página pública e a pré-visualização do editor. */
 export default function HomeView({site,courses=[]}:{site:SiteContent;courses?:Course[]}){
- const {hero,hub,flow,pipeline,simulator,modules,training,nav,footer,brand}=site;
+ const {hero,hub,flow,pipeline,simulator,modules,management,training,nav,footer,brand}=site;
  const shown=(id:string)=>site.sections.some(s=>s.id===id&&s.visible);
  const blocks:Record<string,React.ReactNode>={
   hero:<section className="cinematic-hero">
@@ -31,6 +31,7 @@ export default function HomeView({site,courses=[]}:{site:SiteContent;courses?:Co
    <div className="cinematic-caption"><span>{hero.captionLeft}</span><span>{hero.captionRight}</span></div>
   </section>,
   stats:<section className="cinematic-stats" aria-label="Áreas de gestão">{site.stats.map((s,i)=><article key={i}><span>{String(i+1).padStart(2,"0")}</span><b>{s.title}</b><small>{s.text}</small></article>)}</section>,
+  services:<section className="product-home-section cinematic-modules" id="gestao"><Head kicker={management.kicker} title={management.title} highlight={management.titleHighlight} text={management.text}/><div className="home-module-grid">{management.items.map((item,i)=><article key={item.title}><span>{String(i+1).padStart(2,"0")}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}</div><p><Link className="home-primary section-cta" href={management.ctaLink}>{management.ctaLabel} <span>→</span></Link></p></section>,
   hub:<section className="product-home-section cinematic-intro" id="plataforma">
    <div className="split"><div><Head kicker={hub.kicker} title={hub.title} highlight={hub.titleHighlight} text={hub.text}/></div>{hub.image&&<figure className="shot tilt"><img src={hub.image} alt="" loading="lazy"/></figure>}</div>
    <ConnectHub/>
@@ -46,7 +47,7 @@ export default function HomeView({site,courses=[]}:{site:SiteContent;courses?:Co
  };
  return <SiteProvider value={site}><main className="product-home cinematic-home">
   <nav className="product-home-nav cinematic-nav"><Link className="product-home-brand" href="/">{brand.logoImage?<img className="brand-mark" src={brand.logoImage} alt=""/>:<BrandMark/>}<span>{brand.name}<small>{brand.tagline}</small></span></Link>
-   <div className="product-home-nav-actions">{shown("hub")&&<a href="#plataforma">{nav.platform}</a>}{shown("modules")&&<a href="#modulos">{nav.modules}</a>}{shown("training")&&<a href="#formacao">{nav.training}</a>}<Link className="home-login" href="/login">{nav.login} ↗</Link></div></nav>
+   <div className="product-home-nav-actions">{shown("hub")&&<a href="#plataforma">{nav.platform}</a>}{shown("services")&&<a href="#gestao">{nav.services}</a>}{shown("modules")&&<a href="#modulos">{nav.modules}</a>}{shown("training")&&<a href="#formacao">{nav.training}</a>}<Link className="home-login" href="/login">{nav.login} ↗</Link></div></nav>
   {site.sections.filter(s=>s.visible).map(s=><Fragment key={s.id}>{blocks[s.id]}</Fragment>)}
   <footer className="product-home-footer cinematic-footer"><b>{footer.title}</b><span>{footer.text}</span><Link href="/login">{footer.link} ↗</Link></footer>
  </main></SiteProvider>;

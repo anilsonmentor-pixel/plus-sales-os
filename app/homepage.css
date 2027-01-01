@@ -49,3 +49,18 @@
 @keyframes cinematic-image-in{from{transform:scale(1.07);filter:brightness(.6)}to{transform:scale(1.015);filter:brightness(1)}}
 @media(max-width:700px){.cinematic-hero{min-height:570px;padding:65px 22px 90px;align-items:center}.cinematic-photo{background-position:58% center}.cinematic-copy h1{font-size:clamp(58px,15vw,82px)}.cinematic-copy>p:not(.home-kicker){font-size:14px}.cinematic-stats{grid-template-columns:repeat(2,1fr)}.cinematic-stats article:nth-child(2){border-right:0}.cinematic-stats article:nth-child(-n+2){border-bottom:1px solid #ffffff16}.cinematic-caption{font-size:7px;letter-spacing:1px}.cinematic-intro{padding-top:65px!important}.cinematic-footer{gap:13px}}
 @media(prefers-reduced-motion:reduce){.cinematic-photo{animation:none}}
+
+
+/* Sellmore business-management inquiry form — reuses the existing cinematic theme. */
+.sellmore-inquiry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:900px;margin:32px 0 0;padding:26px;border:1px solid rgba(255,255,255,.14);border-radius:8px;background:#101f30}
+.sellmore-inquiry label{display:grid;gap:8px;color:#e6edf5;font-size:12px;font-weight:650}
+.sellmore-inquiry input,.sellmore-inquiry select,.sellmore-inquiry textarea{width:100%;min-width:0;padding:13px 14px;border:1px solid rgba(255,255,255,.18);border-radius:4px;background:#071321;color:#f5f7fb;font:inherit;font-weight:400;outline:none}
+.sellmore-inquiry input:focus,.sellmore-inquiry select:focus,.sellmore-inquiry textarea:focus{border-color:#ffae70;box-shadow:0 0 0 3px #ffae7022}
+.sellmore-inquiry textarea{resize:vertical;line-height:1.6}
+.sellmore-inquiry input[type=file]{font-size:11px}
+.sellmore-inquiry .inquiry-wide{grid-column:1/-1}
+.sellmore-inquiry .inquiry-honeypot{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.sellmore-inquiry .inquiry-submit{justify-self:start;border:0;cursor:pointer;font:inherit;font-weight:750}
+.inquiry-feedback{max-width:900px;padding:14px 16px;border:1px solid rgba(255,255,255,.2);border-radius:4px;font-size:13px}
+.inquiry-feedback.success{color:#b6f0d2;background:#17433166}.inquiry-feedback.error{color:#ffd0c8;background:#59251f66}
+@media(max-width:650px){.sellmore-inquiry{grid-template-columns:1fr;padding:18px}.sellmore-inquiry .inquiry-wide{grid-column:auto}.sellmore-inquiry .inquiry-submit{width:100%}}

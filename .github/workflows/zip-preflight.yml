@@ -1,0 +1,75 @@
+name: Analisar ZIPs antes de integrar
+
+on:
+  workflow_dispatch:
+    inputs:
+      archive_pattern:
+        description: "Padrão dos ZIPs a analisar na raiz do repositório"
+        required: false
+        default: "*.zip"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-archives:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Inventariar e comparar ZIPs sem extrair para o projecto
+        env:
+          ARCHIVE_PATTERN: ${{ inputs.archive_pattern }}
+        run: |
+          python - <<'PY'
+          import glob, hashlib, json, os, pathlib, zipfile
+          archives = sorted(glob.glob(os.environ.get("ARCHIVE_PATTERN", "*.zip")))
+          report = ["# Relatório de pré-análise de ZIPs", ""]
+          if not archives:
+              report += ["Nenhum ZIP encontrado com o padrão indicado."]
+          inventories = {}
+          for archive in archives:
+              path = pathlib.Path(archive)
+              rows = []
+              with zipfile.ZipFile(path) as z:
+                  for info in z.infolist():
+                      name = pathlib.PurePosixPath(info.filename)
+                      if name.is_absolute() or ".." in name.parts:
+                          raise SystemExit(f"Caminho inseguro em {archive}: {info.filename}")
+                      if info.is_dir():
+                          continue
+                      digest = hashlib.sha256(z.read(info)).hexdigest()
+                      rows.append((info.filename, info.file_size, digest))
+              inventories[archive] = {p: (size, digest) for p, size, digest in rows}
+              report += [f"## {archive}", f"- Ficheiros: {len(rows)}", f"- Tamanho ZIP: {path.stat().st_size} bytes"]
+              report += [f"- {p} — {size} bytes — SHA256 {digest[:16]}" for p,size,digest in rows[:250]]
+              if len(rows) > 250:
+                  report += [f"- ... mais {len(rows)-250} ficheiros"]
+              report += [""]
+          if len(inventories) > 1:
+              report += ["## Comparação entre ZIPs", ""]
+              names = list(inventories)
+              for i, a in enumerate(names):
+                  for b in names[i+1:]:
+                      A, B = inventories[a], inventories[b]
+                      shared = set(A) & set(B)
+                      identical = sum(A[p][1] == B[p][1] for p in shared)
+                      changed = sorted(p for p in shared if A[p][1] != B[p][1])
+                      only_a, only_b = sorted(set(A)-set(B)), sorted(set(B)-set(A))
+                      report += [f"### {a} vs {b}", f"- Caminhos comuns: {len(shared)}", f"- Conteúdo idêntico: {identical}", f"- Conflitos de conteúdo: {len(changed)}", f"- Só em {a}: {len(only_a)}", f"- Só em {b}: {len(only_b)}"]
+                      report += [f"- CONFLITO: {p}" for p in changed[:200]]
+                      report += [""]
+          pathlib.Path("zip-preflight-report.md").write_text("\n".join(report), encoding="utf-8")
+          print("\n".join(report))
+          PY
+      - name: Publicar relatório como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: zip-preflight-report
+          path: zip-preflight-report.md
+          retention-days: 14
