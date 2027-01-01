@@ -3,12 +3,13 @@
 Documentos de referência para estruturar a empresa SaaS e orientar a evolução do produto.
 
 1. [Modelo empresarial SaaS e arquitectura de aplicação](./01-modelo-empresarial-saas-sellmore.md)
-
-## Regra de utilização
-Estes documentos orientam decisões, mas não substituem a auditoria do código, testes de segurança, validação de dados ou aprovação de alterações de produção. A implementação deve avançar por fases pequenas, com critérios de aceitação e preservação dos dados existentes.
+2. [Auditoria técnica inicial e prioridades de segurança](./02-auditoria-tecnica-inicial-sellmore.md)
 
 ## Ordem de trabalho
-1. Auditar autenticação, multi-organização, RLS, tabelas e permissões.
-2. Testar o ciclo CRM → proposta → projecto → pagamento → portal do cliente.
-3. Corrigir apenas falhas confirmadas.
-4. Expandir Customer Success, subscrições, automação e APIs por etapas.
+1. Rever segurança de funções, políticas RLS e autenticação.
+2. Testar isolamento entre organizações e papéis.
+3. Validar CRM → proposta → projecto → pagamento → portal do cliente.
+4. Corrigir apenas falhas confirmadas e optimizar por lotes pequenos.
+5. Expandir Customer Success, subscrições, automação e APIs por etapas.
+
+**Regra:** documentos orientam decisões, mas não substituem testes. Não alterar schema ou dados de produção sem revisão, validação e plano de reversão.
