@@ -1,0 +1,112 @@
+name: Importar redesign do Claude (+VENDAS)
+
+on:
+  workflow_dispatch:
+    inputs:
+      archive:
+        description: "Arquivo de redesign a importar"
+        required: true
+        type: choice
+        options:
+          - plus-sales-os-design.zip
+          - plus-sales-os-design (1).zip
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: claude-redesign-import
+  cancel-in-progress: false
+
+jobs:
+  import-and-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter repositório
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Validar e extrair ZIP em segurança
+        env:
+          ARCHIVE: ${{ inputs.archive }}
+        run: |
+          python - <<'PY'
+          import os, pathlib, zipfile
+          archive = pathlib.Path(os.environ["ARCHIVE"])
+          if not archive.is_file():
+              raise SystemExit(f"Arquivo não encontrado: {archive}")
+          destination = pathlib.Path(".__claude_redesign_import")
+          destination.mkdir(exist_ok=True)
+          root = destination.resolve()
+          with zipfile.ZipFile(archive) as z:
+              for item in z.infolist():
+                  target = (destination / item.filename).resolve()
+                  if target != root and root not in target.parents:
+                      raise SystemExit(f"Caminho inseguro no ZIP: {item.filename}")
+              z.extractall(destination)
+          files = [p for p in destination.rglob("*") if p.is_file()]
+          if not files:
+              raise SystemExit("O ZIP não contém ficheiros.")
+          if not any(p.relative_to(destination).as_posix().startswith("app/") for p in files):
+              raise SystemExit("ZIP inválido: não contém a pasta app/.")
+          print(f"{len(files)} ficheiros extraídos.")
+          PY
+
+      - name: Aplicar ficheiros sem tocar nos dados externos
+        run: |
+          rsync -a --exclude='.git' --exclude='.github' .__claude_redesign_import/ ./
+          rm -rf .__claude_redesign_import
+
+      - name: Criar branch e commit isolados
+        id: commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARCHIVE: ${{ inputs.archive }}
+        run: |
+          BRANCH="automation/claude-redesign-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteração para importar."
+            exit 1
+          fi
+          git commit -m "Import Claude redesign from ${ARCHIVE}"
+          git push origin "$BRANCH"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+
+      - name: Abrir Pull Request para revisão e preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.commit.outputs.branch }}
+          ARCHIVE: ${{ inputs.archive }}
+        run: |
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "Integrar redesign Claude: ${ARCHIVE}" \
+            --body "Importação isolada do redesign escolhido. O código foi colocado numa branch separada para gerar um preview Vercel e permitir validação antes de integrar em produção. Nenhuma migração Supabase foi executada; dados e tabelas existentes não são alterados por este workflow."
+
+      - name: Instalar dependências e validar build
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          elif [ -f pnpm-lock.yaml ]; then
+            corepack enable
+            pnpm install --frozen-lockfile
+          elif [ -f yarn.lock ]; then
+            corepack enable
+            yarn install --frozen-lockfile
+          else
+            npm install
+          fi
+          npm run build
