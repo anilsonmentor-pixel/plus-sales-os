@@ -1,6 +1,10 @@
 name: Importar redesign ZIP com auditoria (+VENDAS)
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "*.zip"
   workflow_dispatch:
     inputs:
       archive:
@@ -107,6 +111,7 @@ jobs:
           STAGE: ${{ steps.audit.outputs.stage }}
         run: |
           rsync -a --exclude='.git' --exclude='.github' --exclude='.vercel' --exclude='supabase' --exclude='.env*' --exclude='*.zip' --exclude='node_modules' --exclude='.next' "$STAGE"/ ./
+          rm -f ./*.zip
           rm -rf .__zip_audit
 
       - name: Instalar dependências e validar build
