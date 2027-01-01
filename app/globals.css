@@ -212,3 +212,24 @@ button,.primary,.agency-primary,.agency-nav-cta,.crm-form button,.ss-form button
 .eyebrow,.nav-label,.crm-form label,.crm-table th{font-weight:800!important}
 .metric strong,.crm-stats article strong{font-weight:850!important}
 .crm-table td b,.profile b,.workspace b{font-weight:800!important}
+
+
+/* Unified workspace palette: matches the existing navy sidebar and coral active state. Public homepage is intentionally excluded. */
+.shell{--app-bg:#101522;--app-surface:#171d31;--app-surface-2:#20203a;--app-text:#f8f8fb;--app-muted:#a7adbf;--app-border:rgba(255,255,255,.11);--app-primary:#f04452;--app-secondary:#ff785b;--app-accent:#ff665e;background:var(--app-bg);color:var(--app-text)}
+.shell .main{background:var(--app-bg);color:var(--app-text)}
+.shell .main>header{background:rgba(16,21,34,.94);border-color:var(--app-border);color:var(--app-text);backdrop-filter:blur(18px)}
+.shell .main .crumb,.shell .main .eyebrow,.shell .main .sub,.shell .main .section-head p,.shell .main .panel-head p{color:var(--app-muted)}
+.shell .main h1,.shell .main h2,.shell .main h3,.shell .main h4,.shell .main label,.shell .main .metric-top{color:var(--app-text)}
+.shell .main :is(.metric,.panel,.crm-panel,.crm-card,.crm-form,.crm-table-wrap,.table-wrap,.marketing-filters,.proposal-card,.project-card,.report-card,.settings-card,.settings-panel,.dashboard-card,.widget,.card,.data-card,.section-card,.form-card){background:var(--app-surface);color:var(--app-text);border-color:var(--app-border);box-shadow:0 12px 34px rgba(0,0,0,.14)}
+.shell .main :is(input,select,textarea){background:var(--app-surface-2);border-color:var(--app-border);color:var(--app-text)}
+.shell .main :is(input,select,textarea)::placeholder{color:#929bb0}
+.shell .main :is(.period,.outline,.header-actions button){background:var(--app-surface-2);border-color:var(--app-border);color:var(--app-text)}
+.shell .main a:not(.sidebar a){color:var(--app-secondary)}
+.shell .main .primary,.shell .main button.primary{background:linear-gradient(105deg,var(--app-primary),var(--app-secondary));color:#fff;border:0;box-shadow:0 8px 22px rgba(240,68,82,.2)}
+.shell .main :is(.crm-table,table){color:var(--app-text)}
+.shell .main :is(.crm-table th,table th){color:var(--app-muted);border-color:var(--app-border)}
+.shell .main :is(.crm-table td,table td){border-color:var(--app-border)}
+.shell .main .notice{background:rgba(240,68,82,.09);border-color:rgba(240,68,82,.24);color:var(--app-text)}
+.shell .main .empty-icon{background:rgba(240,68,82,.14);color:var(--app-secondary)}
+.shell .sidebar-toggle{background:rgba(255,255,255,.08);border-color:var(--app-border);color:var(--app-text)}
+.shell .mobile-menu-trigger{background:var(--app-surface);border-color:var(--app-border);color:var(--app-text)}
