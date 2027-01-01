@@ -1,0 +1,1 @@
+alter table public.marketing_posts add column if not exists media_storage_path text;

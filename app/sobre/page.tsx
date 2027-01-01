@@ -1,0 +1,7 @@
+import { PublicPage } from "@/app/components/public-site";
+export default function SobrePage(){return <PublicPage pageKey="sobre" eyebrow="Sobre a plataforma" title="Uma estrutura digital para gerir melhor o trabalho." intro="Sellmore é um software de gestão empresarial multi-organização. Foi concebido para reunir informação comercial e operacional num workspace com acesso controlado." sections={[
+{title:"O que é o Sellmore",body:"Uma aplicação empresarial que centraliza registos de clientes, oportunidades, marketing, propostas, projectos, pagamentos e relatórios. O objectivo é reduzir a dispersão da informação e dar continuidade ao trabalho da equipa.",image:"/images/team-collaboration.webp",imageAlt:"Equipa a colaborar num ambiente profissional"},
+{title:"Para quem foi pensado",body:"Para empresas, equipas e profissionais que precisam de acompanhar relações comerciais, actividades, projectos e resultados num único espaço de trabalho."},
+{title:"Como está organizado",body:"Cada organização utiliza um workspace próprio. Os membros acedem às áreas de acordo com a autenticação e as permissões aplicáveis. Os dados são armazenados no Supabase e a aplicação é servida através da Vercel."},
+{title:"Uma plataforma em evolução",body:"As funcionalidades são desenvolvidas por etapas. A página pública descreve o que existe na versão actual e identifica separadamente as ideias de integração que ainda precisam de implementação."}
+]} />}

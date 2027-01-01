@@ -1,0 +1,7 @@
+import {redirect} from "next/navigation";
+import {createClient} from "@/lib/supabase/server";
+import VisualEditor from "./editor";
+async function admin(){const s=await createClient();const {data:{user}}=await s.auth.getUser();if(!user)redirect("/login");const {data}=await s.rpc("is_platform_admin");if(data!==true)redirect("/");return s;}
+async function save(form:FormData){"use server";const s=await admin();const raw=String(form.get("payload")||"");if(raw.length>3500000)throw new Error("Biblioteca demasiado grande.");const p=JSON.parse(raw);if(!Array.isArray(p.rules)||!Array.isArray(p.media))throw new Error("Dados inválidos.");const {error}=await s.from("site_content").upsert({key:"visual-global",draft:p,updated_at:new Date().toISOString()});if(error)throw new Error("Falha ao guardar.");redirect("/admin/visual");}
+async function publish(){"use server";const s=await admin();const {data,error}=await s.from("site_content").select("draft").eq("key","visual-global").single();if(error||!data)throw new Error("Guarda primeiro.");const result=await s.from("site_publications").upsert({key:"visual-global",content:data.draft,updated_at:new Date().toISOString()});if(result.error)throw new Error("Falha ao publicar.");redirect("/admin/visual");}
+export default async function Page(){const s=await admin();const {data}=await s.from("site_content").select("draft").eq("key","visual-global").maybeSingle();return <VisualEditor initial={data?.draft||{}} save={save} publish={publish}/>;}

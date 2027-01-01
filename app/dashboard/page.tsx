@@ -44,7 +44,7 @@ export default async function Home() {
 
   return <WorkspaceShell organizationName={org?.name ?? "Minha empresa"} displayName={displayName} role={membership.role}>
 
-    <div className="content"><div className="welcome"><div><p className="eyebrow">{dateLabel.toLocaleUpperCase("pt-PT")}</p><h1>Visão geral<span>.</span></h1><p className="sub">Acompanha o crescimento do teu negócio num só lugar.</p></div><Link className="primary action-link" href="/crm">＋ Gerir CRM</Link></div>
+    <div className="content"><div style={{display:"flex",gap:12,flexWrap:"wrap",marginBottom:20}}>{[["growth","Crescimento comercial"],["idea","Ideias de negócio"],["business","Planeamento empresarial"]].map(([file,label])=><img key={file} src={"/illustrations/"+file+".webp"} alt={label} style={{width:160,height:95,objectFit:"cover",borderRadius:12}}/>)}</div><div className="welcome"><div><p className="eyebrow">{dateLabel.toLocaleUpperCase("pt-PT")}</p><h1>Visão geral<span>.</span></h1><p className="sub">Acompanha o crescimento do teu negócio num só lugar.</p></div><Link className="primary action-link" href="/crm">＋ Gerir CRM</Link></div>
       <div className="notice"><span>✦</span><div><b>Bem-vindo ao teu espaço {org?.name ?? ""}.</b><p>Os indicadores abaixo são calculados a partir dos dados registados no teu CRM.</p></div><span className="notice-tag">DADOS REAIS</span></div>
       <div id="reports" className="section-head"><div><h2>Indicadores principais</h2><p>Resumo do desempenho comercial</p></div></div>
       <div className="metrics">

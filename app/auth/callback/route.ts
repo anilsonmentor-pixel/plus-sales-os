@@ -14,14 +14,28 @@ export async function GET(request: Request) {
     const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
     if (!url || !key) return NextResponse.redirect(new URL("/login?error=configuration", origin));
 
+    const pendingCookies: Array<{ name: string; value: string; options?: Parameters<typeof cookieStore.set>[2] }> = [];
     const supabase = createServerClient(url, key, {
       cookies: {
         getAll: () => cookieStore.getAll(),
-        setAll: (items: Array<{ name: string; value: string; options?: Parameters<typeof cookieStore.set>[2] }>) => items.forEach(({ name, value, options }) => cookieStore.set(name, value, options)),
+        setAll: (items: Array<{ name: string; value: string; options?: Parameters<typeof cookieStore.set>[2] }>) => {
+          items.forEach(({ name, value, options }) => {
+            cookieStore.set(name, value, options);
+            pendingCookies.push({ name, value, options });
+          });
+        },
       },
     });
+
     const { error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) return NextResponse.redirect(new URL(next === "/" ? "/auth/route" : next, origin));
+    if (!error) {
+      const response = NextResponse.redirect(new URL(next === "/" ? "/auth/route" : next, origin));
+      pendingCookies.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+      return response;
+    }
   }
-  return NextResponse.redirect(new URL("/login?error=auth", origin));
+
+  const providerError = searchParams.get("error_description") || searchParams.get("error");
+  const errorCode = providerError ? "provider" : "auth";
+  return NextResponse.redirect(new URL(`/login?error=${errorCode}`, origin));
 }

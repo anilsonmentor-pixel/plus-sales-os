@@ -1,0 +1,16 @@
+/* Sellmore: light canvas, black typography, burnt orange accents */
+:root{--brand-accent:#c4510b!important;--brand-accent-hover:#a83d00!important;--brand-accent-soft:#f4a46c!important;--v-ink:#171717!important;--v-paper:#fff!important;--v-night:#f5f4f1!important;--v-muted:#535353!important;--v-line:#dedbd6!important;--ink:#171717!important;--bg:#fff!important;--white:#fff!important;--muted:#535353!important;--line:#dedbd6!important;--red:#c4510b!important;color-scheme:light!important}
+html,body{background:#fff!important;color:#171717!important}
+body :is(.sm-public,.agency-home,.hub-home,.admin-root,.main,.content,.crm-content,.settings-page,.reports-page,.projects-page,.client-portal,.client-waiting){background-color:#fff!important;color:#171717!important}
+body :is(.sm-public,.agency-home,.hub-home,.admin-root,.main,.content,.crm-content,.settings-page,.reports-page,.projects-page,.client-portal,.client-waiting) :is(h1,h2,h3,h4,strong,b){color:#171717!important}
+body :is(.sm-public,.agency-home,.hub-home,.admin-root,.main,.content,.crm-content,.settings-page,.reports-page,.projects-page) :is(p,small,.sub){color:#4b4b4b!important}
+body :is(.sm-public,.agency-home,.hub-home,.admin-root,.main,.content,.crm-content,.settings-page,.reports-page,.projects-page) :is(article,.panel,.metric,.crm-panel,.settings-card,.report-card,.project-card,.admin-panel,.admin-stats article,.admin-welcome,.sm-public-module,.sm-offer-card){background:#fff!important;border-color:#dedbd6!important;color:#171717!important}
+body :is(.sm-public-nav,.agency-nav,.admin-sidebar,.admin-topbar,.workspace-sidebar,.sidebar){background:#f5f4f1!important;color:#171717!important;border-color:#dedbd6!important}
+body :is(.sm-public-nav,.agency-nav,.admin-sidebar,.workspace-sidebar,.sidebar) :is(a,span,small){color:#171717!important}
+body :is(.sm-public-cta,.sm-public-login,.agency-primary,.agency-nav-cta,.admin-chip,.brand-symbol){background:#c4510b!important;color:#fff!important;border-color:#c4510b!important}
+body :is(.sm-public-cta,.sm-public-login,.agency-primary,.agency-nav-cta) :is(span,b){color:#fff!important}
+body :is(input,select,textarea){background:#fff!important;color:#171717!important;border-color:#bcb8b2!important}
+body :is(.sm-public-hero,.sm-public-section,.sm-public-image-band,.sm-public-footer,.agency-hero){background:#fff!important;color:#171717!important}
+body :is(.sm-public-ticker,.admin-welcome){background:#fff1e6!important;color:#171717!important}
+body .brand-symbol:before{background:#fff!important}
+body :is(.brand-symbol i,.brand-symbol b,.brand-symbol em){border-color:#171717!important}

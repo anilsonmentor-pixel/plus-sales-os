@@ -1,0 +1,21 @@
+"use client";
+import {useState} from "react";
+type Rule={selector:string;color:string;background:string;fontFamily:string;fontSize:string;fontWeight:string;borderRadius:string;borderWidth:string;boxShadow:string;animation:string;opacity:string};
+const empty:Rule={selector:"body",color:"",background:"",fontFamily:"",fontSize:"",fontWeight:"",borderRadius:"",borderWidth:"",boxShadow:"",animation:"",opacity:""};
+export default function VisualEditor({initial,save,publish}:{initial:any;save:(f:FormData)=>void;publish:()=>void}){
+ const [rules,setRules]=useState<Rule[]>(initial.rules||[empty]);
+ const [media,setMedia]=useState<{url:string;type:string;selector:string}[]>(initial.media||[]);
+ const [idx,setIdx]=useState(0);const [preview,setPreview]=useState(false);const [error,setError]=useState("");
+ const rule=rules[idx]||empty;
+ function change(k:keyof Rule,v:string){setRules(r=>r.map((x,i)=>i===idx?{...x,[k]:v}:x));}
+ function css(){return rules.map(r=>{if(!/^[a-zA-Z0-9 .#_>:+,\-\[\]=\"']+$/.test(r.selector))return "";return r.selector+"{"+Object.entries(r).filter(([k,v])=>k!=="selector"&&v&&!/[{};<>]/.test(v)).map(([k,v])=>k.replace(/[A-Z]/g,m=>"-"+m.toLowerCase())+":"+v+" !important").join(";")+"}";}).join("\n");}
+ async function upload(file:File|undefined){if(!file)return;if(file.size>1500000){setError("Ficheiro demasiado grande (máximo 1,5 MB).");return;}if(!/^(image\/(png|jpeg|webp|gif)|video\/(mp4|webm))$/.test(file.type)){setError("Formato não suportado.");return;}const reader=new FileReader();reader.onload=()=>{setMedia(m=>[...m,{url:String(reader.result),type:file.type.startsWith("video")?"video":"image",selector:""}]);setError("");};reader.readAsDataURL(file);}
+ const fields:[keyof Rule,string][]=[["selector","Elemento CSS"],["color","Cor do texto"],["background","Fundo"],["fontFamily","Tipo de letra"],["fontSize","Tamanho da letra"],["fontWeight","Negrito / peso"],["borderRadius","Curvatura"],["borderWidth","Espessura da borda"],["boxShadow","Sombra"],["animation","Animação CSS"],["opacity","Opacidade"]];
+ return <main style={{maxWidth:1050,margin:"30px auto",padding:24,background:"#fff",color:"#181818"}}><a href="/admin">← Administração</a><h1>Editor visual global</h1><p>Selecciona um elemento por selector CSS. As alterações publicadas aplicam-se em toda a plataforma.</p>
+ <div style={{display:"flex",gap:12,flexWrap:"wrap"}}><button onClick={()=>{setRules(r=>[...r,{...empty}]);setIdx(rules.length);}}>+ Regra</button><select value={idx} onChange={e=>setIdx(+e.target.value)}>{rules.map((r,i)=><option key={i} value={i}>{i+1}: {r.selector}</option>)}</select><button onClick={()=>{setRules(r=>r.filter((_,i)=>i!==idx).length?r.filter((_,i)=>i!==idx):[{...empty}]);setIdx(0);}}>Remover regra</button></div>
+ <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:12,margin:"20px 0"}}>{fields.map(([k,label])=><label key={k}>{label}<input style={{display:"block",width:"100%",padding:8,border:"1px solid #aaa"}} value={rule[k]} onChange={e=>change(k,e.target.value)} placeholder={k==="selector"?".sm-public h1":k==="fontSize"?"24px":k==="fontWeight"?"700":k==="animation"?"smFade 0.5s ease":""}/></label>)}</div>
+ <h2>Biblioteca de imagens e vídeos</h2><input type="file" accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm" onChange={e=>upload(e.target.files?.[0])}/><p>{error}</p>
+ {media.map((m,i)=><div key={i} style={{border:"1px solid #aaa",padding:12,margin:8}}>{m.type==="video"?<video src={m.url} controls style={{maxWidth:200}}/>:<img src={m.url} alt="" style={{maxWidth:200}}/>}<label> Selector do elemento a substituir (ex.: .sm-public-photo-main)<input value={m.selector} onChange={e=>setMedia(a=>a.map((x,j)=>j===i?{...x,selector:e.target.value}:x))}/></label><button onClick={()=>setMedia(a=>a.filter((_,j)=>j!==i))}>Remover</button></div>)}
+ <button onClick={()=>setPreview(!preview)}>{preview?"Fechar pré-visualização":"Pré-visualizar nesta página"}</button>{preview&&<style>{css()}</style>}
+ <form action={save} style={{marginTop:20}}><input type="hidden" name="payload" value={JSON.stringify({rules,media})}/><button type="submit">Guardar rascunho</button></form><form action={publish}><button type="submit">Publicar rascunho guardado</button></form></main>;
+}
