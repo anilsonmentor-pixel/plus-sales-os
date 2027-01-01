@@ -35,7 +35,7 @@ export default async function HomePage(){
       <div className="sm-public-section-head"><span className="sm-public-eyebrow">Uma visão mais clara</span><h2>Menos dispersão.<br/>Mais ligação entre tarefas.</h2><p>O Sellmore reúne os principais registos do trabalho diário para que a equipa acompanhe o percurso comercial e operacional a partir de um só workspace.</p></div>
       <div className="sm-public-modules">{modules.map(([icon,title,body])=><article className="sm-public-module" key={title}><span className="sm-public-module-icon">{icon}</span><h3>{title}</h3><p>{body}</p></article>)}</div>
     </section>
-    <section className="sm-public-image-band"><div className="sm-public-image-grid">
+    <section className="sm-public-image-band"><div className="sm-public-image-grid"><article className="sm-public-image-card"><img src="/illustrations/business.webp" alt="Planeamento empresarial"/><h3>Planeamento empresarial</h3></article>
       <article className="sm-public-image-card"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1600&q=88" alt="Documentos empresariais organizados sobre uma secretária"/><div><h3>Do primeiro contacto à proposta</h3><p>Regista oportunidades e acompanha a evolução comercial.</p></div></article>
       <div className="sm-public-image-stack">
         <article className="sm-public-image-card"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=88" alt="Painel de análise empresarial"/><div><h3>Dados com contexto</h3><p>Indicadores baseados nos registos existentes.</p></div></article>
