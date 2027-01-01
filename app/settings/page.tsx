@@ -18,7 +18,7 @@ export default async function SettingsPage({searchParams}:{searchParams:Promise<
    <div className="settings-heading"><p className="eyebrow">CONTA E ORGANIZAÇÃO</p><h1>Definições<span>.</span></h1><p>Gere o teu perfil, o espaço de trabalho e a identidade visual de toda a plataforma.</p></div>
    {params.success&&<p className="settings-feedback success">Perfil actualizado com sucesso.</p>}
    {params.error&&<p className="settings-feedback error">{params.error==="validation"?"O nome deve conter entre 2 e 100 caracteres.":"Não foi possível guardar as alterações. Tenta novamente."}</p>}
-   <section className="settings-card visual-settings-card"><ThemeEditor/></section>
+   <section className="settings-card visual-settings-card"><ThemeEditor organizationId={membership.organization_id}/></section>
    <div className="settings-grid" style={{marginTop:18}}>
     <section className="settings-card"><div className="settings-card-head"><span>01</span><div><h2>Perfil pessoal</h2><p>Informações associadas à tua conta autenticada.</p></div></div>
      <form action={updateProfile} className="settings-form"><label>Nome de apresentação<input name="full_name" defaultValue={user.user_metadata?.full_name??""} minLength={2} maxLength={100} required placeholder="O teu nome"/></label><label>Email<input value={user.email??""} readOnly aria-readonly="true"/></label><button type="submit">Guardar perfil <span>↗</span></button></form>

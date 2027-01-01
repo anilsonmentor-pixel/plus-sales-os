@@ -1,4 +1,4 @@
-# +VENDAS OS
+# Sellmore
 
 Software empresarial multi-organização para gerir clientes, oportunidades, marketing, tarefas, propostas, projectos, pagamentos e relatórios.
 

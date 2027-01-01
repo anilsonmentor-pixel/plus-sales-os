@@ -1,0 +1,7 @@
+import { PublicPage } from "@/app/components/public-site";
+export default function IntegracoesPage(){return <PublicPage eyebrow="Ecossistema e ligações" title="Integrações com transparência." intro="Uma plataforma pode crescer ao ligar ferramentas externas. Nesta fase, o Sellmore apresenta categorias de integração possíveis sem afirmar que essas ligações já estão operacionais." sections={[
+{title:"Autenticação Google",body:"O acesso com Google é um método de autenticação da conta. Não significa sincronização automática de ficheiros, contactos, calendário ou dados empresariais do Google Workspace."},
+{title:"Comunicação com clientes",body:"WhatsApp Business, email e outros canais podem ser considerados para futuras integrações. Não existe nesta versão uma ligação activa que envie mensagens automaticamente por estes canais."},
+{title:"Redes sociais e marketing",body:"O módulo de Marketing permite planear conteúdos. Ligações a Meta, Instagram, TikTok ou YouTube para publicação e análise exigem integrações próprias e permissões de cada plataforma."},
+{title:"Contabilidade e pagamentos",body:"Sistemas de facturação, bancos e serviços de pagamento podem ser avaliados numa fase posterior. Actualmente, os pagamentos são registados manualmente e não há reconciliação bancária automática."}
+]} note="Os nomes de ferramentas representam possibilidades de evolução, não integrações activas. O estado deve ser confirmado antes de qualquer decisão operacional."/>}
