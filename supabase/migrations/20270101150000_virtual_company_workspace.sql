@@ -225,12 +225,22 @@ with check (public.is_org_manager(organization_id));
 create policy "members view employees"
 on public.employees for select to authenticated
 using (public.is_org_member(organization_id));
-create policy "managers manage employees"
-on public.employees for all to authenticated
-using (public.is_org_manager(organization_id))
+create policy "managers create employees"
+on public.employees for insert to authenticated
 with check (
   public.is_org_manager(organization_id)
   and created_by = (select auth.uid())
+  and (user_id is null or exists (
+    select 1 from public.organization_members m
+    where m.organization_id = employees.organization_id
+      and m.user_id = employees.user_id
+  ))
+);
+create policy "managers update employees"
+on public.employees for update to authenticated
+using (public.is_org_manager(organization_id))
+with check (
+  public.is_org_manager(organization_id)
   and (user_id is null or exists (
     select 1 from public.organization_members m
     where m.organization_id = employees.organization_id
@@ -280,10 +290,13 @@ grant update (status, voided_by, voided_at, void_reason) on public.cashflow_entr
 create policy "members view financial forecasts"
 on public.financial_forecasts for select to authenticated
 using (public.is_org_member(organization_id));
-create policy "managers manage financial forecasts"
-on public.financial_forecasts for all to authenticated
-using (public.is_org_manager(organization_id))
+create policy "managers create financial forecasts"
+on public.financial_forecasts for insert to authenticated
 with check (public.is_org_manager(organization_id) and created_by = (select auth.uid()));
+create policy "managers update financial forecasts"
+on public.financial_forecasts for update to authenticated
+using (public.is_org_manager(organization_id))
+with check (public.is_org_manager(organization_id));
 
 grant select, insert, update on public.company_profiles to authenticated;
 grant select, insert, update on public.departments to authenticated;
