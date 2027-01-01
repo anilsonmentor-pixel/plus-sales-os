@@ -1,15 +1,17 @@
-name: Importar redesign do Claude (+VENDAS)
+name: Importar redesign ZIP com auditoria (+VENDAS)
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "*.zip"
   workflow_dispatch:
     inputs:
       archive:
-        description: "Arquivo de redesign a importar"
-        required: true
-        type: choice
-        options:
-          - plus-sales-os-design.zip
-          - plus-sales-os-design (1).zip
+        description: "ZIP final a aplicar (obrigatório quando existem vários ZIPs)"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -20,7 +22,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  import-and-preview:
+  audit-import-preview:
     runs-on: ubuntu-latest
     steps:
       - name: Obter repositório
@@ -34,44 +36,98 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Validar e extrair ZIP em segurança
+      - name: Reunir, extrair e comparar TODOS os ZIPs
+        id: audit
         env:
-          ARCHIVE: ${{ inputs.archive }}
+          SELECTED_ARCHIVE: ${{ inputs.archive }}
         run: |
           python - <<'PY'
-          import os, pathlib, zipfile
-          archive = pathlib.Path(os.environ["ARCHIVE"])
-          if not archive.is_file():
-              raise SystemExit(f"Arquivo não encontrado: {archive}")
-          destination = pathlib.Path(".__claude_redesign_import")
-          destination.mkdir(exist_ok=True)
-          root = destination.resolve()
-          with zipfile.ZipFile(archive) as z:
-              for item in z.infolist():
-                  target = (destination / item.filename).resolve()
-                  if target != root and root not in target.parents:
-                      raise SystemExit(f"Caminho inseguro no ZIP: {item.filename}")
-              z.extractall(destination)
-          files = [p for p in destination.rglob("*") if p.is_file()]
-          if not files:
-              raise SystemExit("O ZIP não contém ficheiros.")
-          if not any(p.relative_to(destination).as_posix().startswith("app/") for p in files):
-              raise SystemExit("ZIP inválido: não contém a pasta app/.")
-          print(f"{len(files)} ficheiros extraídos.")
+          import hashlib, json, os, pathlib, zipfile
+          archives = sorted(pathlib.Path(".").glob("*.zip"))
+          if not archives:
+              raise SystemExit("Nenhum ZIP encontrado na raiz do repositório.")
+          selected = os.environ.get("SELECTED_ARCHIVE", "").strip()
+          inventories = {}
+          stage_root = pathlib.Path(".__zip_audit")
+          stage_root.mkdir(exist_ok=True)
+          total_limit = 500 * 1024 * 1024
+          for archive in archives:
+              inventory = {}
+              destination = stage_root / archive.stem
+              destination.mkdir(parents=True, exist_ok=True)
+              root = destination.resolve()
+              with zipfile.ZipFile(archive) as z:
+                  infos = z.infolist()
+                  if len(infos) > 10000:
+                      raise SystemExit(f"{archive}: número excessivo de ficheiros.")
+                  total = sum(i.file_size for i in infos)
+                  if total > total_limit:
+                      raise SystemExit(f"{archive}: tamanho descompactado acima de 500 MB.")
+                  for info in infos:
+                      p = pathlib.PurePosixPath(info.filename)
+                      if p.is_absolute() or ".." in p.parts:
+                          raise SystemExit(f"{archive}: caminho inseguro: {info.filename}")
+                      if info.is_dir():
+                          continue
+                      if info.external_attr >> 16 & 0o170000 == 0o120000:
+                          raise SystemExit(f"{archive}: links simbólicos não permitidos: {info.filename}")
+                      data = z.read(info)
+                      inventory[info.filename] = hashlib.sha256(data).hexdigest()
+                      target = (destination / info.filename).resolve()
+                      if target != root and root not in target.parents:
+                          raise SystemExit(f"{archive}: extração fora da pasta: {info.filename}")
+                  z.extractall(destination)
+              if not any(name.lstrip("./").startswith("app/") for name in inventory):
+                  raise SystemExit(f"{archive}: não contém app/; ZIP não reconhecido como projeto Next.js.")
+              inventories[archive.name] = inventory
+          conflicts = []
+          names = list(inventories)
+          for i, left in enumerate(names):
+              for right in names[i+1:]:
+                  for path in sorted(set(inventories[left]) & set(inventories[right])):
+                      if inventories[left][path] != inventories[right][path]:
+                          conflicts.append((path, left, right))
+          print("ZIPs reunidos e extraídos separadamente:", ", ".join(names))
+          print("Ficheiros por ZIP:", {k: len(v) for k,v in inventories.items()})
+          print("Conflitos entre ZIPs:", len(conflicts))
+          for path,left,right in conflicts[:100]:
+              print(f"CONFLITO {path}: {left} != {right}")
+          if selected:
+              if selected not in inventories:
+                  raise SystemExit(f"ZIP selecionado não encontrado: {selected}. ZIPs disponíveis: {names}")
+          elif len(names) == 1:
+              selected = names[0]
+          else:
+              raise SystemExit("Todos os ZIPs foram reunidos, extraídos e comparados. Escolhe explicitamente o ZIP final no campo 'archive'; nenhum será aplicado automaticamente.")
+          selected_stage = stage_root / pathlib.Path(selected).stem
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"selected={selected}\n")
+              out.write(f"stage={selected_stage.as_posix()}\n")
+              out.write(f"conflict_count={len(conflicts)}\n")
           PY
 
-      - name: Aplicar ficheiros sem tocar nos dados externos
+      - name: Aplicar ZIP selecionado numa branch isolada (sem apagar ficheiros)
+        env:
+          STAGE: ${{ steps.audit.outputs.stage }}
         run: |
-          rsync -a --exclude='.git' --exclude='.github' .__claude_redesign_import/ ./
-          rm -rf .__claude_redesign_import
+          rsync -a --exclude='.git' --exclude='.github' --exclude='.vercel' --exclude='supabase' --exclude='.env*' --exclude='*.zip' --exclude='node_modules' --exclude='.next' "$STAGE"/ ./
+          rm -f ./*.zip
+          rm -rf .__zip_audit
+
+      - name: Instalar dependências e validar build
+        run: |
+          npm install
+          npm run build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: build-placeholder-key
 
       - name: Criar branch e commit isolados
         id: commit
         env:
-          GH_TOKEN: ${{ github.token }}
-          ARCHIVE: ${{ inputs.archive }}
+          ARCHIVE: ${{ steps.audit.outputs.selected }}
         run: |
-          BRANCH="automation/claude-redesign-${GITHUB_RUN_ID}"
+          BRANCH="automation/claude-redesign-audit-${GITHUB_RUN_ID}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$BRANCH"
@@ -80,33 +136,17 @@ jobs:
             echo "Nenhuma alteração para importar."
             exit 1
           fi
-          git commit -m "Import Claude redesign from ${ARCHIVE}"
+          git commit -m "Import audited Claude redesign from ${ARCHIVE}"
           git push origin "$BRANCH"
           echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
 
-      - name: Abrir Pull Request para revisão e preview
+      - name: Abrir Pull Request em rascunho para preview e revisão
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH: ${{ steps.commit.outputs.branch }}
-          ARCHIVE: ${{ inputs.archive }}
+          ARCHIVE: ${{ steps.audit.outputs.selected }}
+          CONFLICTS: ${{ steps.audit.outputs.conflict_count }}
         run: |
-          gh pr create \
-            --base main \
-            --head "$BRANCH" \
-            --title "Integrar redesign Claude: ${ARCHIVE}" \
-            --body "Importação isolada do redesign escolhido. O código foi colocado numa branch separada para gerar um preview Vercel e permitir validação antes de integrar em produção. Nenhuma migração Supabase foi executada; dados e tabelas existentes não são alterados por este workflow."
-
-      - name: Instalar dependências e validar build
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          elif [ -f pnpm-lock.yaml ]; then
-            corepack enable
-            pnpm install --frozen-lockfile
-          elif [ -f yarn.lock ]; then
-            corepack enable
-            yarn install --frozen-lockfile
-          else
-            npm install
-          fi
-          npm run build
+          gh pr create --draft --base main --head "$BRANCH" \
+            --title "Redesign Claude auditado: ${ARCHIVE}" \
+            --body "ZIP selecionado: ${ARCHIVE}. Todos os ZIPs da raiz foram reunidos, extraídos em pastas isoladas e comparados por SHA-256. Conflitos encontrados: ${CONFLICTS}. Alterações aplicadas apenas nesta branch e submetidas como PR em rascunho para preview e revisão. Nenhum ficheiro existente é apagado automaticamente. Pastas Supabase, .env*, .vercel e .github são excluídas da importação. Nenhuma migração Supabase é executada."

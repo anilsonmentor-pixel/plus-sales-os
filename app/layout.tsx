@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./auth.css";
-import "./brand-refresh.css";
-import "./navy-motion.css";
 import "./workspace-navigation.css";
 import "./obsidian-orange.css";
 import "./visual-system.css";
 import "./homepage.css";
 import "./pulse.css";
+import "./sitewide-theme.css";
 import SiteProvider from "./components/site-provider";
 import { getSite } from "@/lib/site-server";
 import { themeCss } from "@/lib/site";
