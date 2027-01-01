@@ -5,7 +5,9 @@ import BrandMark from "@/app/components/brand-mark";
 import { approvePlatformAdmin, changePlatformAdminStatus, createAdminInvitation, revokeAdminInvitation } from "./actions";
 import "./admin.css";
 
-export default async function AdminPage() {
+export default async function AdminPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
+  const params = await searchParams;
+  const requestedPage = Math.max(1, Number.parseInt(params.page ?? '1', 10) || 1);
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
@@ -19,6 +21,10 @@ export default async function AdminPage() {
   ]);
   if (adminsError || invitesError) throw new Error("Não foi possível carregar os dados de administração.");
 
+  const pageSize = 10;
+  const totalPages = Math.max(1, Math.ceil((admins ?? []).length / pageSize));
+  const currentPage = Math.min(requestedPage, totalPages);
+  const visibleAdmins = (admins ?? []).slice((currentPage - 1) * pageSize, currentPage * pageSize);
   const activeCount = (admins ?? []).filter(item => item.status === "active").length;
   const pendingCount = (admins ?? []).filter(item => item.status === "pending").length;
 
@@ -46,9 +52,10 @@ export default async function AdminPage() {
         <section className="admin-panel" id="administrators">
           <div className="admin-section-heading"><div><p>CONTROLO DE PERMISSÕES</p><h3>Administradores da plataforma</h3><span>Os administradores globais são distintos dos proprietários de organizações.</span></div><span className="admin-chip">ACESSO RESTRITO</span></div>
           <div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Conta</th><th>Função</th><th>Estado</th><th>Desde</th><th>Acção</th></tr></thead><tbody>
-            {(admins ?? []).map(item=><tr key={item.user_id}><td><b>{item.email}</b>{item.role==="owner"&&<small>Proprietário inicial</small>}</td><td>{item.role==="owner"?"Owner":item.role==="support"?"Suporte":"Administrador"}</td><td><span className={`admin-state state-${item.status}`}>{item.status==="active"?"Activo":item.status==="pending"?"Pendente":item.status==="suspended"?"Suspenso":"Revogado"}</span></td><td>{new Date(item.created_at).toLocaleDateString("pt-PT")}</td><td>{item.role==="owner"?<span className="admin-locked">Protegido</span>:item.status==="pending"?<form action={approvePlatformAdmin}><input type="hidden" name="user_id" value={item.user_id}/><button className="admin-small-button" type="submit">Validar acesso</button></form>:<form action={changePlatformAdminStatus}><input type="hidden" name="user_id" value={item.user_id}/><input type="hidden" name="status" value={item.status==="active"?"suspended":"active"}/><button className="admin-text-button" type="submit">{item.status==="active"?"Suspender":"Reactivar"}</button></form>}</td></tr>)}
+            {visibleAdmins.map(item=><tr key={item.user_id}><td><b>{item.email}</b>{item.role==="owner"&&<small>Proprietário inicial</small>}</td><td>{item.role==="owner"?"Owner":item.role==="support"?"Suporte":"Administrador"}</td><td><span className={`admin-state state-${item.status}`}>{item.status==="active"?"Activo":item.status==="pending"?"Pendente":item.status==="suspended"?"Suspenso":"Revogado"}</span></td><td>{new Date(item.created_at).toLocaleDateString("pt-PT")}</td><td>{item.role==="owner"?<span className="admin-locked">Protegido</span>:item.status==="pending"?<form action={approvePlatformAdmin}><input type="hidden" name="user_id" value={item.user_id}/><button className="admin-small-button" type="submit">Validar acesso</button></form>:<form action={changePlatformAdminStatus}><input type="hidden" name="user_id" value={item.user_id}/><input type="hidden" name="status" value={item.status==="active"?"suspended":"active"}/><button className="admin-text-button" type="submit">{item.status==="active"?"Suspender":"Reactivar"}</button></form>}</td></tr>)}
             {!admins?.length&&<tr><td colSpan={5}>Ainda não existem administradores registados.</td></tr>}
           </tbody></table></div>
+          <nav className="admin-pagination" aria-label="Paginação de administradores"><span>Página {currentPage} de {totalPages} · {(admins ?? []).length} registos</span><div>{currentPage > 1 && <Link href={`/admin?page=${currentPage-1}#administrators`}>Anterior</Link>}{currentPage < totalPages && <Link href={`/admin?page=${currentPage+1}#administrators`}>Seguinte</Link>}</div></nav>
         </section>
 
         <section className="admin-grid">
