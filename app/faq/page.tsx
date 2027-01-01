@@ -1,3 +1,4 @@
+import { published } from "@/lib/site-content";
 import Link from "next/link";
 import { PublicNav, PublicFooter } from "@/app/components/public-site";
 import PublicAiPet from "@/app/components/public-ai-pet";
@@ -13,4 +14,4 @@ const questions = [
  ["Como altero as minhas escolhas de cookies?","Utiliza o botão Cookies no canto inferior esquerdo da página."],
  ["Como altero a aparência do workspace?","Consulta as definições disponíveis para a organização, se estiverem activadas na tua conta."]
 ];
-export default function FAQ(){return <main className="sm-public sm-public-inner"><PublicNav/><section className="sm-public-page-hero"><span className="sm-public-eyebrow">Ajuda e informação</span><h1>Perguntas frequentes.</h1><p>Respostas directas sobre as funcionalidades, os acessos e os limites actuais do Sellmore.</p><Link className="sm-public-cta" href="/login">Entrar no workspace <span>→</span></Link></section><section className="sm-public-faq">{questions.map(([q,a])=><details key={q}><summary>{q}<span>＋</span></summary><p>{a}</p></details>)}</section><PublicFooter/><PublicAiPet/></main>}
+export default async function FAQ(){const d=await published("faq");const entries=d.items?String(d.items).split("\n").filter(Boolean).map((line:string)=>line.split("|").map(s=>s.trim())):questions;return <main className="sm-public sm-public-inner"><PublicNav/><section className="sm-public-page-hero"><span className="sm-public-eyebrow">{d.eyebrow||"Ajuda e informação"}</span><h1>{d.title||"Perguntas frequentes."}</h1><p>{d.description||"Respostas directas sobre as funcionalidades, os acessos e os limites actuais do Sellmore."}</p><Link className="sm-public-cta" href="/login">Entrar no workspace <span>→</span></Link></section><section className="sm-public-faq">{entries.map(([q,a])=><details key={q}><summary>{q}<span>＋</span></summary><p>{a}</p></details>)}</section><PublicFooter/><PublicAiPet/></main>}
