@@ -63,7 +63,19 @@ export default function SiteEditor({initial,history}:{initial:SiteContent;histor
  useEffect(()=>{if(!dirty)return;const warn=(e:BeforeUnloadEvent)=>e.preventDefault();window.addEventListener("beforeunload",warn);return()=>window.removeEventListener("beforeunload",warn);},[dirty]);
  const update=(next:SiteContent)=>{setContent(next);setDirty(true);setStatus("");};
  const change=(path:Path,value:unknown)=>update(setAt(content,path,value) as SiteContent);
- async function publish(){setBusy(true);const result=await publishSite(content);setStatus(result.message);if(result.ok)setDirty(false);setBusy(false);}
+ async function publish(){
+  setBusy(true);
+  setStatus("A publicar…");
+  try{
+   const result=await publishSite(content);
+   setStatus(result.message);
+   if(result.ok)setDirty(false);
+  }catch{
+   setStatus("A publicação falhou. As alterações continuam no editor; verifica a ligação e tenta novamente.");
+  }finally{
+   setBusy(false);
+  }
+ }
  return <div className="editor">
   <aside className="editor-panel">
    <div className="editor-tabs">{(Object.keys(defaultSite) as (keyof SiteContent)[]).map(k=><button type="button" key={k} aria-pressed={tab===k} onClick={()=>setTab(k)}>{(labels[k]??k).split(":")[0]}</button>)}</div>
@@ -71,9 +83,10 @@ export default function SiteEditor({initial,history}:{initial:SiteContent;histor
     <button type="button" className="outline" onClick={()=>update({...content,[tab]:defaultSite[tab]})}>Repor o original desta parte</button>
     {history.length>0&&<label>Versões anteriores<select value="" onChange={e=>{const old=history.find(h=>String(h.id)===e.target.value);if(old)update(mergeSite(old.content));}}><option value="">Escolher…</option>{history.map(h=><option key={h.id} value={h.id}>{new Date(h.saved_at).toLocaleString("pt-PT")}</option>)}</select></label>}
    </div>
-   <div className="editor-actions"><button type="button" className="primary" onClick={publish} disabled={busy||!dirty}>{busy?"A publicar…":"Publicar alterações"}</button><span role="status">{status||(dirty?"Alterações por publicar":"Tudo publicado")}</span></div>
+   <div className="editor-actions"><button type="button" className="primary" onClick={publish} disabled={busy||!dirty}>{busy?"A publicar…":"Publicar alterações"}</button><span role="status" aria-live="polite">{status||(dirty?"Alterações por publicar":"Tudo publicado")}</span></div>
   </aside>
   <div className="editor-preview"><div><button type="button" aria-pressed={!narrow} onClick={()=>setNarrow(false)}>Computador</button><button type="button" aria-pressed={narrow} onClick={()=>setNarrow(true)}>Telemóvel</button></div>
-   <iframe ref={frame} src="/admin/preview" title="Pré-visualização" className={narrow?"is-narrow":""}/></div>
+   <iframe ref={frame} src="/admin/preview" title="Pré-visualização" className={narrow?"is-narrow":""}/>
+  </div>
  </div>;
 }
