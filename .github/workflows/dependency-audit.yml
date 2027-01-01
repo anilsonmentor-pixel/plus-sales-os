@@ -1,0 +1,31 @@
+name: Auditoria de dependências
+
+on:
+  pull_request:
+    paths:
+      - "package.json"
+      - "package-lock.json"
+  schedule:
+    - cron: "23 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  npm-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar dependências
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --package-lock=false
+          fi
+      - name: Verificar vulnerabilidades reportadas pelo npm
+        run: npm audit --audit-level=high
