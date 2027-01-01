@@ -41,6 +41,9 @@ export async function middleware(request: NextRequest) {
   }
   if (!claims?.sub) return response;
 
+  // Formação e administração: basta ter sessão; cada página confirma as suas permissões.
+  if (pathname === "/formacao" || pathname.startsWith("/formacao/") || pathname === "/admin" || pathname.startsWith("/admin/")) return response;
+
   const { data: membership, error: membershipError } = await supabase
     .from("organization_members")
     .select("organization_id,role")
