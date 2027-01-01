@@ -17,6 +17,7 @@ import CookieConsent from "./components/cookie-consent";
 import ThemeRuntime from "./components/theme-runtime";
 import PageTransition from "./components/page-transition";
 import InteractionSounds from "./components/interaction-sounds";
+import VisualPublication from "./components/visual-publication";
 
 export const metadata: Metadata = {
   title: "Sellmore | Software de gestão empresarial",
@@ -26,6 +27,8 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   let initialTheme: Record<string,string> | null = null;
+  let visualPublication = null;
+  try { const s = await createClient(); const {data} = await s.from("site_publications").select("content").eq("key","visual-global").maybeSingle(); visualPublication = data?.content ?? null; } catch {}
   try {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
@@ -50,5 +53,5 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   } catch {
     // Keep the default visual system available if the settings table is not deployed yet.
   }
-  return <html lang="pt"><body><ThemeRuntime initialTheme={initialTheme}/>{children}<PageTransition/><InteractionSounds/><CookieConsent/><SiteControls/></body></html>;
+  return <html lang="pt"><body><VisualPublication data={visualPublication}/><ThemeRuntime initialTheme={initialTheme}/>{children}<PageTransition/><InteractionSounds/><CookieConsent/><SiteControls/></body></html>;
 }
