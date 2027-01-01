@@ -331,3 +331,21 @@ A interface completa destes módulos ainda será construída em fases seguintes.
 - Odoo — documentação de contabilidade, relatórios, orçamentos e multiempresa: https://www.odoo.com/documentation/19.0/applications/finance/accounting.html
 
 **Decisão de produto:** a Sellmore será a infraestrutura de empresas virtuais para empreendedores e pequenas empresas. Cada cliente terá o seu espaço privado, equipa e operação. O produto será construído por fases, com isolamento multiempresa e rastreabilidade financeira desde a fundação.
+
+
+## 13. Primeira implementação de interface — 1 de Janeiro de 2027
+
+Foi iniciada a implementação no código da aplicação, mantendo os componentes visuais e a navegação já existentes:
+
+- `/empresa`: painel central do workspace, com estado da empresa, departamentos, equipa, reuniões, caixa e previsões.
+- `/empresa/equipa`: directório de colaboradores e formulário para registo interno.
+- `/empresa/reunioes`: criação e listagem de reuniões, agenda e link de videoconferência externo.
+- `/empresa/financas`: registo de entradas e saídas, com moeda e categoria.
+- `/empresa/previsoes`: registo de cenários mensais conservador, base e optimista.
+- Navegação lateral actualizada com a secção “Gestão Empresarial”.
+- Acções de escrita verificam a associação do utilizador e a função de gestor antes de inserir dados.
+- A interface apresenta aviso quando as tabelas da migração ainda não estão disponíveis.
+
+**Limites desta entrega:** o registo de colaborador é um directório interno; não envia convites nem cria contas de acesso. As reuniões guardam agenda e link externo; não incluem videoconferência nativa. Os relatórios avançados, exportações e fluxos de convite permanecem por implementar. A migração continua sem aplicação em produção.
+
+**Próxima validação obrigatória:** concluir o build do commit mais recente, aplicar a migração apenas num projecto Supabase de desenvolvimento e testar dois workspaces distintos, permissões de owner/manager e isolamento de dados antes de qualquer aplicação em produção.
