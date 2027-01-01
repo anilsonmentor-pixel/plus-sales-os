@@ -62,7 +62,7 @@ jobs:
 
       - name: Aplicar ficheiros sem tocar nos dados externos
         run: |
-          rsync -a --delete --exclude='.git' --exclude='.github' .__claude_redesign_import/ ./
+          rsync -a --exclude='.git' --exclude='.github' .__claude_redesign_import/ ./
           rm -rf .__claude_redesign_import
 
       - name: Criar branch e commit isolados
